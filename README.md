@@ -1,6 +1,6 @@
-# Controle de Compras — Original Auto Peças
+# Sistema de Controle de Compras
 
-Sistema web rápido e responsivo para substituir o controle de compras em caderno de balcão, com suporte a multi-filial, catálogo integrado ao ERP CerTTus e conferência de NF-e via XML.
+Sistema web rápido e responsivo para substituir o controle de compras em caderno de balcão, com suporte a multi-filial, catálogo integrado a ERP externo e conferência de NF-e via XML.
 
 ## Stack
 
@@ -43,8 +43,8 @@ npm run db:seed
 ```
 
 Credenciais padrão criadas pelo seed:
-- **Admin:** `admin@original.local` / `admin123` (ou `SEED_ADMIN_PASSWORD`)
-- **Balcão:** `balcao@original.local` / `balcao123`
+- **Admin:** `admin@sistema.local` / `admin123` (ou `SEED_ADMIN_PASSWORD`)
+- **Balcão:** `balcao@sistema.local` / `balcao123`
 
 5. **Inicie o ambiente de desenvolvimento (API + Vite com proxy `/api`):**
 

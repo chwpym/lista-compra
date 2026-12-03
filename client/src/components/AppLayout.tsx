@@ -38,9 +38,9 @@ export function AppLayout() {
           </div>
           <div className="min-w-0">
             <p className="truncate text-sm font-bold tracking-tight text-white">
-              Original Auto Peças
+              Controle de Compras
             </p>
-            <p className="truncate text-xs text-slate-400">Controle de Compras</p>
+            <p className="truncate text-xs text-slate-400">Auto Peças</p>
           </div>
         </div>
 

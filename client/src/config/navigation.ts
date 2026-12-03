@@ -46,7 +46,7 @@ export const NAV_ITEMS: NavItemConfig[] = [
     icon: Package,
     phase: 'Fase 2',
     summary:
-      'Catálogo de peças integrado ao ERP CerTTus via TXT, busca rápida por código/EAN/aplicação e histórico por fornecedor.',
+      'Catálogo de peças integrado a ERP externo via TXT, busca rápida por código/EAN/aplicação e histórico por fornecedor.',
   },
   {
     path: '/pessoas',

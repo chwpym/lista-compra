@@ -59,7 +59,7 @@ export function LoginPage() {
           </div>
           <div>
             <h1 id={headingId} className="text-xl font-bold text-slate-900">
-              Original Auto Peças
+              Controle de Compras
             </h1>
             <p className="text-sm text-slate-500">Controle de Compras de Balcão</p>
           </div>
@@ -105,7 +105,7 @@ export function LoginPage() {
               required
               aria-invalid={Boolean(errorMessage)}
               aria-describedby={errorMessage ? errorId : undefined}
-              placeholder="balcao@original.local"
+              placeholder="balcao@sistema.local"
               className="min-h-12 w-full rounded-lg border border-slate-300 bg-white px-3.5 text-base text-slate-900 placeholder:text-slate-400 focus:border-amber-500"
             />
           </div>

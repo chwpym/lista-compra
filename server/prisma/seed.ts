@@ -24,18 +24,18 @@ async function main() {
   const empresa = await prisma.empresa.upsert({
     where: { codigoErp: '0001' },
     update: {
-      razaoSocial: 'ORIGINAL AUTO PECAS',
+      razaoSocial: 'EMPRESA MATRIZ',
       ativa: true,
     },
     create: {
       codigoErp: '0001',
-      razaoSocial: 'ORIGINAL AUTO PECAS',
+      razaoSocial: 'EMPRESA MATRIZ',
       ativa: true,
     },
   });
 
   const admin = await prisma.usuario.upsert({
-    where: { email: 'admin@original.local' },
+    where: { email: 'admin@sistema.local' },
     update: {
       nome: 'Administrador',
       perfil: PerfilUsuario.ADMIN,
@@ -43,7 +43,7 @@ async function main() {
     },
     create: {
       nome: 'Administrador',
-      email: 'admin@original.local',
+      email: 'admin@sistema.local',
       senhaHash: adminHash,
       perfil: PerfilUsuario.ADMIN,
       ativo: true,
@@ -51,7 +51,7 @@ async function main() {
   });
 
   const balcao = await prisma.usuario.upsert({
-    where: { email: 'balcao@original.local' },
+    where: { email: 'balcao@sistema.local' },
     update: {
       nome: 'Balcão',
       perfil: PerfilUsuario.BALCAO,
@@ -59,7 +59,7 @@ async function main() {
     },
     create: {
       nome: 'Balcão',
-      email: 'balcao@original.local',
+      email: 'balcao@sistema.local',
       senhaHash: balcaoHash,
       perfil: PerfilUsuario.BALCAO,
       ativo: true,

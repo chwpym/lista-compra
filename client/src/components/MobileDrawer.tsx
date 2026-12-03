@@ -154,7 +154,7 @@ export function MobileDrawer({
                 <Wrench className="h-5 w-5" aria-hidden="true" />
               </div>
               <div className="min-w-0">
-                <p className="truncate text-sm font-semibold text-white">Original Auto Peças</p>
+                <p className="truncate text-sm font-semibold text-white">Controle de Compras</p>
                 <p className="truncate text-xs text-slate-400">
                   {empresaAtiva ? empresaAtiva.razaoSocial : 'Compras'}
                 </p>
