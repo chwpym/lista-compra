@@ -6,7 +6,9 @@ import { NAV_ITEMS } from '@/config/navigation';
 import { AuthProvider } from '@/contexts/AuthContext';
 import { EmpresaProvider } from '@/contexts/EmpresaContext';
 import { LoginPage } from '@/pages/LoginPage';
+import { PessoasPage } from '@/pages/PessoasPage';
 import { PlaceholderPage } from '@/pages/PlaceholderPage';
+import { ProdutosPage } from '@/pages/ProdutosPage';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -29,13 +31,21 @@ export function App() {
               <Route element={<ProtectedRoute />}>
                 <Route element={<AppLayout />}>
                   <Route index element={<Navigate to="/lista" replace />} />
-                  {NAV_ITEMS.map((item) => (
-                    <Route
-                      key={item.path}
-                      path={item.path}
-                      element={<PlaceholderPage item={item} />}
-                    />
-                  ))}
+                  {NAV_ITEMS.map((item) => {
+                    let element = <PlaceholderPage item={item} />;
+                    if (item.path === '/pessoas') {
+                      element = <PessoasPage />;
+                    } else if (item.path === '/produtos') {
+                      element = <ProdutosPage />;
+                    }
+                    return (
+                      <Route
+                        key={item.path}
+                        path={item.path}
+                        element={element}
+                      />
+                    );
+                  })}
                   <Route path="*" element={<Navigate to="/lista" replace />} />
                 </Route>
               </Route>

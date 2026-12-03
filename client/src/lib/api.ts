@@ -1,12 +1,19 @@
 export class ApiError extends Error {
   public readonly status: number;
   public readonly code: string;
+  public readonly details?: Record<string, string[]>;
 
-  constructor(status: number, message: string, code = 'API_ERROR') {
+  constructor(
+    status: number,
+    message: string,
+    code = 'API_ERROR',
+    details?: Record<string, string[]>,
+  ) {
     super(message);
     this.name = 'ApiError';
     this.status = status;
     this.code = code;
+    this.details = details;
   }
 }
 
@@ -16,15 +23,16 @@ interface ApiFetchOptions extends Omit<RequestInit, 'body'> {
 
 export async function apiFetch<T>(url: string, options: ApiFetchOptions = {}): Promise<T> {
   const { body, headers, ...rest } = options;
+  const isFormData = typeof FormData !== 'undefined' && body instanceof FormData;
 
   const response = await fetch(url, {
     ...rest,
     credentials: 'include',
     headers: {
-      ...(body !== undefined ? { 'Content-Type': 'application/json' } : {}),
+      ...(!isFormData && body !== undefined ? { 'Content-Type': 'application/json' } : {}),
       ...headers,
     },
-    body: body !== undefined ? JSON.stringify(body) : undefined,
+    body: isFormData ? body : body !== undefined ? JSON.stringify(body) : undefined,
   });
 
   const contentType = response.headers.get('content-type') ?? '';
@@ -38,7 +46,11 @@ export async function apiFetch<T>(url: string, options: ApiFetchOptions = {}): P
         : `Erro na requisição (${response.status})`;
     const code =
       payload && typeof payload.code === 'string' ? payload.code : 'API_ERROR';
-    throw new ApiError(response.status, message, code);
+    const details =
+      payload && typeof payload.details === 'object' && payload.details !== null
+        ? (payload.details as Record<string, string[]>)
+        : undefined;
+    throw new ApiError(response.status, message, code, details);
   }
 
   return payload as T;

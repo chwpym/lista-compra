@@ -45,6 +45,13 @@ export function registerErrorHandler(app: FastifyInstance): void {
     }
 
     const fastifyError = error as FastifyError;
+    if (fastifyError.code === 'FST_REQ_FILE_TOO_LARGE') {
+      return reply.status(413).send({
+        error: 'Arquivo excede o limite máximo permitido de 15 MB',
+        code: 'FILE_TOO_LARGE',
+      });
+    }
+
     if (typeof fastifyError.code === 'string' && fastifyError.code.startsWith('FST_JWT_')) {
       return reply.status(401).send({
         error: 'Não autenticado',

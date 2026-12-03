@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import fastifyMultipart from '@fastify/multipart';
 import fastifyStatic from '@fastify/static';
 import Fastify, { type FastifyInstance } from 'fastify';
 import { env } from './config/env';
@@ -8,6 +9,8 @@ import { registerErrorHandler } from './plugins/error-handler';
 import { authRoutes } from './routes/auth.routes';
 import { empresasRoutes } from './routes/empresas.routes';
 import { healthRoutes } from './routes/health.routes';
+import { pessoasRoutes } from './routes/pessoas.routes';
+import { produtosRoutes } from './routes/produtos.routes';
 
 export async function buildApp(): Promise<FastifyInstance> {
   const app = Fastify({
@@ -17,10 +20,18 @@ export async function buildApp(): Promise<FastifyInstance> {
 
   registerErrorHandler(app);
   await registerAuthPlugins(app);
+  await app.register(fastifyMultipart, {
+    limits: {
+      fileSize: 15 * 1024 * 1024, // 15 MB
+      files: 1,
+    },
+  });
 
   await app.register(healthRoutes);
   await app.register(authRoutes);
   await app.register(empresasRoutes);
+  await app.register(pessoasRoutes);
+  await app.register(produtosRoutes);
 
   const clientDistPath = path.resolve(__dirname, '../../client/dist');
   const indexHtmlPath = path.join(clientDistPath, 'index.html');

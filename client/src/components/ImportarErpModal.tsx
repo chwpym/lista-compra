@@ -1,0 +1,215 @@
+import { useRef, useState, type ChangeEvent, type FormEvent } from 'react';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { CheckCircle2, FileText, Loader2, Upload } from 'lucide-react';
+import { ModalDialog } from '@/components/ModalDialog';
+import { ApiError, apiFetch } from '@/lib/api';
+import type { ImportacaoErpResumo } from '@/types/produtos';
+
+interface ImportarErpModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+}
+
+const MAX_FILE_SIZE_BYTES = 15 * 1024 * 1024;
+
+export function ImportarErpModal({ isOpen, onClose }: ImportarErpModalProps) {
+  const queryClient = useQueryClient();
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const [selectedFile, setSelectedFile] = useState<File | null>(null);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [result, setResult] = useState<ImportacaoErpResumo | null>(null);
+
+  const importMutation = useMutation({
+    mutationFn: async (file: File) => {
+      const formData = new FormData();
+      formData.append('file', file);
+      return apiFetch<ImportacaoErpResumo>('/api/produtos/importar-erp-txt', {
+        method: 'POST',
+        body: formData,
+      });
+    },
+    onSuccess: (resumo) => {
+      setResult(resumo);
+      setErrorMessage(null);
+      void queryClient.invalidateQueries({ queryKey: ['produtos'] });
+    },
+    onError: (error) => {
+      setErrorMessage(
+        error instanceof ApiError
+          ? error.message
+          : 'Erro ao processar arquivo do ERP.',
+      );
+    },
+  });
+
+  const handleClose = () => {
+    if (importMutation.isPending) return;
+    setSelectedFile(null);
+    setErrorMessage(null);
+    setResult(null);
+    if (fileInputRef.current) {
+      fileInputRef.current.value = '';
+    }
+    onClose();
+  };
+
+  const handleFileChange = (event: ChangeEvent<HTMLInputElement>) => {
+    setErrorMessage(null);
+    setResult(null);
+    const file = event.target.files?.[0] ?? null;
+    if (!file) {
+      setSelectedFile(null);
+      return;
+    }
+
+    if (file.size > MAX_FILE_SIZE_BYTES) {
+      setSelectedFile(null);
+      setErrorMessage('O arquivo excede o limite máximo de 15 MB.');
+      return;
+    }
+
+    setSelectedFile(file);
+  };
+
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (!selectedFile) {
+      setErrorMessage('Selecione o arquivo TXT do relatório de estoque para importar.');
+      return;
+    }
+    importMutation.mutate(selectedFile);
+  };
+
+  return (
+    <ModalDialog
+      isOpen={isOpen}
+      onClose={handleClose}
+      closeOnBackdrop={!importMutation.isPending}
+      title="Importar Catálogo ERP (TXT)"
+      subtitle="Atualiza em lote os produtos a partir do relatório de estoque TXT do ERP (Windows-1252)."
+      size="md"
+      footer={
+        <>
+          <button
+            type="button"
+            disabled={importMutation.isPending}
+            onClick={handleClose}
+            className="min-h-10 rounded-lg border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 disabled:opacity-50"
+          >
+            {result ? 'Fechar' : 'Cancelar'}
+          </button>
+          {!result && (
+            <button
+              type="submit"
+              form="importar-erp-form"
+              disabled={!selectedFile || importMutation.isPending}
+              className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-amber-500 px-5 text-sm font-semibold text-slate-950 shadow-xs transition hover:bg-amber-400 disabled:cursor-not-allowed disabled:opacity-55"
+            >
+              {importMutation.isPending ? (
+                <>
+                  <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                  <span>Importando...</span>
+                </>
+              ) : (
+                <>
+                  <Upload className="h-4 w-4" aria-hidden="true" />
+                  <span>Iniciar Importação</span>
+                </>
+              )}
+            </button>
+          )}
+        </>
+      }
+    >
+      <form id="importar-erp-form" onSubmit={handleSubmit} className="space-y-4">
+        <div className="rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs text-slate-600">
+          A importação preserva automaticamente os campos manuais (<strong>Aplicação</strong>,{' '}
+          <strong>Código Fabricante</strong>, <strong>EAN</strong>), produtos avulsos sem código ERP
+          e os vínculos de <strong>Códigos por Fornecedor</strong>.
+        </div>
+
+        {errorMessage && (
+          <div
+            role="alert"
+            className="rounded-lg border border-red-200 bg-red-50 px-3.5 py-2.5 text-sm font-medium text-red-700"
+          >
+            {errorMessage}
+          </div>
+        )}
+
+        {!result ? (
+          <label
+            htmlFor="erp-txt-file"
+            className={`flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed px-4 py-8 text-center transition ${
+              selectedFile
+                ? 'border-amber-400 bg-amber-50/50'
+                : 'border-slate-300 bg-white hover:border-amber-400 hover:bg-slate-50'
+            }`}
+          >
+            <input
+              ref={fileInputRef}
+              id="erp-txt-file"
+              type="file"
+              accept=".txt,text/plain"
+              disabled={importMutation.isPending}
+              onChange={handleFileChange}
+              className="sr-only"
+            />
+            {selectedFile ? (
+              <>
+                <FileText className="h-8 w-8 text-amber-600" aria-hidden="true" />
+                <p className="text-sm font-semibold text-slate-900">{selectedFile.name}</p>
+                <p className="text-xs text-slate-500">
+                  {(selectedFile.size / 1024 / 1024).toFixed(2)} MB • Clique para trocar
+                </p>
+              </>
+            ) : (
+              <>
+                <Upload className="h-8 w-8 text-slate-400" aria-hidden="true" />
+                <p className="text-sm font-semibold text-slate-800">
+                  Clique para selecionar o arquivo TXT do ERP
+                </p>
+                <p className="text-xs text-slate-500">Formato .TXT (máximo 15 MB)</p>
+              </>
+            )}
+          </label>
+        ) : (
+          <div className="space-y-3 rounded-xl border border-emerald-200 bg-emerald-50/60 p-4">
+            <div className="flex items-center gap-2 text-emerald-800">
+              <CheckCircle2 className="h-5 w-5 shrink-0" aria-hidden="true" />
+              <p className="text-sm font-bold">Importação concluída com sucesso</p>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+              <div className="rounded-lg border border-emerald-200 bg-white p-2.5">
+                <span className="block text-[11px] font-medium text-slate-500">Criados</span>
+                <span className="text-lg font-bold text-emerald-700">{result.criados}</span>
+              </div>
+              <div className="rounded-lg border border-emerald-200 bg-white p-2.5">
+                <span className="block text-[11px] font-medium text-slate-500">Atualizados</span>
+                <span className="text-lg font-bold text-slate-900">{result.atualizados}</span>
+              </div>
+              <div className="rounded-lg border border-emerald-200 bg-white p-2.5">
+                <span className="block text-[11px] font-medium text-slate-500">Ignorados</span>
+                <span className="text-lg font-bold text-amber-700">{result.ignorados}</span>
+              </div>
+              <div className="rounded-lg border border-emerald-200 bg-white p-2.5">
+                <span className="block text-[11px] font-medium text-slate-500">Linhas Lidas</span>
+                <span className="text-sm font-bold text-slate-800">{result.totalLinhasLidas}</span>
+              </div>
+              <div className="rounded-lg border border-emerald-200 bg-white p-2.5">
+                <span className="block text-[11px] font-medium text-slate-500">Válidos Únicos</span>
+                <span className="text-sm font-bold text-slate-800">{result.totalValidos}</span>
+              </div>
+              <div className="rounded-lg border border-emerald-200 bg-white p-2.5">
+                <span className="block text-[11px] font-medium text-slate-500">Tempo</span>
+                <span className="text-sm font-bold text-slate-800">{result.duracaoMs} ms</span>
+              </div>
+            </div>
+          </div>
+        )}
+      </form>
+    </ModalDialog>
+  );
+}
