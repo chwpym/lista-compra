@@ -1,0 +1,291 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum PerfilUsuario {
+  ADMIN
+  BALCAO
+}
+
+enum TipoPessoa {
+  PJ
+  PF
+}
+
+enum PapelPessoa {
+  FORNECEDOR
+  CLIENTE
+  AMBOS
+}
+
+enum StatusListaCompra {
+  A_COMPRAR
+  EM_PEDIDO
+  CONCLUIDO
+  CANCELADO
+}
+
+enum StatusPedido {
+  ABERTO
+  PARCIAL
+  CONCLUIDO
+  CANCELADO
+}
+
+enum StatusPedidoItem {
+  PENDENTE
+  PARCIAL
+  RECEBIDO
+  DEVOLVIDO_LISTA
+  CANCELADO
+}
+
+enum StatusXmlImportacao {
+  PENDENTE_CONFERENCIA
+  CONFERIDO
+}
+
+model Empresa {
+  id          String   @id @default(uuid()) @db.Uuid
+  codigoErp   String   @unique
+  razaoSocial String
+  cnpj        String?
+  ativa       Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  listaCompraItens ListaCompraItem[]
+  pedidos          Pedido[]
+  xmlImportacoes   XmlImportacao[]
+
+  @@index([ativa])
+  @@map("empresas")
+}
+
+model Usuario {
+  id        String        @id @default(uuid()) @db.Uuid
+  nome      String
+  email     String        @unique
+  senhaHash String
+  perfil    PerfilUsuario @default(BALCAO)
+  ativo     Boolean       @default(true)
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+
+  listaCompraItens ListaCompraItem[]
+  pedidos          Pedido[]
+  xmlImportacoes   XmlImportacao[]
+
+  @@index([ativo])
+  @@map("usuarios")
+}
+
+model Pessoa {
+  id           String      @id @default(uuid()) @db.Uuid
+  tipo         TipoPessoa
+  papel        PapelPessoa @default(FORNECEDOR)
+  documento    String      @unique
+  razaoSocial  String
+  nomeFantasia String?
+  telefone     String?
+  email        String?
+  ativo        Boolean     @default(true)
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+
+  produtosFornecedor ProdutoFornecedor[]
+  pedidos            Pedido[]
+  xmlImportacoes     XmlImportacao[]
+
+  @@index([papel, ativo])
+  @@index([razaoSocial])
+  @@map("pessoas")
+}
+
+model Produto {
+  id               String   @id @default(uuid()) @db.Uuid
+  codigoErp        String?  @unique
+  codigoFabricante String?
+  ean              String?
+  marca            String?
+  descricao        String
+  aplicacao        String?
+  unidade          String   @default("UN")
+  estoqueErp       Decimal? @db.Decimal(14, 4)
+  precoVendaErp    Decimal? @db.Decimal(14, 4)
+  custoMedioErp    Decimal? @db.Decimal(14, 4)
+  ativo            Boolean  @default(true)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  fornecedores       ProdutoFornecedor[]
+  listaCompraItens   ListaCompraItem[]
+  pedidoItens        PedidoItem[]
+  xmlImportacaoItens XmlImportacaoItem[]
+
+  @@index([codigoErp])
+  @@index([codigoFabricante])
+  @@index([ean])
+  @@index([descricao])
+  @@map("produtos")
+}
+
+model ProdutoFornecedor {
+  id                String    @id @default(uuid()) @db.Uuid
+  produtoId         String    @db.Uuid
+  fornecedorId      String    @db.Uuid
+  codigoFornecedor  String
+  fatorConversao    Decimal   @default(1) @db.Decimal(14, 4)
+  dataUltimaCompra  DateTime?
+  dataUltimaEntrada DateTime?
+  ultimoValorCompra Decimal?  @db.Decimal(14, 4)
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  produto    Produto @relation(fields: [produtoId], references: [id], onDelete: Cascade)
+  fornecedor Pessoa  @relation(fields: [fornecedorId], references: [id], onDelete: Restrict)
+
+  @@unique([fornecedorId, codigoFornecedor])
+  @@index([produtoId])
+  @@map("produtos_fornecedores")
+}
+
+model ListaCompraItem {
+  id                 String            @id @default(uuid()) @db.Uuid
+  empresaId          String            @db.Uuid
+  produtoId          String?           @db.Uuid
+  codigoLivre        String?
+  marcaLivre         String?
+  descricaoLivre     String?
+  aplicacaoLivre     String?
+  quantidade         Decimal           @default(1) @db.Decimal(14, 4)
+  urgente            Boolean           @default(false)
+  observacao         String?
+  status             StatusListaCompra @default(A_COMPRAR)
+  criadoPorId        String            @db.Uuid
+  pedidoItemId       String?           @db.Uuid
+  origemPedidoItemId String?           @db.Uuid
+  createdAt          DateTime          @default(now())
+  updatedAt          DateTime          @updatedAt
+
+  empresa          Empresa     @relation(fields: [empresaId], references: [id], onDelete: Restrict)
+  produto          Produto?    @relation(fields: [produtoId], references: [id], onDelete: SetNull)
+  criadoPor        Usuario     @relation(fields: [criadoPorId], references: [id], onDelete: Restrict)
+  pedidoItem       PedidoItem? @relation("ListaCompraPedidoItem", fields: [pedidoItemId], references: [id], onDelete: SetNull)
+  origemPedidoItem PedidoItem? @relation("ListaCompraOrigemPedidoItem", fields: [origemPedidoItemId], references: [id], onDelete: SetNull)
+
+  @@index([empresaId, status])
+  @@index([produtoId])
+  @@index([pedidoItemId])
+  @@index([origemPedidoItemId])
+  @@index([criadoPorId])
+  @@map("lista_compra_itens")
+}
+
+model Pedido {
+  id           String       @id @default(uuid()) @db.Uuid
+  numero       Int          @unique @default(autoincrement())
+  empresaId    String       @db.Uuid
+  fornecedorId String       @db.Uuid
+  status       StatusPedido @default(ABERTO)
+  observacao   String?
+  criadoPorId  String       @db.Uuid
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+
+  empresa        Empresa         @relation(fields: [empresaId], references: [id], onDelete: Restrict)
+  fornecedor     Pessoa          @relation(fields: [fornecedorId], references: [id], onDelete: Restrict)
+  criadoPor      Usuario         @relation(fields: [criadoPorId], references: [id], onDelete: Restrict)
+  itens          PedidoItem[]
+  xmlImportacoes XmlImportacao[]
+
+  @@index([empresaId, status])
+  @@index([fornecedorId])
+  @@index([criadoPorId])
+  @@map("pedidos")
+}
+
+model PedidoItem {
+  id                 String           @id @default(uuid()) @db.Uuid
+  pedidoId           String           @db.Uuid
+  produtoId          String?          @db.Uuid
+  descricaoSnapshot  String
+  quantidadePedida   Decimal          @db.Decimal(14, 4)
+  quantidadeRecebida Decimal          @default(0) @db.Decimal(14, 4)
+  valorUnitario      Decimal?         @db.Decimal(14, 4)
+  status             StatusPedidoItem @default(PENDENTE)
+  createdAt          DateTime         @default(now())
+  updatedAt          DateTime         @updatedAt
+
+  pedido               Pedido              @relation(fields: [pedidoId], references: [id], onDelete: Cascade)
+  produto              Produto?            @relation(fields: [produtoId], references: [id], onDelete: SetNull)
+  listaCompraItens     ListaCompraItem[]   @relation("ListaCompraPedidoItem")
+  itensDevolvidosLista ListaCompraItem[]   @relation("ListaCompraOrigemPedidoItem")
+  xmlImportacaoItens   XmlImportacaoItem[]
+
+  @@index([pedidoId, status])
+  @@index([produtoId])
+  @@map("pedido_itens")
+}
+
+model XmlImportacao {
+  id             String              @id @default(uuid()) @db.Uuid
+  empresaId      String              @db.Uuid
+  pedidoId       String?             @db.Uuid
+  fornecedorId   String              @db.Uuid
+  chaveAcesso    String              @unique
+  numeroNf       String
+  serie          String
+  dataEmissao    DateTime
+  valorTotal     Decimal             @db.Decimal(14, 2)
+  status         StatusXmlImportacao @default(PENDENTE_CONFERENCIA)
+  importadoPorId String              @db.Uuid
+  conferidoEm    DateTime?
+  createdAt      DateTime            @default(now())
+  updatedAt      DateTime            @updatedAt
+
+  empresa      Empresa             @relation(fields: [empresaId], references: [id], onDelete: Restrict)
+  pedido       Pedido?             @relation(fields: [pedidoId], references: [id], onDelete: SetNull)
+  fornecedor   Pessoa              @relation(fields: [fornecedorId], references: [id], onDelete: Restrict)
+  importadoPor Usuario             @relation(fields: [importadoPorId], references: [id], onDelete: Restrict)
+  itens        XmlImportacaoItem[]
+
+  @@index([empresaId, status])
+  @@index([fornecedorId])
+  @@index([pedidoId])
+  @@map("xml_importacoes")
+}
+
+model XmlImportacaoItem {
+  id                   String   @id @default(uuid()) @db.Uuid
+  xmlImportacaoId      String   @db.Uuid
+  numeroItemXml        Int
+  cProd                String
+  cEan                 String?
+  xProd                String
+  uCom                 String
+  qCom                 Decimal  @db.Decimal(14, 4)
+  vUnCom               Decimal  @db.Decimal(14, 4)
+  vProd                Decimal  @db.Decimal(14, 2)
+  produtoId            String?  @db.Uuid
+  pedidoItemId         String?  @db.Uuid
+  fatorConversao       Decimal  @default(1) @db.Decimal(14, 4)
+  quantidadeConvertida Decimal  @db.Decimal(14, 4)
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+
+  xmlImportacao XmlImportacao @relation(fields: [xmlImportacaoId], references: [id], onDelete: Cascade)
+  produto       Produto?      @relation(fields: [produtoId], references: [id], onDelete: SetNull)
+  pedidoItem    PedidoItem?   @relation(fields: [pedidoItemId], references: [id], onDelete: SetNull)
+
+  @@unique([xmlImportacaoId, numeroItemXml])
+  @@index([xmlImportacaoId])
+  @@index([produtoId])
+  @@index([pedidoItemId])
+  @@map("xml_importacao_itens")
+}
