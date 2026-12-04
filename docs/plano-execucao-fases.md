@@ -20,7 +20,8 @@ Documentos relacionados:
 | **Fase 3.5** | Tema Claro/Escuro/Sistema (Tailwind v4) e Modularização das Fases 2 e 3 | ✅ Concluída | `71197b7` | — |
 | **Fase 3.6** | Melhorias de homologação: busca sob demanda em lote, CNPJ/CEP, estoque mínimo, paginação e CSV fornecedores | ✅ Concluída | `ded7b73` | `20261204180000_fase_3_6_melhorias` |
 | **Fase 3.7** | Dashboard operacional como tela inicial (`/`) + Shell visual unificado sem linhas divisórias | ✅ Concluída | `1cb76f8` | — |
-| **Fase 4** | Importação XML NF-e, Tela lado a lado De-Para, atualização de `ProdutoFornecedor` e recebimento parcial | 🚧 Próxima fase (Prompt pronto) | — | — |
+| **Fase 4** | Importação XML NF-e, Tela lado a lado De-Para, atualização de `ProdutoFornecedor` e recebimento parcial | ✅ Concluída | `3cba828` | — |
+| **Fase 5** | PWA instalável (manifest, ícones, Service Worker) e polimento visual do shell (usuário único integrado ao menu) | 🚧 Próxima fase (Prompt pronto) | — | — |
 
 ---
 
@@ -60,7 +61,13 @@ Documentos relacionados:
 - Endpoint `GET /api/dashboard` (`dashboard.routes.ts` + `dashboard.service.ts` executando consultas em paralelo via `Promise.all`) e tela inicial `/` (`DashboardPage.tsx` + subcomponentes em `components/dashboard/`) com KPIs clicáveis, ações rápidas e painéis de urgentes/pedidos em andamento, além de suporte a `?semCodigoErp=true` em `/produtos`.
 - **Validação:** 40/40 testes em 18 suítes passando (`dashboard.service.test.ts` incluído) e build completo sem erros.
 
-### Fase 4 — Importação XML NF-e, De-Para & Conferência *(Próxima fase — Prompt pronto)*
-- Parser de XML NF-e (`fast-xml-parser`), bloqueio de duplicidade por `chaveAcesso` e cadastro rápido de fornecedor a partir do `<emit>`.
-- Tela lado a lado **XML × Nosso Sistema + Pedido**, matching em 3 níveis (`(fornecedorId, cProd)` → `cEAN`/`codigoFabricante` → seleção/cadastro rápido), fator de conversão de embalagem e atualização automática de `ProdutoFornecedor` (data última compra, entrada e valor).
-- Fechamento com tratamento explícito de recebimento parcial (padrão: devolver saldo restante para a Lista a Comprar, ou aguardar próxima NF / encerrar).
+### Fase 4 — Importação XML NF-e, De-Para & Conferência (`3cba828`)
+- Parser de XML NF-e (`fast-xml-parser` com `parseTagValue: false` preservando zeros à esquerda em `cProd`, `CNPJ`, `CEP`, `nNF` e `serie`), bloqueio de duplicidade por `chaveAcesso` (HTTP 409 `XML_DUPLICADO`) e cadastro automático de fornecedor a partir do `<emit>`.
+- Motor De-Para em 3 níveis (`EXATO_FORNECEDOR`, `SUGESTAO_EAN` / `SUGESTAO_CODIGO`, `SEM_VINCULO`) + auto-vinculação a `PedidoItem` com saldo pendente.
+- Conferência transacional (`POST /api/xml/:id/confirmar`) atualizando `ProdutoFornecedor` (data última compra, entrada e valor unitário convertido) e tratando recebimento parcial (`DEVOLVER_LISTA` criando novo `ListaCompraItem` com `origemPedidoItemId`, `AGUARDAR_NF` deixando pedido `PARCIAL`, ou `ENCERRAR`).
+- Telas `/xml` (`XmlListPage.tsx`) e `/xml/:id` (`XmlConferenciaPage.tsx`) com grade lado a lado XML × Sistema/Pedido, cadastro rápido pré-preenchido e modo leitura pós-conferência.
+- **Validação:** 58/58 testes em 21 suítes passando (`nfe-xml-parser`, `xml-matching`, `xml-conferencia`) e build completo sem erros.
+
+### Fase 5 — PWA Instalável & Polimento Visual do Shell *(Próxima fase — Prompt pronto)*
+- Remover bloco duplicado de usuário/Sair no cabeçalho desktop (`AppLayout.tsx`) e integrar visualmente o rodapé do usuário à mesma cor do menu (`AppLayout.tsx` + `MobileDrawer.tsx`), sem card/borda contrastante.
+- Tornar o app instalável como **PWA** (`vite-plugin-pwa`, manifest, ícones PNG/maskable/Apple Touch Icon, Service Worker para app shell mantendo `/api/*` estritamente em `NetworkOnly`, botão de instalação e aviso de nova versão / offline).
