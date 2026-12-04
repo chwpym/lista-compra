@@ -19,8 +19,8 @@ Documentos relacionados:
 | **Docs & Skills** | Diretrizes de arquitetura e skills de engenharia versionadas em `docs/` | ✅ Concluída | `9423b0a` | — |
 | **Fase 3.5** | Tema Claro/Escuro/Sistema (Tailwind v4) e Modularização das Fases 2 e 3 | ✅ Concluída | `71197b7` | — |
 | **Fase 3.6** | Melhorias de homologação: busca sob demanda em lote, CNPJ/CEP, estoque mínimo, paginação e CSV fornecedores | ✅ Concluída | `ded7b73` | `20261204180000_fase_3_6_melhorias` |
-| **Fase 3.7** | Dashboard operacional como tela inicial (`/`) + Shell visual unificado sem linhas divisórias | 🚧 Em andamento | — | — |
-| **Fase 4** | Importação XML NF-e, Tela lado a lado De-Para, atualização de `ProdutoFornecedor` e recebimento parcial | 📋 Planejada | — | — |
+| **Fase 3.7** | Dashboard operacional como tela inicial (`/`) + Shell visual unificado sem linhas divisórias | ✅ Concluída | `1cb76f8` | — |
+| **Fase 4** | Importação XML NF-e, Tela lado a lado De-Para, atualização de `ProdutoFornecedor` e recebimento parcial | 🚧 Próxima fase (Prompt pronto) | — | — |
 
 ---
 
@@ -55,11 +55,12 @@ Documentos relacionados:
 - **Polimentos:** remoção do `×` duplicado, `formatRelativeDateBr` tratando diferença de relógio como `"agora"` e texto de WhatsApp omitindo `R$ 0,00` quando não há valor.
 - **Validação:** 35/35 testes em 14 suítes passando e build completo sem erros.
 
-### Fase 3.7 — Dashboard Inicial & Shell Visual Unificado *(Em andamento)*
-- Unificação visual do shell (`AppLayout.tsx` + `MobileDrawer.tsx`) removendo as linhas divisórias em "T" entre sidebar e cabeçalho.
-- Endpoint `GET /api/dashboard` + tela inicial `/` (`DashboardPage.tsx`) com KPIs clicáveis, ações rápidas e painéis de urgentes/pedidos em andamento.
+### Fase 3.7 — Dashboard Inicial & Shell Visual Unificado (`1cb76f8`)
+- Unificação visual do shell (`AppLayout.tsx`, `MobileDrawer.tsx`, `ThemeToggle.tsx`) removendo as linhas divisórias em "T" entre sidebar e cabeçalho e enquadrando `<main>` como painel contínuo.
+- Endpoint `GET /api/dashboard` (`dashboard.routes.ts` + `dashboard.service.ts` executando consultas em paralelo via `Promise.all`) e tela inicial `/` (`DashboardPage.tsx` + subcomponentes em `components/dashboard/`) com KPIs clicáveis, ações rápidas e painéis de urgentes/pedidos em andamento, além de suporte a `?semCodigoErp=true` em `/produtos`.
+- **Validação:** 40/40 testes em 18 suítes passando (`dashboard.service.test.ts` incluído) e build completo sem erros.
 
-### Fase 4 — Importação XML NF-e, De-Para & Conferência *(Planejada)*
+### Fase 4 — Importação XML NF-e, De-Para & Conferência *(Próxima fase — Prompt pronto)*
 - Parser de XML NF-e (`fast-xml-parser`), bloqueio de duplicidade por `chaveAcesso` e cadastro rápido de fornecedor a partir do `<emit>`.
 - Tela lado a lado **XML × Nosso Sistema + Pedido**, matching em 3 níveis (`(fornecedorId, cProd)` → `cEAN`/`codigoFabricante` → seleção/cadastro rápido), fator de conversão de embalagem e atualização automática de `ProdutoFornecedor` (data última compra, entrada e valor).
 - Fechamento com tratamento explícito de recebimento parcial (padrão: devolver saldo restante para a Lista a Comprar, ou aguardar próxima NF / encerrar).

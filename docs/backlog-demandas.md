@@ -64,5 +64,5 @@ Registro contínuo de ajustes, melhorias de usabilidade e novas ideias levantada
 
 ## 8. Dashboard Inicial e Shell Visual Unificado
 
-- [ ] **Shell visual unificado (sem linhas divisórias cruzadas em "T")** — *Em andamento na Fase 3.7*
-- [ ] **Dashboard operacional como tela inicial (`/`)** — *Em andamento na Fase 3.7* (KPIs clicáveis, ações rápidas, painéis de itens recentes e pedidos em andamento)
+- [x] **Shell visual unificado (sem linhas divisórias cruzadas em "T")** — *Concluído na Fase 3.7 (`1cb76f8`)*
+- [x] **Dashboard operacional como tela inicial (`/`)** — *Concluído na Fase 3.7 (`1cb76f8`)* (KPIs clicáveis, ações rápidas, painéis de itens recentes e pedidos em andamento)
