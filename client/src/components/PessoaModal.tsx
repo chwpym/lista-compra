@@ -1,6 +1,7 @@
 import { useEffect, useId, useState, type FormEvent } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { ModalDialog } from '@/components/ModalDialog';
+import { PessoaFormFields } from '@/components/pessoas/PessoaFormFields';
 import { ApiError, apiFetch } from '@/lib/api';
 import {
   isValidCnpj,
@@ -16,12 +17,6 @@ interface PessoaModalProps {
   pessoa: Pessoa | null;
   onClose: () => void;
 }
-
-const PAPEL_OPTIONS: Array<{ value: PapelPessoa; label: string }> = [
-  { value: 'FORNECEDOR', label: 'Fornecedor' },
-  { value: 'CLIENTE', label: 'Cliente' },
-  { value: 'AMBOS', label: 'Ambos' },
-];
 
 export function PessoaModal({ isOpen, pessoa, onClose }: PessoaModalProps) {
   const queryClient = useQueryClient();
@@ -156,7 +151,7 @@ export function PessoaModal({ isOpen, pessoa, onClose }: PessoaModalProps) {
           <button
             type="button"
             onClick={onClose}
-            className="min-h-10 rounded-lg border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-700 transition hover:bg-slate-100"
+            className="min-h-10 rounded-lg border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
           >
             Cancelar
           </button>
@@ -172,181 +167,39 @@ export function PessoaModal({ isOpen, pessoa, onClose }: PessoaModalProps) {
       }
     >
       <form id={formId} onSubmit={handleSubmit} className="space-y-4" noValidate>
-        {submitError && (
-          <div
-            role="alert"
-            className="rounded-lg border border-red-200 bg-red-50 px-3.5 py-2.5 text-sm font-medium text-red-700"
-          >
-            {submitError}
-          </div>
-        )}
-
-        <div className="grid gap-4 sm:grid-cols-2">
-          <div>
-            <span className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-600">
-              Tipo de Pessoa
-            </span>
-            <div className="grid grid-cols-2 gap-2">
-              {(['PJ', 'PF'] as const).map((option) => (
-                <button
-                  key={option}
-                  type="button"
-                  onClick={() => handleTipoChange(option)}
-                  aria-pressed={tipo === option}
-                  className={`min-h-10 rounded-lg border px-3 text-sm font-semibold transition ${
-                    tipo === option
-                      ? 'border-amber-500 bg-amber-50 text-amber-900'
-                      : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50'
-                  }`}
-                >
-                  {option === 'PJ' ? 'Pessoa Jurídica (CNPJ)' : 'Pessoa Física (CPF)'}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div>
-            <label
-              htmlFor={`${formId}-papel`}
-              className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-600"
-            >
-              Papel no Sistema
-            </label>
-            <select
-              id={`${formId}-papel`}
-              value={papel}
-              onChange={(event) => setPapel(event.target.value as PapelPessoa)}
-              className="min-h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm font-medium text-slate-900"
-            >
-              {PAPEL_OPTIONS.map((option) => (
-                <option key={option.value} value={option.value}>
-                  {option.label}
-                </option>
-              ))}
-            </select>
-          </div>
-        </div>
-
-        <div className="grid gap-4 sm:grid-cols-2">
-          <div>
-            <label
-              htmlFor={`${formId}-documento`}
-              className="mb-1.5 block text-sm font-semibold text-slate-700"
-            >
-              {tipo === 'PJ' ? 'CNPJ' : 'CPF'}{' '}
-              <span aria-hidden="true" className="text-red-600">
-                *
-              </span>
-            </label>
-            <input
-              id={`${formId}-documento`}
-              type="text"
-              inputMode="numeric"
-              value={documento}
-              autoFocus
-              onChange={(event) => {
-                const masked = maskDocumentoInput(event.target.value, tipo);
-                setDocumento(masked);
-                if (documentoTouched) {
-                  setDocError(validateDocumento(masked, tipo));
-                }
-                if (submitError) setSubmitError(null);
-              }}
-              onBlur={() => {
-                setDocumentoTouched(true);
-                setDocError(validateDocumento(documento, tipo));
-              }}
-              placeholder={tipo === 'PJ' ? '00.000.000/0000-00' : '000.000.000-00'}
-              aria-invalid={Boolean(docError)}
-              className={`min-h-11 w-full rounded-lg border bg-white px-3 text-sm text-slate-900 ${
-                docError ? 'border-red-400' : 'border-slate-300'
-              }`}
-            />
-            {docError && (
-              <p className="mt-1 text-xs font-medium text-red-600">{docError}</p>
-            )}
-          </div>
-
-          <div>
-            <label
-              htmlFor={`${formId}-telefone`}
-              className="mb-1.5 block text-sm font-semibold text-slate-700"
-            >
-              Telefone / WhatsApp
-            </label>
-            <input
-              id={`${formId}-telefone`}
-              type="tel"
-              inputMode="tel"
-              value={telefone}
-              onChange={(event) => setTelefone(maskTelefoneInput(event.target.value))}
-              placeholder="(00) 00000-0000"
-              className="min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900"
-            />
-          </div>
-        </div>
-
-        <div>
-          <label
-            htmlFor={`${formId}-razao`}
-            className="mb-1.5 block text-sm font-semibold text-slate-700"
-          >
-            {tipo === 'PJ' ? 'Razão Social' : 'Nome Completo'}{' '}
-            <span aria-hidden="true" className="text-red-600">
-              *
-            </span>
-          </label>
-          <input
-            id={`${formId}-razao`}
-            type="text"
-            required
-            value={razaoSocial}
-            onChange={(event) => {
-              setRazaoSocial(event.target.value);
-              if (submitError) setSubmitError(null);
-            }}
-            placeholder={
-              tipo === 'PJ' ? 'Ex.: DISTRIBUIDORA PAULISTA AUTO PECAS LTDA' : 'Ex.: João da Silva'
+        <PessoaFormFields
+          formId={formId}
+          tipo={tipo}
+          onTipoChange={handleTipoChange}
+          papel={papel}
+          onPapelChange={setPapel}
+          documento={documento}
+          onDocumentoChange={(rawValue) => {
+            const masked = maskDocumentoInput(rawValue, tipo);
+            setDocumento(masked);
+            if (documentoTouched) {
+              setDocError(validateDocumento(masked, tipo));
             }
-            className="min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900"
-          />
-        </div>
-
-        <div className="grid gap-4 sm:grid-cols-2">
-          <div>
-            <label
-              htmlFor={`${formId}-fantasia`}
-              className="mb-1.5 block text-sm font-semibold text-slate-700"
-            >
-              {tipo === 'PJ' ? 'Nome Fantasia' : 'Apelido / Referência'}
-            </label>
-            <input
-              id={`${formId}-fantasia`}
-              type="text"
-              value={nomeFantasia}
-              onChange={(event) => setNomeFantasia(event.target.value)}
-              placeholder="Opcional"
-              className="min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900"
-            />
-          </div>
-
-          <div>
-            <label
-              htmlFor={`${formId}-email`}
-              className="mb-1.5 block text-sm font-semibold text-slate-700"
-            >
-              E-mail Comercial
-            </label>
-            <input
-              id={`${formId}-email`}
-              type="email"
-              value={email}
-              onChange={(event) => setEmail(event.target.value)}
-              placeholder="compras@fornecedor.com.br"
-              className="min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900"
-            />
-          </div>
-        </div>
+            if (submitError) setSubmitError(null);
+          }}
+          onDocumentoBlur={() => {
+            setDocumentoTouched(true);
+            setDocError(validateDocumento(documento, tipo));
+          }}
+          docError={docError}
+          telefone={telefone}
+          onTelefoneChange={setTelefone}
+          razaoSocial={razaoSocial}
+          onRazaoSocialChange={(val) => {
+            setRazaoSocial(val);
+            if (submitError) setSubmitError(null);
+          }}
+          nomeFantasia={nomeFantasia}
+          onNomeFantasiaChange={setNomeFantasia}
+          email={email}
+          onEmailChange={setEmail}
+          submitError={submitError}
+        />
       </form>
     </ModalDialog>
   );

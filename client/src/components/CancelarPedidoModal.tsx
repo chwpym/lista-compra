@@ -79,7 +79,7 @@ export function CancelarPedidoModal({
             autoFocus
             onClick={onClose}
             disabled={cancelMutation.isPending}
-            className="inline-flex min-h-10 items-center justify-center rounded-lg border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+            className="inline-flex min-h-10 items-center justify-center rounded-lg border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
           >
             Voltar
           </button>
@@ -95,16 +95,16 @@ export function CancelarPedidoModal({
       }
     >
       <div className="space-y-4">
-        <div className="flex items-start gap-3 rounded-xl border border-amber-200 bg-amber-50 p-3.5 text-sm text-amber-900">
-          <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" aria-hidden="true" />
+        <div className="flex items-start gap-3 rounded-xl border border-amber-200 bg-amber-50 p-3.5 text-sm text-amber-900 dark:border-amber-800/70 dark:bg-amber-950/40 dark:text-amber-200">
+          <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-600 dark:text-amber-400" aria-hidden="true" />
           <p>
-            Esta ação encerrará o <strong>Pedido #{pedido.numero}</strong> como cancelado e
+            Esta ação encerrará o <strong className="tabular-nums">Pedido #{pedido.numero}</strong> como cancelado e
             não poderá ser desfeita.
           </p>
         </div>
 
         {pedido.temItensDaLista && (
-          <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-sm select-none">
+          <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-sm select-none dark:border-slate-700 dark:bg-slate-800/70">
             <input
               type="checkbox"
               checked={devolverItensParaLista}
@@ -112,10 +112,10 @@ export function CancelarPedidoModal({
               className="mt-0.5 h-4 w-4 rounded border-slate-300 accent-amber-500"
             />
             <div>
-              <p className="font-semibold text-slate-900">
+              <p className="font-semibold text-slate-900 dark:text-slate-100">
                 Devolver itens vinculados para a Lista a Comprar
               </p>
-              <p className="mt-0.5 text-xs text-slate-600">
+              <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-300">
                 Os itens voltarão para o status <strong>A Comprar</strong> para serem pedidos
                 a outro fornecedor. Se desmarcar, os itens também serão marcados como cancelados.
               </p>
@@ -126,7 +126,7 @@ export function CancelarPedidoModal({
         {errorMsg && (
           <div
             role="alert"
-            className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs font-semibold text-red-700"
+            className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs font-semibold text-red-700 dark:border-red-900/70 dark:bg-red-950/60 dark:text-red-300"
           >
             {errorMsg}
           </div>

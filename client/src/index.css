@@ -1,9 +1,22 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+}
+
+:root.dark {
+  color-scheme: dark;
+}
 
 @layer base {
   :focus-visible {
     outline: 2px solid #d97706;
     outline-offset: 2px;
+  }
+
+  .dark :focus-visible {
+    outline-color: #fbbf24;
   }
 }
 
@@ -26,7 +39,7 @@
 
 .Drawer::backdrop {
   background: #020617;
-  opacity: calc(var(--drawer-backdrop) * 0.6);
+  opacity: calc(var(--drawer-backdrop) * 0.65);
 }
 
 .Drawer-scroller {
@@ -111,6 +124,10 @@ dialog.AppModal::backdrop {
   overscroll-behavior: contain;
 }
 
+.dark dialog.AppModal::backdrop {
+  background: rgb(2 6 23 / 0.78);
+}
+
 /* Abas acessíveis com indicador de forma independente de cor (Modern Web Guidance) */
 .AppTabs-tab {
   position: relative;
@@ -123,8 +140,28 @@ dialog.AppModal::backdrop {
   border-block-end: 3px solid #d97706;
 }
 
+.dark .AppTabs-tab[aria-selected="true"]::after {
+  border-block-end-color: #f59e0b;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
 @media print {
+  :root,
+  :root.dark {
+    color-scheme: light !important;
+  }
+
+  html,
   body {
-    background: #ffffff;
+    background: #ffffff !important;
+    color: #0f172a !important;
   }
 }

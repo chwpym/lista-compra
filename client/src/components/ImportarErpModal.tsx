@@ -95,7 +95,7 @@ export function ImportarErpModal({ isOpen, onClose }: ImportarErpModalProps) {
             type="button"
             disabled={importMutation.isPending}
             onClick={handleClose}
-            className="min-h-10 rounded-lg border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 disabled:opacity-50"
+            className="min-h-10 rounded-lg border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 disabled:opacity-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
           >
             {result ? 'Fechar' : 'Cancelar'}
           </button>
@@ -123,7 +123,7 @@ export function ImportarErpModal({ isOpen, onClose }: ImportarErpModalProps) {
       }
     >
       <form id="importar-erp-form" onSubmit={handleSubmit} className="space-y-4">
-        <div className="rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs text-slate-600">
+        <div className="rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs text-slate-600 dark:border-slate-700 dark:bg-slate-800/70 dark:text-slate-300">
           A importação preserva automaticamente os campos manuais (<strong>Aplicação</strong>,{' '}
           <strong>Código Fabricante</strong>, <strong>EAN</strong>), produtos avulsos sem código ERP
           e os vínculos de <strong>Códigos por Fornecedor</strong>.
@@ -132,7 +132,7 @@ export function ImportarErpModal({ isOpen, onClose }: ImportarErpModalProps) {
         {errorMessage && (
           <div
             role="alert"
-            className="rounded-lg border border-red-200 bg-red-50 px-3.5 py-2.5 text-sm font-medium text-red-700"
+            className="rounded-lg border border-red-200 bg-red-50 px-3.5 py-2.5 text-sm font-medium text-red-700 dark:border-red-900/70 dark:bg-red-950/60 dark:text-red-300"
           >
             {errorMessage}
           </div>
@@ -143,8 +143,8 @@ export function ImportarErpModal({ isOpen, onClose }: ImportarErpModalProps) {
             htmlFor="erp-txt-file"
             className={`flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed px-4 py-8 text-center transition ${
               selectedFile
-                ? 'border-amber-400 bg-amber-50/50'
-                : 'border-slate-300 bg-white hover:border-amber-400 hover:bg-slate-50'
+                ? 'border-amber-400 bg-amber-50/50 dark:border-amber-600 dark:bg-amber-950/30'
+                : 'border-slate-300 bg-white hover:border-amber-400 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800/50 dark:hover:border-amber-500 dark:hover:bg-slate-800'
             }`}
           >
             <input
@@ -158,53 +158,53 @@ export function ImportarErpModal({ isOpen, onClose }: ImportarErpModalProps) {
             />
             {selectedFile ? (
               <>
-                <FileText className="h-8 w-8 text-amber-600" aria-hidden="true" />
-                <p className="text-sm font-semibold text-slate-900">{selectedFile.name}</p>
-                <p className="text-xs text-slate-500">
+                <FileText className="h-8 w-8 text-amber-600 dark:text-amber-400" aria-hidden="true" />
+                <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">{selectedFile.name}</p>
+                <p className="text-xs text-slate-500 tabular-nums dark:text-slate-400">
                   {(selectedFile.size / 1024 / 1024).toFixed(2)} MB • Clique para trocar
                 </p>
               </>
             ) : (
               <>
-                <Upload className="h-8 w-8 text-slate-400" aria-hidden="true" />
-                <p className="text-sm font-semibold text-slate-800">
+                <Upload className="h-8 w-8 text-slate-400 dark:text-slate-500" aria-hidden="true" />
+                <p className="text-sm font-semibold text-slate-800 dark:text-slate-200">
                   Clique para selecionar o arquivo TXT do ERP
                 </p>
-                <p className="text-xs text-slate-500">Formato .TXT (máximo 15 MB)</p>
+                <p className="text-xs text-slate-500 dark:text-slate-400">Formato .TXT (máximo 15 MB)</p>
               </>
             )}
           </label>
         ) : (
-          <div className="space-y-3 rounded-xl border border-emerald-200 bg-emerald-50/60 p-4">
-            <div className="flex items-center gap-2 text-emerald-800">
+          <div className="space-y-3 rounded-xl border border-emerald-200 bg-emerald-50/60 p-4 dark:border-emerald-800/70 dark:bg-emerald-950/40">
+            <div className="flex items-center gap-2 text-emerald-800 dark:text-emerald-300">
               <CheckCircle2 className="h-5 w-5 shrink-0" aria-hidden="true" />
               <p className="text-sm font-bold">Importação concluída com sucesso</p>
             </div>
 
-            <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
-              <div className="rounded-lg border border-emerald-200 bg-white p-2.5">
-                <span className="block text-[11px] font-medium text-slate-500">Criados</span>
-                <span className="text-lg font-bold text-emerald-700">{result.criados}</span>
+            <div className="grid grid-cols-2 gap-2.5 tabular-nums sm:grid-cols-3">
+              <div className="rounded-lg border border-emerald-200 bg-white p-2.5 dark:border-emerald-800/60 dark:bg-slate-900">
+                <span className="block text-[11px] font-medium text-slate-500 dark:text-slate-400">Criados</span>
+                <span className="text-lg font-bold text-emerald-700 dark:text-emerald-400">{result.criados}</span>
               </div>
-              <div className="rounded-lg border border-emerald-200 bg-white p-2.5">
-                <span className="block text-[11px] font-medium text-slate-500">Atualizados</span>
-                <span className="text-lg font-bold text-slate-900">{result.atualizados}</span>
+              <div className="rounded-lg border border-emerald-200 bg-white p-2.5 dark:border-emerald-800/60 dark:bg-slate-900">
+                <span className="block text-[11px] font-medium text-slate-500 dark:text-slate-400">Atualizados</span>
+                <span className="text-lg font-bold text-slate-900 dark:text-slate-100">{result.atualizados}</span>
               </div>
-              <div className="rounded-lg border border-emerald-200 bg-white p-2.5">
-                <span className="block text-[11px] font-medium text-slate-500">Ignorados</span>
-                <span className="text-lg font-bold text-amber-700">{result.ignorados}</span>
+              <div className="rounded-lg border border-emerald-200 bg-white p-2.5 dark:border-emerald-800/60 dark:bg-slate-900">
+                <span className="block text-[11px] font-medium text-slate-500 dark:text-slate-400">Ignorados</span>
+                <span className="text-lg font-bold text-amber-700 dark:text-amber-400">{result.ignorados}</span>
               </div>
-              <div className="rounded-lg border border-emerald-200 bg-white p-2.5">
-                <span className="block text-[11px] font-medium text-slate-500">Linhas Lidas</span>
-                <span className="text-sm font-bold text-slate-800">{result.totalLinhasLidas}</span>
+              <div className="rounded-lg border border-emerald-200 bg-white p-2.5 dark:border-emerald-800/60 dark:bg-slate-900">
+                <span className="block text-[11px] font-medium text-slate-500 dark:text-slate-400">Linhas Lidas</span>
+                <span className="text-sm font-bold text-slate-800 dark:text-slate-200">{result.totalLinhasLidas}</span>
               </div>
-              <div className="rounded-lg border border-emerald-200 bg-white p-2.5">
-                <span className="block text-[11px] font-medium text-slate-500">Válidos Únicos</span>
-                <span className="text-sm font-bold text-slate-800">{result.totalValidos}</span>
+              <div className="rounded-lg border border-emerald-200 bg-white p-2.5 dark:border-emerald-800/60 dark:bg-slate-900">
+                <span className="block text-[11px] font-medium text-slate-500 dark:text-slate-400">Válidos Únicos</span>
+                <span className="text-sm font-bold text-slate-800 dark:text-slate-200">{result.totalValidos}</span>
               </div>
-              <div className="rounded-lg border border-emerald-200 bg-white p-2.5">
-                <span className="block text-[11px] font-medium text-slate-500">Tempo</span>
-                <span className="text-sm font-bold text-slate-800">{result.duracaoMs} ms</span>
+              <div className="rounded-lg border border-emerald-200 bg-white p-2.5 dark:border-emerald-800/60 dark:bg-slate-900">
+                <span className="block text-[11px] font-medium text-slate-500 dark:text-slate-400">Tempo</span>
+                <span className="text-sm font-bold text-slate-800 dark:text-slate-200">{result.duracaoMs} ms</span>
               </div>
             </div>
           </div>

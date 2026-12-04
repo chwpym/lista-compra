@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef } from 'react';
 import { NavLink } from 'react-router-dom';
 import { LogOut, Wrench, X } from 'lucide-react';
+import { ThemeToggle } from '@/components/ThemeToggle';
 import { NAV_ITEMS } from '@/config/navigation';
 import type { Empresa, User } from '@/types/auth';
 
@@ -196,8 +197,10 @@ export function MobileDrawer({
             })}
           </ul>
 
-          <div className="border-t border-slate-800 p-4">
-            <div className="mb-3 flex items-center justify-between gap-2">
+          <div className="space-y-3 border-t border-slate-800 p-4">
+            <ThemeToggle variant="full" />
+
+            <div className="flex items-center justify-between gap-2">
               <div className="min-w-0">
                 <p className="truncate text-sm font-medium text-white">{user.nome}</p>
                 <p className="truncate text-xs text-slate-400">{user.email}</p>

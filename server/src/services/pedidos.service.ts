@@ -1,359 +1,56 @@
 import {
-  Prisma,
+  PapelPessoa,
   StatusListaCompra,
   StatusPedido,
   StatusPedidoItem,
 } from '@prisma/client';
 import { decimalToNumber, normalizeOptionalString } from '../lib/documento';
+import { assertEmpresaAtiva } from '../lib/empresa';
 import { AppError } from '../lib/errors';
+import { prisma } from '../lib/prisma';
+import type { CreatePedidoBody } from '../schemas/pedidos.schemas';
+import { loadSerializedPedidoDetail } from './pedidos-query.service';
+import {
+  assertPedidoPermiteEditarItens,
+  assertPedidoPodeSerCancelado,
+  buildDescricaoSnapshot,
+  calcularResumoPedido,
+  validateListaItensParaPedido,
+} from './pedidos-regras';
+import type {
+  GerarPedidoExtraItemInput,
+  GerarPedidoListaItemInput,
+  ListaCompraItemTxRecord,
+  PedidosTxClient,
+  ProdutoTxRecord,
+} from './pedidos-tx.types';
 
-export interface SnapshotInput {
-  produto?: {
-    marca?: string | null;
-    descricao: string;
-    codigoErp?: string | null;
-    codigoFabricante?: string | null;
-  } | null;
-  marcaLivre?: string | null;
-  descricaoLivre?: string | null;
-  codigoLivre?: string | null;
-  marca?: string | null;
-  descricao?: string | null;
-  codigo?: string | null;
-}
-
-export function buildDescricaoSnapshot(input: SnapshotInput): string {
-  if (input.produto) {
-    const marca = normalizeOptionalString(input.produto.marca);
-    const descricao = input.produto.descricao.trim();
-    const codigo =
-      normalizeOptionalString(input.produto.codigoErp) ??
-      normalizeOptionalString(input.produto.codigoFabricante);
-
-    const base = marca ? `[${marca}] ${descricao}` : descricao;
-    if (codigo && descricao.toUpperCase() !== codigo.toUpperCase()) {
-      return `${base} (${codigo})`;
-    }
-    return base;
-  }
-
-  const marca = normalizeOptionalString(input.marcaLivre ?? input.marca);
-  const codigo = normalizeOptionalString(input.codigoLivre ?? input.codigo);
-  const descricao =
-    normalizeOptionalString(input.descricaoLivre ?? input.descricao) ??
-    codigo ??
-    'Item avulso';
-
-  const base = marca ? `[${marca}] ${descricao}` : descricao;
-  if (codigo && descricao.toUpperCase() !== codigo.toUpperCase()) {
-    return `${base} (${codigo})`;
-  }
-  return base;
-}
-
-export interface ListaItemValidacao {
-  id: string;
-  empresaId: string;
-  status: StatusListaCompra;
-}
-
-export function validateListaItensParaPedido(params: {
-  requestedIds: string[];
-  foundItems: ListaItemValidacao[];
-  empresaId: string;
-}): void {
-  const uniqueRequestedIds = Array.from(new Set(params.requestedIds));
-  const byId = new Map(params.foundItems.map((item) => [item.id, item]));
-
-  for (const id of uniqueRequestedIds) {
-    const item = byId.get(id);
-    if (!item) {
-      throw new AppError(
-        409,
-        'Um ou mais itens selecionados não foram encontrados na lista de compras.',
-        'LISTA_ITEM_NAO_ENCONTRADO',
-      );
-    }
-
-    if (item.empresaId !== params.empresaId) {
-      throw new AppError(
-        409,
-        'Um ou mais itens selecionados pertencem a outra empresa.',
-        'LISTA_ITEM_EMPRESA_INVALIDA',
-      );
-    }
-
-    if (item.status !== StatusListaCompra.A_COMPRAR) {
-      throw new AppError(
-        409,
-        'Um ou mais itens selecionados já foram incluídos em outro pedido ou cancelados. Atualize a lista.',
-        'LISTA_ITEM_CONFLITO',
-      );
-    }
-  }
-}
-
-export interface PedidoStatusValidacao {
-  status: StatusPedido;
-  itens: Array<{
-    quantidadeRecebida: Prisma.Decimal | number;
-  }>;
-}
-
-export function assertPedidoPodeSerCancelado(pedido: PedidoStatusValidacao): void {
-  if (pedido.status !== StatusPedido.ABERTO) {
-    throw new AppError(
-      409,
-      'Somente pedidos com status ABERTO podem ser cancelados.',
-      'PEDIDO_NAO_CANCELAVEL',
-    );
-  }
-
-  const possuiRecebimento = pedido.itens.some(
-    (item) => (decimalToNumber(item.quantidadeRecebida) ?? 0) > 0,
-  );
-
-  if (possuiRecebimento) {
-    throw new AppError(
-      409,
-      'Este pedido já possui quantidades recebidas e não pode ser cancelado.',
-      'PEDIDO_COM_RECEBIMENTO',
-    );
-  }
-}
-
-export function assertPedidoPermiteEditarItens(pedido: PedidoStatusValidacao): void {
-  if (pedido.status !== StatusPedido.ABERTO) {
-    throw new AppError(
-      409,
-      'Somente pedidos com status ABERTO permitem alterar itens.',
-      'PEDIDO_NAO_EDITAVEL',
-    );
-  }
-
-  const possuiRecebimento = pedido.itens.some(
-    (item) => (decimalToNumber(item.quantidadeRecebida) ?? 0) > 0,
-  );
-
-  if (possuiRecebimento) {
-    throw new AppError(
-      409,
-      'Este pedido já possui quantidades recebidas e não permite alterar itens.',
-      'PEDIDO_COM_RECEBIMENTO',
-    );
-  }
-}
-
-export interface PedidoResumo {
-  totalItens: number;
-  itensRecebidosCompletos: number;
-  totalQuantidadePedida: number;
-  totalQuantidadeRecebida: number;
-  percentualRecebido: number;
-  valorTotalEstimado: number | null;
-}
-
-export function calcularResumoPedido(
-  itens: Array<{
-    quantidadePedida: Prisma.Decimal | number;
-    quantidadeRecebida: Prisma.Decimal | number;
-    valorUnitario?: Prisma.Decimal | number | null;
-    status?: StatusPedidoItem;
-  }>,
-): PedidoResumo {
-  let totalQuantidadePedida = 0;
-  let totalQuantidadeRecebida = 0;
-  let itensRecebidosCompletos = 0;
-  let somaValorEstimado = 0;
-  let possuiValorUnitario = false;
-
-  for (const item of itens) {
-    const pedida = decimalToNumber(item.quantidadePedida) ?? 0;
-    const recebida = decimalToNumber(item.quantidadeRecebida) ?? 0;
-    const valorUnitario = decimalToNumber(item.valorUnitario);
-
-    totalQuantidadePedida += pedida;
-    totalQuantidadeRecebida += recebida;
-
-    if (
-      item.status === StatusPedidoItem.RECEBIDO ||
-      (pedida > 0 && recebida >= pedida)
-    ) {
-      itensRecebidosCompletos += 1;
-    }
-
-    if (valorUnitario !== null) {
-      possuiValorUnitario = true;
-      somaValorEstimado += pedida * valorUnitario;
-    }
-  }
-
-  const percentualRecebido =
-    totalQuantidadePedida > 0
-      ? Math.min(100, Math.round((totalQuantidadeRecebida / totalQuantidadePedida) * 100))
-      : 0;
-
-  return {
-    totalItens: itens.length,
-    itensRecebidosCompletos,
-    totalQuantidadePedida: Number(totalQuantidadePedida.toFixed(4)),
-    totalQuantidadeRecebida: Number(totalQuantidadeRecebida.toFixed(4)),
-    percentualRecebido,
-    valorTotalEstimado: possuiValorUnitario
-      ? Number(somaValorEstimado.toFixed(2))
-      : null,
-  };
-}
-
-export interface GerarPedidoListaItemInput {
-  listaItemId: string;
-  quantidadePedida?: number;
-  valorUnitario?: number | null;
-}
-
-export interface GerarPedidoExtraItemInput {
-  produtoId?: string | null;
-  codigo?: string | null;
-  marca?: string | null;
-  descricao?: string | null;
-  quantidadePedida: number;
-  valorUnitario?: number | null;
-}
-
-export interface GerarPedidoTxParams {
-  empresaId: string;
-  fornecedorId: string;
-  criadoPorId: string;
-  observacao?: string | null;
-  itensLista: GerarPedidoListaItemInput[];
-  itensExtras: GerarPedidoExtraItemInput[];
-}
-
-export interface ListaCompraItemTxRecord {
-  id: string;
-  empresaId: string;
-  produtoId: string | null;
-  codigoLivre: string | null;
-  marcaLivre: string | null;
-  descricaoLivre: string | null;
-  quantidade: Prisma.Decimal | number;
-  status: StatusListaCompra;
-  produto: {
-    id: string;
-    codigoErp: string | null;
-    codigoFabricante: string | null;
-    marca: string | null;
-    descricao: string;
-  } | null;
-}
-
-export interface ProdutoTxRecord {
-  id: string;
-  codigoErp: string | null;
-  codigoFabricante: string | null;
-  marca: string | null;
-  descricao: string;
-}
-
-export interface PedidosTxClient {
-  listaCompraItem: {
-    findMany(args: {
-      where: { id: { in: string[] } };
-      include: {
-        produto: {
-          select: {
-            id: true;
-            codigoErp: true;
-            codigoFabricante: true;
-            marca: true;
-            descricao: true;
-          };
-        };
-      };
-    }): Promise<ListaCompraItemTxRecord[]>;
-    updateMany(args: {
-      where: {
-        id: string | { in: string[] };
-        empresaId?: string;
-        status?: StatusListaCompra;
-      };
-      data: {
-        status: StatusListaCompra;
-        pedidoItemId?: string | null;
-      };
-    }): Promise<{ count: number }>;
-  };
-  produto: {
-    findMany(args: {
-      where: { id: { in: string[] } };
-      select: {
-        id: true;
-        codigoErp: true;
-        codigoFabricante: true;
-        marca: true;
-        descricao: true;
-      };
-    }): Promise<ProdutoTxRecord[]>;
-  };
-  pedido: {
-    create(args: {
-      data: {
-        empresaId: string;
-        fornecedorId: string;
-        observacao: string | null;
-        status: StatusPedido;
-        criadoPorId: string;
-      };
-      select: { id: true };
-    }): Promise<{ id: string }>;
-    findFirst(args: {
-      where: { id: string; empresaId?: string };
-      include: {
-        itens: {
-          include: {
-            listaCompraItens: {
-              select: { id: true };
-            };
-          };
-        };
-      };
-    }): Promise<{
-      id: string;
-      status: StatusPedido;
-      itens: Array<{
-        id: string;
-        quantidadeRecebida: Prisma.Decimal | number;
-        listaCompraItens: Array<{ id: string }>;
-      }>;
-    } | null>;
-    update(args: {
-      where: { id: string };
-      data: { status: StatusPedido };
-    }): Promise<unknown>;
-  };
-  pedidoItem: {
-    create(args: {
-      data: {
-        pedidoId: string;
-        produtoId: string | null;
-        descricaoSnapshot: string;
-        quantidadePedida: number;
-        quantidadeRecebida: number;
-        valorUnitario: number | null;
-        status: StatusPedidoItem;
-      };
-      select: { id: true };
-    }): Promise<{ id: string }>;
-    updateMany(args: {
-      where: { pedidoId: string };
-      data: { status: StatusPedidoItem };
-    }): Promise<{ count: number }>;
-  };
-}
+export {
+  assertPedidoPermiteEditarItens,
+  assertPedidoPodeSerCancelado,
+  buildDescricaoSnapshot,
+  calcularResumoPedido,
+  validateListaItensParaPedido,
+};
+export type {
+  GerarPedidoExtraItemInput,
+  GerarPedidoListaItemInput,
+  ListaCompraItemTxRecord,
+  PedidosTxClient,
+  ProdutoTxRecord,
+};
+export { adicionarItemAoPedido, removerItemDoPedido } from './pedidos-itens.service';
 
 export async function executarGeracaoPedidoTx(
   tx: PedidosTxClient,
-  params: GerarPedidoTxParams,
+  params: {
+    empresaId: string;
+    fornecedorId: string;
+    criadoPorId: string;
+    observacao?: string | null;
+    itensLista: GerarPedidoListaItemInput[];
+    itensExtras: GerarPedidoExtraItemInput[];
+  },
 ): Promise<string> {
   const uniqueListaInputs: GerarPedidoListaItemInput[] = [];
   const seenListaIds = new Set<string>();
@@ -379,56 +76,33 @@ export async function executarGeracaoPedidoTx(
       where: { id: { in: requestedListaIds } },
       include: {
         produto: {
-          select: {
-            id: true,
-            codigoErp: true,
-            codigoFabricante: true,
-            marca: true,
-            descricao: true,
-          },
+          select: { id: true, codigoErp: true, codigoFabricante: true, marca: true, descricao: true },
         },
       },
     });
-
     validateListaItensParaPedido({
       requestedIds: requestedListaIds,
       foundItems: foundListaItems,
       empresaId: params.empresaId,
     });
-
     listaMap = new Map(foundListaItems.map((item) => [item.id, item]));
   }
 
   const extraProdutoIds = Array.from(
     new Set(
-      params.itensExtras
-        .map((item) => item.produtoId)
-        .filter((id): id is string => Boolean(id)),
+      params.itensExtras.map((item) => item.produtoId).filter((id): id is string => Boolean(id)),
     ),
   );
-
   const extraProdutosMap = new Map<string, ProdutoTxRecord>();
   if (extraProdutoIds.length > 0) {
     const produtos = await tx.produto.findMany({
       where: { id: { in: extraProdutoIds } },
-      select: {
-        id: true,
-        codigoErp: true,
-        codigoFabricante: true,
-        marca: true,
-        descricao: true,
-      },
+      select: { id: true, codigoErp: true, codigoFabricante: true, marca: true, descricao: true },
     });
-    for (const prod of produtos) {
-      extraProdutosMap.set(prod.id, prod);
-    }
+    for (const prod of produtos) extraProdutosMap.set(prod.id, prod);
     for (const prodId of extraProdutoIds) {
       if (!extraProdutosMap.has(prodId)) {
-        throw new AppError(
-          404,
-          'Produto informado nos itens extras não foi encontrado.',
-          'PRODUTO_NOT_FOUND',
-        );
+        throw new AppError(404, 'Produto informado nos itens extras não foi encontrado.', 'PRODUTO_NOT_FOUND');
       }
     }
   }
@@ -450,11 +124,7 @@ export async function executarGeracaoPedidoTx(
       listaInput.quantidadePedida ?? (decimalToNumber(listaItem.quantidade) ?? 1);
 
     if (!Number.isFinite(quantidadePedida) || quantidadePedida <= 0) {
-      throw new AppError(
-        400,
-        'Quantidade pedida deve ser maior que zero.',
-        'QUANTIDADE_INVALIDA',
-      );
+      throw new AppError(400, 'Quantidade pedida deve ser maior que zero.', 'QUANTIDADE_INVALIDA');
     }
 
     const pedidoItem = await tx.pedidoItem.create({
@@ -476,15 +146,8 @@ export async function executarGeracaoPedidoTx(
     });
 
     const updated = await tx.listaCompraItem.updateMany({
-      where: {
-        id: listaItem.id,
-        empresaId: params.empresaId,
-        status: StatusListaCompra.A_COMPRAR,
-      },
-      data: {
-        status: StatusListaCompra.EM_PEDIDO,
-        pedidoItemId: pedidoItem.id,
-      },
+      where: { id: listaItem.id, empresaId: params.empresaId, status: StatusListaCompra.A_COMPRAR },
+      data: { status: StatusListaCompra.EM_PEDIDO, pedidoItemId: pedidoItem.id },
     });
 
     if (updated.count !== 1) {
@@ -499,13 +162,8 @@ export async function executarGeracaoPedidoTx(
   for (const extra of params.itensExtras) {
     const produto = extra.produtoId ? (extraProdutosMap.get(extra.produtoId) ?? null) : null;
     if (!produto && !normalizeOptionalString(extra.descricao) && !normalizeOptionalString(extra.codigo)) {
-      throw new AppError(
-        400,
-        'Cada item extra deve possuir um produto vinculado ou descrição/código.',
-        'ITEM_EXTRA_INVALIDO',
-      );
+      throw new AppError(400, 'Cada item extra deve possuir um produto vinculado ou descrição/código.', 'ITEM_EXTRA_INVALIDO');
     }
-
     await tx.pedidoItem.create({
       data: {
         pedidoId: pedido.id,
@@ -530,69 +188,79 @@ export async function executarGeracaoPedidoTx(
 
 export async function executarCancelamentoPedidoTx(
   tx: PedidosTxClient,
-  params: {
-    pedidoId: string;
-    empresaId?: string;
-    devolverItensParaLista: boolean;
-  },
+  params: { pedidoId: string; empresaId?: string; devolverItensParaLista: boolean },
 ): Promise<{ pedidoId: string; itensDevolvidos: number }> {
   const pedido = await tx.pedido.findFirst({
-    where: {
-      id: params.pedidoId,
-      ...(params.empresaId ? { empresaId: params.empresaId } : {}),
-    },
-    include: {
-      itens: {
-        include: {
-          listaCompraItens: {
-            select: { id: true },
-          },
-        },
-      },
-    },
+    where: { id: params.pedidoId, ...(params.empresaId ? { empresaId: params.empresaId } : {}) },
+    include: { itens: { include: { listaCompraItens: { select: { id: true } } } } },
   });
 
-  if (!pedido) {
-    throw new AppError(404, 'Pedido não encontrado', 'NOT_FOUND');
-  }
-
+  if (!pedido) throw new AppError(404, 'Pedido não encontrado', 'NOT_FOUND');
   assertPedidoPodeSerCancelado(pedido);
 
-  await tx.pedido.update({
-    where: { id: pedido.id },
-    data: { status: StatusPedido.CANCELADO },
-  });
+  await tx.pedido.update({ where: { id: pedido.id }, data: { status: StatusPedido.CANCELADO } });
+  await tx.pedidoItem.updateMany({ where: { pedidoId: pedido.id }, data: { status: StatusPedidoItem.CANCELADO } });
 
-  await tx.pedidoItem.updateMany({
-    where: { pedidoId: pedido.id },
-    data: { status: StatusPedidoItem.CANCELADO },
-  });
-
-  const linkedListaIds = pedido.itens.flatMap((item) =>
-    item.listaCompraItens.map((listaItem) => listaItem.id),
-  );
-
+  const linkedListaIds = pedido.itens.flatMap((item) => item.listaCompraItens.map((l) => l.id));
   if (linkedListaIds.length > 0) {
-    if (params.devolverItensParaLista) {
-      await tx.listaCompraItem.updateMany({
-        where: { id: { in: linkedListaIds } },
-        data: {
-          status: StatusListaCompra.A_COMPRAR,
-          pedidoItemId: null,
-        },
-      });
-    } else {
-      await tx.listaCompraItem.updateMany({
-        where: { id: { in: linkedListaIds } },
-        data: {
-          status: StatusListaCompra.CANCELADO,
-        },
-      });
-    }
+    await tx.listaCompraItem.updateMany({
+      where: { id: { in: linkedListaIds } },
+      data: params.devolverItensParaLista
+        ? { status: StatusListaCompra.A_COMPRAR, pedidoItemId: null }
+        : { status: StatusListaCompra.CANCELADO },
+    });
   }
 
-  return {
-    pedidoId: pedido.id,
-    itensDevolvidos: params.devolverItensParaLista ? linkedListaIds.length : 0,
-  };
+  return { pedidoId: pedido.id, itensDevolvidos: params.devolverItensParaLista ? linkedListaIds.length : 0 };
+}
+
+export async function criarPedido(empresaId: string, userId: string, body: CreatePedidoBody) {
+  await assertEmpresaAtiva(empresaId);
+
+  const fornecedor = await prisma.pessoa.findUnique({
+    where: { id: body.fornecedorId },
+    select: { id: true, ativo: true, papel: true },
+  });
+  if (!fornecedor || !fornecedor.ativo) {
+    throw new AppError(404, 'Fornecedor não encontrado ou inativo.', 'FORNECEDOR_NOT_FOUND');
+  }
+  if (fornecedor.papel === PapelPessoa.CLIENTE) {
+    throw new AppError(400, 'A pessoa selecionada está cadastrada apenas como Cliente e não pode receber pedidos de compra.', 'FORNECEDOR_PAPEL_INVALIDO');
+  }
+
+  const itensListaMap = new Map<string, GerarPedidoListaItemInput>();
+  for (const item of body.itensLista) itensListaMap.set(item.listaItemId, item);
+  for (const listaItemId of body.listaItemIds) {
+    if (!itensListaMap.has(listaItemId)) itensListaMap.set(listaItemId, { listaItemId });
+  }
+
+  const itensLista = Array.from(itensListaMap.values());
+  if (itensLista.length === 0 && body.itensExtras.length === 0) {
+    throw new AppError(400, 'Selecione ao menos um item da lista ou adicione um item extra para gerar o pedido.', 'PEDIDO_SEM_ITENS');
+  }
+
+  const createdPedidoId = await prisma.$transaction((tx) =>
+    executarGeracaoPedidoTx(tx, {
+      empresaId,
+      fornecedorId: fornecedor.id,
+      criadoPorId: userId,
+      observacao: body.observacao,
+      itensLista,
+      itensExtras: body.itensExtras,
+    }),
+  );
+
+  return loadSerializedPedidoDetail(createdPedidoId, empresaId);
+}
+
+export async function cancelarPedido(
+  pedidoId: string,
+  empresaId: string | undefined,
+  devolverItensParaLista: boolean,
+) {
+  const result = await prisma.$transaction((tx) =>
+    executarCancelamentoPedidoTx(tx, { pedidoId, empresaId, devolverItensParaLista }),
+  );
+  const pedido = await loadSerializedPedidoDetail(result.pedidoId, empresaId);
+  return { pedido, itensDevolvidos: result.itensDevolvidos };
 }

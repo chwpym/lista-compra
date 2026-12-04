@@ -102,7 +102,7 @@ export function EditarListaItemModal({ item, onClose }: EditarListaItemModalProp
           <button
             type="button"
             onClick={onClose}
-            className="inline-flex min-h-10 items-center justify-center rounded-lg border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+            className="inline-flex min-h-10 items-center justify-center rounded-lg border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
           >
             Cancelar
           </button>
@@ -119,11 +119,11 @@ export function EditarListaItemModal({ item, onClose }: EditarListaItemModalProp
     >
       <form id="editar-lista-item-form" onSubmit={handleSubmit} className="space-y-4">
         {item?.produtoId === null && (
-          <div className="grid gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3 sm:grid-cols-2">
+          <div className="grid gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-slate-700 dark:bg-slate-800/60 sm:grid-cols-2">
             <div className="sm:col-span-2">
               <label
                 htmlFor="edit-descricao-livre"
-                className="mb-1 block text-xs font-semibold text-slate-700"
+                className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300"
               >
                 Descrição da peça
               </label>
@@ -132,13 +132,13 @@ export function EditarListaItemModal({ item, onClose }: EditarListaItemModalProp
                 type="text"
                 value={descricaoLivre}
                 onChange={(e) => setDescricaoLivre(e.target.value)}
-                className="min-h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm"
+                className="min-h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
               />
             </div>
             <div>
               <label
                 htmlFor="edit-codigo-livre"
-                className="mb-1 block text-xs font-semibold text-slate-700"
+                className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300"
               >
                 Código / Referência
               </label>
@@ -147,13 +147,13 @@ export function EditarListaItemModal({ item, onClose }: EditarListaItemModalProp
                 type="text"
                 value={codigoLivre}
                 onChange={(e) => setCodigoLivre(e.target.value)}
-                className="min-h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm"
+                className="min-h-10 w-full rounded-lg border border-slate-300 bg-white px-3 font-mono text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
               />
             </div>
             <div>
               <label
                 htmlFor="edit-marca-livre"
-                className="mb-1 block text-xs font-semibold text-slate-700"
+                className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300"
               >
                 Marca
               </label>
@@ -162,13 +162,13 @@ export function EditarListaItemModal({ item, onClose }: EditarListaItemModalProp
                 type="text"
                 value={marcaLivre}
                 onChange={(e) => setMarcaLivre(e.target.value)}
-                className="min-h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm"
+                className="min-h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
               />
             </div>
             <div className="sm:col-span-2">
               <label
                 htmlFor="edit-aplicacao-livre"
-                className="mb-1 block text-xs font-semibold text-slate-700"
+                className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300"
               >
                 Aplicação / Veículo
               </label>
@@ -177,7 +177,7 @@ export function EditarListaItemModal({ item, onClose }: EditarListaItemModalProp
                 type="text"
                 value={aplicacaoLivre}
                 onChange={(e) => setAplicacaoLivre(e.target.value)}
-                className="min-h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm"
+                className="min-h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
               />
             </div>
           </div>
@@ -187,7 +187,7 @@ export function EditarListaItemModal({ item, onClose }: EditarListaItemModalProp
           <div>
             <label
               htmlFor="edit-lista-qtd"
-              className="mb-1 block text-xs font-semibold text-slate-700"
+              className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300"
             >
               Quantidade *
             </label>
@@ -199,12 +199,12 @@ export function EditarListaItemModal({ item, onClose }: EditarListaItemModalProp
               autoFocus
               value={quantidade}
               onChange={(e) => setQuantidade(e.target.value)}
-              className="min-h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm font-semibold"
+              className="min-h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm font-semibold text-slate-900 tabular-nums dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
             />
           </div>
 
           <div className="flex items-end">
-            <label className="inline-flex min-h-10 w-full cursor-pointer items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 text-sm font-semibold text-slate-800 select-none">
+            <label className="inline-flex min-h-10 w-full cursor-pointer items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 text-sm font-semibold text-slate-800 select-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
               <input
                 type="checkbox"
                 checked={urgente}
@@ -219,7 +219,7 @@ export function EditarListaItemModal({ item, onClose }: EditarListaItemModalProp
         <div>
           <label
             htmlFor="edit-lista-obs"
-            className="mb-1 block text-xs font-semibold text-slate-700"
+            className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300"
           >
             Observação (ex.: Cliente aguardando)
           </label>
@@ -228,14 +228,14 @@ export function EditarListaItemModal({ item, onClose }: EditarListaItemModalProp
             rows={2}
             value={observacao}
             onChange={(e) => setObservacao(e.target.value)}
-            className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
+            className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
           />
         </div>
 
         {formError && (
           <div
             role="alert"
-            className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs font-semibold text-red-700"
+            className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs font-semibold text-red-700 dark:border-red-900/70 dark:bg-red-950/60 dark:text-red-300"
           >
             {formError}
           </div>

@@ -5,6 +5,7 @@ import { ProtectedRoute } from '@/components/ProtectedRoute';
 import { NAV_ITEMS } from '@/config/navigation';
 import { AuthProvider } from '@/contexts/AuthContext';
 import { EmpresaProvider } from '@/contexts/EmpresaContext';
+import { ThemeProvider } from '@/contexts/ThemeContext';
 import { ListaCompraPage } from '@/pages/ListaCompraPage';
 import { LoginPage } from '@/pages/LoginPage';
 import { PedidoDetalhePage } from '@/pages/PedidoDetalhePage';
@@ -25,9 +26,10 @@ const queryClient = new QueryClient({
 export function App() {
   return (
     <QueryClientProvider client={queryClient}>
-      <BrowserRouter>
-        <AuthProvider>
-          <EmpresaProvider>
+      <ThemeProvider>
+        <BrowserRouter>
+          <AuthProvider>
+            <EmpresaProvider>
             <Routes>
               <Route path="/login" element={<LoginPage />} />
 
@@ -61,6 +63,7 @@ export function App() {
           </EmpresaProvider>
         </AuthProvider>
       </BrowserRouter>
+      </ThemeProvider>
     </QueryClientProvider>
   );
 }
