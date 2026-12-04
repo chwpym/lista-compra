@@ -1,4 +1,5 @@
-import { CheckCircle2, Layers } from 'lucide-react';
+import { Link, useSearchParams } from 'react-router-dom';
+import { CheckCircle2, Layers, ShoppingCart } from 'lucide-react';
 import type { NavItemConfig } from '@/config/navigation';
 import { useAuth } from '@/contexts/AuthContext';
 import { useEmpresa } from '@/contexts/EmpresaContext';
@@ -10,6 +11,8 @@ interface PlaceholderPageProps {
 export function PlaceholderPage({ item }: PlaceholderPageProps) {
   const { user } = useAuth();
   const { empresaAtiva } = useEmpresa();
+  const [searchParams] = useSearchParams();
+  const pedidoId = searchParams.get('pedidoId');
   const Icon = item.icon;
 
   return (
@@ -30,6 +33,20 @@ export function PlaceholderPage({ item }: PlaceholderPageProps) {
             <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600">
               {item.summary}
             </p>
+            {pedidoId && item.path === '/xml' && (
+              <div className="mt-3 inline-flex flex-wrap items-center gap-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs font-medium text-amber-900">
+                <ShoppingCart className="h-4 w-4 shrink-0 text-amber-700" aria-hidden="true" />
+                <span>
+                  Pedido pré-selecionado para conferência futura. Quando a {item.phase} estiver ativa, a importação vinculará automaticamente este pedido.
+                </span>
+                <Link
+                  to={`/pedidos/${pedidoId}`}
+                  className="font-bold underline hover:text-amber-950"
+                >
+                  Voltar ao pedido
+                </Link>
+              </div>
+            )}
           </div>
         </div>
       </div>

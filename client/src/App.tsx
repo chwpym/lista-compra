@@ -5,7 +5,10 @@ import { ProtectedRoute } from '@/components/ProtectedRoute';
 import { NAV_ITEMS } from '@/config/navigation';
 import { AuthProvider } from '@/contexts/AuthContext';
 import { EmpresaProvider } from '@/contexts/EmpresaContext';
+import { ListaCompraPage } from '@/pages/ListaCompraPage';
 import { LoginPage } from '@/pages/LoginPage';
+import { PedidoDetalhePage } from '@/pages/PedidoDetalhePage';
+import { PedidosPage } from '@/pages/PedidosPage';
 import { PessoasPage } from '@/pages/PessoasPage';
 import { PlaceholderPage } from '@/pages/PlaceholderPage';
 import { ProdutosPage } from '@/pages/ProdutosPage';
@@ -33,7 +36,11 @@ export function App() {
                   <Route index element={<Navigate to="/lista" replace />} />
                   {NAV_ITEMS.map((item) => {
                     let element = <PlaceholderPage item={item} />;
-                    if (item.path === '/pessoas') {
+                    if (item.path === '/lista') {
+                      element = <ListaCompraPage />;
+                    } else if (item.path === '/pedidos') {
+                      element = <PedidosPage />;
+                    } else if (item.path === '/pessoas') {
                       element = <PessoasPage />;
                     } else if (item.path === '/produtos') {
                       element = <ProdutosPage />;
@@ -46,6 +53,7 @@ export function App() {
                       />
                     );
                   })}
+                  <Route path="/pedidos/:id" element={<PedidoDetalhePage />} />
                   <Route path="*" element={<Navigate to="/lista" replace />} />
                 </Route>
               </Route>

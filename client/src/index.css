@@ -122,3 +122,9 @@ dialog.AppModal::backdrop {
   inset: auto 0 0;
   border-block-end: 3px solid #d97706;
 }
+
+@media print {
+  body {
+    background: #ffffff;
+  }
+}

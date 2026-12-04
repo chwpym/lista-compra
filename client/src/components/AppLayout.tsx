@@ -29,7 +29,7 @@ export function AppLayout() {
     <div className="flex min-h-screen bg-slate-50 text-slate-900">
       {/* Sidebar fixa no desktop */}
       <aside
-        className="hidden lg:flex lg:w-64 lg:shrink-0 lg:flex-col lg:border-r lg:border-slate-800 lg:bg-slate-900 lg:text-slate-100"
+        className="hidden lg:flex lg:w-64 lg:shrink-0 lg:flex-col lg:border-r lg:border-slate-800 lg:bg-slate-900 lg:text-slate-100 print:hidden"
         aria-label="Menu lateral"
       >
         <div className="flex h-16 items-center gap-3 border-b border-slate-800 px-5">
@@ -102,7 +102,7 @@ export function AppLayout() {
 
       {/* Área principal */}
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-20 flex h-14 shrink-0 items-center justify-between gap-3 border-b border-slate-200 bg-white px-4 lg:px-6">
+        <header className="sticky top-0 z-20 flex h-14 shrink-0 items-center justify-between gap-3 border-b border-slate-200 bg-white px-4 lg:px-6 print:hidden">
           <div className="flex min-w-0 items-center gap-3">
             <button
               type="button"

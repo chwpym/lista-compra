@@ -9,6 +9,8 @@ import { registerErrorHandler } from './plugins/error-handler';
 import { authRoutes } from './routes/auth.routes';
 import { empresasRoutes } from './routes/empresas.routes';
 import { healthRoutes } from './routes/health.routes';
+import { listaCompraRoutes } from './routes/lista-compra.routes';
+import { pedidosRoutes } from './routes/pedidos.routes';
 import { pessoasRoutes } from './routes/pessoas.routes';
 import { produtosRoutes } from './routes/produtos.routes';
 
@@ -32,6 +34,8 @@ export async function buildApp(): Promise<FastifyInstance> {
   await app.register(empresasRoutes);
   await app.register(pessoasRoutes);
   await app.register(produtosRoutes);
+  await app.register(listaCompraRoutes);
+  await app.register(pedidosRoutes);
 
   const clientDistPath = path.resolve(__dirname, '../../client/dist');
   const indexHtmlPath = path.join(clientDistPath, 'index.html');

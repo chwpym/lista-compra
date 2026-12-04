@@ -28,7 +28,7 @@ export const NAV_ITEMS: NavItemConfig[] = [
     path: '/pedidos',
     label: 'Pedidos',
     icon: ShoppingCart,
-    phase: 'Fase 4',
+    phase: 'Fase 3',
     summary:
       'Agrupamento de itens da lista por fornecedor, emissão de pedidos de compra e controle de recebimento parcial.',
   },
@@ -36,7 +36,7 @@ export const NAV_ITEMS: NavItemConfig[] = [
     path: '/xml',
     label: 'Importar XML',
     icon: FileCode2,
-    phase: 'Fase 5',
+    phase: 'Fase 4',
     summary:
       'Importação de NF-e em XML com vínculo De-Para de códigos de fornecedor, fator de conversão e baixa automática nos pedidos.',
   },
