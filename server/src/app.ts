@@ -7,6 +7,7 @@ import { env } from './config/env';
 import { registerAuthPlugins } from './plugins/auth';
 import { registerErrorHandler } from './plugins/error-handler';
 import { authRoutes } from './routes/auth.routes';
+import { dashboardRoutes } from './routes/dashboard.routes';
 import { empresasRoutes } from './routes/empresas.routes';
 import { healthRoutes } from './routes/health.routes';
 import { listaCompraRoutes } from './routes/lista-compra.routes';
@@ -40,6 +41,7 @@ export async function buildApp(): Promise<FastifyInstance> {
   await app.register(listaCompraRoutes);
   await app.register(pedidosRoutes);
   await app.register(consultasRoutes);
+  await app.register(dashboardRoutes);
 
   const clientDistPath = path.resolve(__dirname, '../../client/dist');
   const indexHtmlPath = path.join(clientDistPath, 'index.html');

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { AlertTriangle, Package, Plus, Search, Sparkles, Upload, X } from 'lucide-react';
 import { ImportarErpModal } from '@/components/ImportarErpModal';
@@ -18,10 +19,11 @@ export function ProdutosPage() {
   const { empresaAtiva } = useEmpresa();
   const queryClient = useQueryClient();
 
+  const [searchParams, setSearchParams] = useSearchParams();
   const [searchText, setSearchText] = useState('');
   const debouncedSearch = useDebouncedValue(searchText, 300);
   const [startsWith, setStartsWith] = useState(false);
-  const [onlySemCodigoErp, setOnlySemCodigoErp] = useState(false);
+  const onlySemCodigoErp = searchParams.get('semCodigoErp') === 'true';
   const [showInativos, setShowInativos] = useState(false);
   const [page, setPage] = useState(1);
 
@@ -181,7 +183,10 @@ export function ProdutosPage() {
             <button
               type="button"
               onClick={() => {
-                setOnlySemCodigoErp((prev) => !prev);
+                const next = new URLSearchParams(searchParams);
+                if (onlySemCodigoErp) next.delete('semCodigoErp');
+                else next.set('semCodigoErp', 'true');
+                setSearchParams(next, { replace: true });
                 setPage(1);
               }}
               aria-pressed={onlySemCodigoErp}

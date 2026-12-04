@@ -100,6 +100,7 @@ export function ProdutoModal({
     },
     onSuccess: (data) => {
       void queryClient.invalidateQueries({ queryKey: ['produtos'] });
+      void queryClient.invalidateQueries({ queryKey: ['dashboard'] });
       if (produtoId) {
         void queryClient.invalidateQueries({ queryKey: ['produto', produtoId] });
         onClose();

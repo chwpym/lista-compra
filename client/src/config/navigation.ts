@@ -2,6 +2,7 @@ import {
   Building2,
   ClipboardList,
   FileCode2,
+  LayoutDashboard,
   Package,
   ShoppingCart,
   type LucideIcon,
@@ -16,6 +17,14 @@ export interface NavItemConfig {
 }
 
 export const NAV_ITEMS: NavItemConfig[] = [
+  {
+    path: '/',
+    label: 'Dashboard',
+    icon: LayoutDashboard,
+    phase: 'Fase 3.7',
+    summary:
+      'Painel operacional com indicadores em tempo real, itens urgentes da lista, pedidos em andamento e atalhos rápidos.',
+  },
   {
     path: '/lista',
     label: 'Lista a Comprar',

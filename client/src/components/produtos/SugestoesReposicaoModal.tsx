@@ -71,6 +71,7 @@ export function SugestoesReposicaoModal({
       void queryClient.invalidateQueries({ queryKey: ['lista-compra'] });
       void queryClient.invalidateQueries({ queryKey: ['lista-compra-resumo'] });
       void queryClient.invalidateQueries({ queryKey: ['sugestoes-reposicao'] });
+      void queryClient.invalidateQueries({ queryKey: ['dashboard'] });
     },
     onError: (error) => {
       setActionError(

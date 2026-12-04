@@ -24,8 +24,8 @@ export function ThemeToggle({ variant = 'compact' }: ThemeToggleProps) {
       aria-label="Tema da interface"
       className={`inline-flex items-center rounded-lg border p-0.5 ${
         variant === 'full'
-          ? 'w-full border-slate-700 bg-slate-800/80'
-          : 'border-slate-200 bg-slate-100 dark:border-slate-700 dark:bg-slate-800'
+          ? 'w-full border-slate-200 bg-slate-200/70 dark:border-slate-800 dark:bg-slate-900'
+          : 'border-slate-200/90 bg-slate-200/60 dark:border-slate-800 dark:bg-slate-900'
       }`}
     >
       {OPTIONS.map(({ mode, label, Icon }) => {
@@ -47,8 +47,8 @@ export function ThemeToggle({ variant = 'compact' }: ThemeToggleProps) {
               variant === 'full'
                 ? `min-h-9 flex-1 px-2 text-xs ${
                     active
-                      ? 'bg-amber-500 text-slate-950 shadow-xs'
-                      : 'text-slate-300 hover:bg-slate-700/70 hover:text-white'
+                      ? 'bg-white text-slate-900 shadow-xs dark:bg-amber-500 dark:text-slate-950'
+                      : 'text-slate-600 hover:bg-white/60 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100'
                   }`
                 : `h-7 px-2 text-xs ${
                     active

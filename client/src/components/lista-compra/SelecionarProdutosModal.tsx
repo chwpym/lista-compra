@@ -75,6 +75,7 @@ export function SelecionarProdutosModal({
     onSuccess: (res) => {
       void queryClient.invalidateQueries({ queryKey: ['lista-compra'] });
       void queryClient.invalidateQueries({ queryKey: ['lista-compra-resumo'] });
+      void queryClient.invalidateQueries({ queryKey: ['dashboard'] });
       onAdded(res.totalAdicionados);
       onClose();
     },

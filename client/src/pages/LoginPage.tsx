@@ -28,7 +28,7 @@ export function LoginPage() {
   const state = location.state as LocationState | null;
   const redirectTo = state?.from?.pathname
     ? `${state.from.pathname}${state.from.search ?? ''}`
-    : '/lista';
+    : '/';
 
   if (!isLoading && isAuthenticated) {
     return <Navigate to={redirectTo} replace />;

@@ -6,6 +6,7 @@ import { NAV_ITEMS } from '@/config/navigation';
 import { AuthProvider } from '@/contexts/AuthContext';
 import { EmpresaProvider } from '@/contexts/EmpresaContext';
 import { ThemeProvider } from '@/contexts/ThemeContext';
+import { DashboardPage } from '@/pages/DashboardPage';
 import { ListaCompraPage } from '@/pages/ListaCompraPage';
 import { LoginPage } from '@/pages/LoginPage';
 import { PedidoDetalhePage } from '@/pages/PedidoDetalhePage';
@@ -30,39 +31,39 @@ export function App() {
         <BrowserRouter>
           <AuthProvider>
             <EmpresaProvider>
-            <Routes>
-              <Route path="/login" element={<LoginPage />} />
+              <Routes>
+                <Route path="/login" element={<LoginPage />} />
 
-              <Route element={<ProtectedRoute />}>
-                <Route element={<AppLayout />}>
-                  <Route index element={<Navigate to="/lista" replace />} />
-                  {NAV_ITEMS.map((item) => {
-                    let element = <PlaceholderPage item={item} />;
-                    if (item.path === '/lista') {
-                      element = <ListaCompraPage />;
-                    } else if (item.path === '/pedidos') {
-                      element = <PedidosPage />;
-                    } else if (item.path === '/pessoas') {
-                      element = <PessoasPage />;
-                    } else if (item.path === '/produtos') {
-                      element = <ProdutosPage />;
-                    }
-                    return (
-                      <Route
-                        key={item.path}
-                        path={item.path}
-                        element={element}
-                      />
-                    );
-                  })}
-                  <Route path="/pedidos/:id" element={<PedidoDetalhePage />} />
-                  <Route path="*" element={<Navigate to="/lista" replace />} />
+                <Route element={<ProtectedRoute />}>
+                  <Route element={<AppLayout />}>
+                    <Route index element={<DashboardPage />} />
+                    {NAV_ITEMS.filter((item) => item.path !== '/').map((item) => {
+                      let element = <PlaceholderPage item={item} />;
+                      if (item.path === '/lista') {
+                        element = <ListaCompraPage />;
+                      } else if (item.path === '/pedidos') {
+                        element = <PedidosPage />;
+                      } else if (item.path === '/pessoas') {
+                        element = <PessoasPage />;
+                      } else if (item.path === '/produtos') {
+                        element = <ProdutosPage />;
+                      }
+                      return (
+                        <Route
+                          key={item.path}
+                          path={item.path}
+                          element={element}
+                        />
+                      );
+                    })}
+                    <Route path="/pedidos/:id" element={<PedidoDetalhePage />} />
+                    <Route path="*" element={<Navigate to="/" replace />} />
+                  </Route>
                 </Route>
-              </Route>
-            </Routes>
-          </EmpresaProvider>
-        </AuthProvider>
-      </BrowserRouter>
+              </Routes>
+            </EmpresaProvider>
+          </AuthProvider>
+        </BrowserRouter>
       </ThemeProvider>
     </QueryClientProvider>
   );
