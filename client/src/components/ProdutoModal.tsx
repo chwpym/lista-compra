@@ -16,6 +16,12 @@ interface ProdutoModalProps {
   onClose: () => void;
   onCreated?: (produto: Produto) => void;
   autoCloseOnCreate?: boolean;
+  initialValues?: Partial<
+    Pick<
+      ProdutoPayload,
+      'codigoErp' | 'codigoFabricante' | 'ean' | 'marca' | 'descricao' | 'unidade'
+    >
+  >;
 }
 
 export function ProdutoModal({
@@ -24,6 +30,7 @@ export function ProdutoModal({
   onClose,
   onCreated,
   autoCloseOnCreate = false,
+  initialValues,
 }: ProdutoModalProps) {
   const queryClient = useQueryClient();
   const formId = useId();
@@ -58,16 +65,16 @@ export function ProdutoModal({
     setSubmitError(null);
     setCreatedNotice(false);
     if (!produtoId) {
-      setCodigoErp('');
-      setCodigoFabricante('');
-      setEan('');
-      setMarca('');
-      setDescricao('');
+      setCodigoErp(initialValues?.codigoErp ?? '');
+      setCodigoFabricante(initialValues?.codigoFabricante ?? '');
+      setEan(initialValues?.ean ?? '');
+      setMarca(initialValues?.marca ?? '');
+      setDescricao(initialValues?.descricao ?? '');
       setAplicacao('');
-      setUnidade('UN');
+      setUnidade(initialValues?.unidade || 'UN');
       setEstoqueMinimo('');
     }
-  }, [isOpen, produtoId]);
+  }, [isOpen, produtoId, initialValues]);
 
   useEffect(() => {
     if (!isOpen || !produtoDetalhe) return;

@@ -14,6 +14,8 @@ import { PedidosPage } from '@/pages/PedidosPage';
 import { PessoasPage } from '@/pages/PessoasPage';
 import { PlaceholderPage } from '@/pages/PlaceholderPage';
 import { ProdutosPage } from '@/pages/ProdutosPage';
+import { XmlConferenciaPage } from '@/pages/XmlConferenciaPage';
+import { XmlListPage } from '@/pages/XmlListPage';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -47,6 +49,8 @@ export function App() {
                         element = <PessoasPage />;
                       } else if (item.path === '/produtos') {
                         element = <ProdutosPage />;
+                      } else if (item.path === '/xml') {
+                        element = <XmlListPage />;
                       }
                       return (
                         <Route
@@ -57,6 +61,7 @@ export function App() {
                       );
                     })}
                     <Route path="/pedidos/:id" element={<PedidoDetalhePage />} />
+                    <Route path="/xml/:id" element={<XmlConferenciaPage />} />
                     <Route path="*" element={<Navigate to="/" replace />} />
                   </Route>
                 </Route>

@@ -2,18 +2,21 @@ export class ApiError extends Error {
   public readonly status: number;
   public readonly code: string;
   public readonly details?: Record<string, string[]>;
+  public readonly payload?: Record<string, unknown>;
 
   constructor(
     status: number,
     message: string,
     code = 'API_ERROR',
     details?: Record<string, string[]>,
+    payload?: Record<string, unknown>,
   ) {
     super(message);
     this.name = 'ApiError';
     this.status = status;
     this.code = code;
     this.details = details;
+    this.payload = payload;
   }
 }
 
@@ -50,7 +53,7 @@ export async function apiFetch<T>(url: string, options: ApiFetchOptions = {}): P
       payload && typeof payload.details === 'object' && payload.details !== null
         ? (payload.details as Record<string, string[]>)
         : undefined;
-    throw new ApiError(response.status, message, code, details);
+    throw new ApiError(response.status, message, code, details, payload ?? undefined);
   }
 
   return payload as T;

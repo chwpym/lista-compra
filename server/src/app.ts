@@ -16,6 +16,7 @@ import { pessoasRoutes } from './routes/pessoas.routes';
 import { produtoFornecedoresRoutes } from './routes/produto-fornecedores.routes';
 import { produtosRoutes } from './routes/produtos.routes';
 import { consultasRoutes } from './routes/consultas.routes';
+import { xmlRoutes } from './routes/xml.routes';
 
 export async function buildApp(): Promise<FastifyInstance> {
   const app = Fastify({
@@ -42,6 +43,7 @@ export async function buildApp(): Promise<FastifyInstance> {
   await app.register(pedidosRoutes);
   await app.register(consultasRoutes);
   await app.register(dashboardRoutes);
+  await app.register(xmlRoutes);
 
   const clientDistPath = path.resolve(__dirname, '../../client/dist');
   const indexHtmlPath = path.join(clientDistPath, 'index.html');
