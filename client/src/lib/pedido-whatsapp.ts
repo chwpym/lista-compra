@@ -1,5 +1,5 @@
-import { formatCurrencyBr, formatDateTimeBr, formatDecimalBr } from '@/lib/formatters';
-import type { PedidoDetalhe } from '@/types/pedidos';
+import type { PedidoDetalhe } from '../types/pedidos';
+import { formatCurrencyBr, formatDateTimeBr, formatDecimalBr } from './formatters';
 
 export function buildPedidoWhatsappText(pedido: PedidoDetalhe): string {
   const fornecedorNome =
@@ -24,13 +24,16 @@ export function buildPedidoWhatsappText(pedido: PedidoDetalhe): string {
       ? ` [Cód. Forn: ${item.vinculoFornecedor.codigoFornecedor}]`
       : '';
     const vlr =
-      item.valorUnitario !== null
+      item.valorUnitario !== null && item.valorUnitario > 0
         ? ` — ${formatCurrencyBr(item.valorUnitario)}`
         : '';
     lines.push(`${index + 1}. ${qtd} ${un} x ${item.descricaoSnapshot}${codForn}${vlr}`);
   });
 
-  if (pedido.resumo.valorTotalEstimado !== null) {
+  if (
+    pedido.resumo.valorTotalEstimado !== null &&
+    pedido.resumo.valorTotalEstimado > 0
+  ) {
     lines.push('', `*Total estimado:* ${formatCurrencyBr(pedido.resumo.valorTotalEstimado)}`);
   }
 

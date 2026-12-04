@@ -121,9 +121,9 @@ export async function executarGeracaoPedidoTx(
   for (const listaInput of uniqueListaInputs) {
     const listaItem = listaMap.get(listaInput.listaItemId)!;
     const quantidadePedida =
-      listaInput.quantidadePedida ?? (decimalToNumber(listaItem.quantidade) ?? 1);
+      listaInput.quantidadePedida ?? decimalToNumber(listaItem.quantidade);
 
-    if (!Number.isFinite(quantidadePedida) || quantidadePedida <= 0) {
+    if (quantidadePedida === null || !Number.isFinite(quantidadePedida) || quantidadePedida <= 0) {
       throw new AppError(400, 'Quantidade pedida deve ser maior que zero.', 'QUANTIDADE_INVALIDA');
     }
 

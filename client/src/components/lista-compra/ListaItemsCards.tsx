@@ -93,9 +93,13 @@ export function ListaItemsCards({
               <div className="flex items-center justify-between text-xs text-slate-600 dark:text-slate-400">
                 <span>
                   Qtd.:{' '}
-                  <strong className="font-mono text-sm text-slate-900 tabular-nums dark:text-slate-100">
-                    {formatDecimalBr(item.quantidade, 3)} {item.produto?.unidade ?? 'UN'}
-                  </strong>
+                  {item.quantidade !== null ? (
+                    <strong className="font-mono text-sm text-slate-900 tabular-nums dark:text-slate-100">
+                      {formatDecimalBr(item.quantidade, 3)} {item.produto?.unidade ?? 'UN'}
+                    </strong>
+                  ) : (
+                    <span className="italic text-slate-500 dark:text-slate-400">A definir</span>
+                  )}
                 </span>
                 <span className="tabular-nums" title={formatDateTimeBr(item.createdAt)}>
                   {item.criadoPor.nome} • {formatRelativeDateBr(item.createdAt)}

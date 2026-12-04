@@ -3,6 +3,7 @@ export type PapelPessoa = 'FORNECEDOR' | 'CLIENTE' | 'AMBOS';
 
 export interface Pessoa {
   id: string;
+  codigoErp: string | null;
   tipo: TipoPessoa;
   papel: PapelPessoa;
   documento: string;
@@ -10,6 +11,13 @@ export interface Pessoa {
   nomeFantasia: string | null;
   telefone: string | null;
   email: string | null;
+  cep: string | null;
+  logradouro: string | null;
+  numero: string | null;
+  complemento: string | null;
+  bairro: string | null;
+  cidade: string | null;
+  uf: string | null;
   ativo: boolean;
   createdAt: string;
   updatedAt: string;
@@ -28,6 +36,7 @@ export interface PessoasListResponse {
 }
 
 export interface PessoaPayload {
+  codigoErp?: string | null;
   tipo: TipoPessoa;
   papel: PapelPessoa;
   documento: string;
@@ -35,4 +44,50 @@ export interface PessoaPayload {
   nomeFantasia?: string | null;
   telefone?: string | null;
   email?: string | null;
+  cep?: string | null;
+  logradouro?: string | null;
+  numero?: string | null;
+  complemento?: string | null;
+  bairro?: string | null;
+  cidade?: string | null;
+  uf?: string | null;
+}
+
+export interface ConsultaCnpjResponse {
+  dados: {
+    cnpj: string;
+    razaoSocial: string;
+    nomeFantasia: string | null;
+    telefone: string | null;
+    email: string | null;
+    cep: string | null;
+    logradouro: string | null;
+    numero: string | null;
+    complemento: string | null;
+    bairro: string | null;
+    cidade: string | null;
+    uf: string | null;
+  };
+}
+
+export interface ConsultaCepResponse {
+  dados: {
+    cep: string;
+    logradouro: string | null;
+    complemento: string | null;
+    bairro: string | null;
+    cidade: string | null;
+    uf: string | null;
+  };
+}
+
+export interface ImportacaoPessoasCsvResumo {
+  totalLinhas: number;
+  criados: number;
+  atualizados: number;
+  ignorados: number;
+  erros: Array<{
+    linha: number;
+    motivo: string;
+  }>;
 }

@@ -8,11 +8,13 @@ import { authenticate } from '../plugins/auth';
 import {
   cancelarListaItemBodySchema,
   createListaItemBodySchema,
+  createListaLoteBodySchema,
   listaItemIdParamsSchema,
   listListaQuerySchema,
   resumoListaQuerySchema,
   updateListaItemBodySchema,
 } from '../schemas/lista-compra.schemas';
+import { criarItensListaLote } from '../services/lista-compra-lote.service';
 import {
   atualizarItemListaCompra,
   cancelarItemListaCompra,
@@ -43,6 +45,17 @@ export async function listaCompraRoutes(app: FastifyInstance): Promise<void> {
     const empresaId = resolveEmpresaIdFromRequest(request, body.empresaId);
     const item = await criarItemListaCompra(empresaId, request.authUser.id, body);
     return reply.status(201).send({ item });
+  });
+
+  app.post('/api/lista-compra/lote', { preHandler: [authenticate] }, async (request, reply) => {
+    if (!request.authUser) {
+      throw new AppError(401, 'Não autenticado', 'UNAUTHORIZED');
+    }
+
+    const body = createListaLoteBodySchema.parse(request.body);
+    const empresaId = resolveEmpresaIdFromRequest(request, body.empresaId);
+    const result = await criarItensListaLote(empresaId, request.authUser.id, body);
+    return reply.status(201).send(result);
   });
 
   app.put('/api/lista-compra/:id', { preHandler: [authenticate] }, async (request) => {

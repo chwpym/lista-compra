@@ -22,7 +22,7 @@ export interface ListaCompraItemTxRecord {
   codigoLivre: string | null;
   marcaLivre: string | null;
   descricaoLivre: string | null;
-  quantidade: Prisma.Decimal | number;
+  quantidade: Prisma.Decimal | number | null;
   status: StatusListaCompra;
   produto: {
     id: string;

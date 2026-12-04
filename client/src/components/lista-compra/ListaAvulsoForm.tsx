@@ -123,7 +123,7 @@ export function ListaAvulsoForm({
             htmlFor="avulso-qtd"
             className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300"
           >
-            Qtd. *
+            Qtd. (opcional)
           </label>
           <input
             id="avulso-qtd"
@@ -132,7 +132,8 @@ export function ListaAvulsoForm({
             min="0.0001"
             value={quantidade}
             onChange={(e) => onQuantidadeChange(e.target.value)}
-            className="min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm font-semibold text-slate-900 tabular-nums dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+            placeholder="A definir"
+            className="min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm font-semibold text-slate-900 tabular-nums placeholder:font-normal placeholder:text-slate-400 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
           />
         </div>
 

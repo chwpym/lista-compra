@@ -49,6 +49,15 @@ export async function adicionarItemAoPedido(
         );
       }
 
+      const quantidadePedida = body.quantidadePedida ?? decimalToNumber(listaItem.quantidade);
+      if (quantidadePedida === null || !Number.isFinite(quantidadePedida) || quantidadePedida <= 0) {
+        throw new AppError(
+          400,
+          'Informe uma quantidade pedida maior que zero.',
+          'QUANTIDADE_INVALIDA',
+        );
+      }
+
       const pedidoItem = await tx.pedidoItem.create({
         data: {
           pedidoId: pedido.id,
@@ -59,7 +68,7 @@ export async function adicionarItemAoPedido(
             descricaoLivre: listaItem.descricaoLivre,
             codigoLivre: listaItem.codigoLivre,
           }),
-          quantidadePedida: body.quantidadePedida ?? (decimalToNumber(listaItem.quantidade) ?? 1),
+          quantidadePedida,
           quantidadeRecebida: 0,
           valorUnitario: body.valorUnitario ?? null,
           status: StatusPedidoItem.PENDENTE,

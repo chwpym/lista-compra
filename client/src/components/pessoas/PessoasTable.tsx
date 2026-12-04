@@ -45,9 +45,16 @@ export function PessoasTable({
                 }`}
               >
                 <td className="px-4 py-3">
-                  <p className="font-semibold text-slate-900 dark:text-slate-100">
-                    {pessoa.razaoSocial}
-                  </p>
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    {pessoa.codigoErp && (
+                      <span className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[11px] font-bold text-slate-700 tabular-nums dark:bg-slate-800 dark:text-slate-300">
+                        ERP: {pessoa.codigoErp}
+                      </span>
+                    )}
+                    <p className="font-semibold text-slate-900 dark:text-slate-100">
+                      {pessoa.razaoSocial}
+                    </p>
+                  </div>
                   {pessoa.nomeFantasia && (
                     <p className="text-xs text-slate-500 dark:text-slate-400">
                       {pessoa.nomeFantasia}

@@ -98,10 +98,18 @@ export function ListaItemsTable({
                   <ListaItemIdentity item={item} />
                 </td>
                 <td className="whitespace-nowrap px-4 py-3 text-right font-mono text-sm font-bold text-slate-900 tabular-nums dark:text-slate-100">
-                  {formatDecimalBr(item.quantidade, 3)}{' '}
-                  <span className="text-xs font-normal text-slate-500 dark:text-slate-400">
-                    {item.produto?.unidade ?? 'UN'}
-                  </span>
+                  {item.quantidade !== null ? (
+                    <>
+                      {formatDecimalBr(item.quantidade, 3)}{' '}
+                      <span className="text-xs font-normal text-slate-500 dark:text-slate-400">
+                        {item.produto?.unidade ?? 'UN'}
+                      </span>
+                    </>
+                  ) : (
+                    <span className="font-sans text-xs font-medium italic text-slate-400 dark:text-slate-500">
+                      A definir
+                    </span>
+                  )}
                 </td>
                 <td className="whitespace-nowrap px-4 py-3">
                   <ListaStatusBadge status={item.status} />

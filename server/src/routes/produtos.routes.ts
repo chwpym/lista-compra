@@ -1,4 +1,5 @@
 import type { FastifyInstance } from 'fastify';
+import { resolveEmpresaIdFromRequest } from '../lib/empresa';
 import { AppError } from '../lib/errors';
 import { authenticate, requireRole } from '../plugins/auth';
 import {
@@ -6,8 +7,10 @@ import {
   produtoBodySchema,
   produtoIdParamsSchema,
   produtoStatusBodySchema,
+  sugestoesReposicaoQuerySchema,
 } from '../schemas/produtos.schemas';
 import { importarProdutosErpTxt } from '../services/importador-erp-txt.service';
+import { listarSugestoesReposicao } from '../services/produtos-reposicao.service';
 import {
   alterarStatusProduto,
   atualizarProduto,
@@ -20,6 +23,12 @@ export async function produtosRoutes(app: FastifyInstance): Promise<void> {
   app.get('/api/produtos', { preHandler: [authenticate] }, async (request) => {
     const query = listProdutosQuerySchema.parse(request.query);
     return listarProdutos(query);
+  });
+
+  app.get('/api/produtos/sugestoes-reposicao', { preHandler: [authenticate] }, async (request) => {
+    const query = sugestoesReposicaoQuerySchema.parse(request.query);
+    const empresaId = resolveEmpresaIdFromRequest(request, query.empresaId);
+    return listarSugestoesReposicao(empresaId, query);
   });
 
   app.post(

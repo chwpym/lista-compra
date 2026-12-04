@@ -9,21 +9,18 @@ import type {
   ListaCompraResumo,
   StatusListaCompraFilter,
 } from '@/types/lista-compra';
-import type { Produto } from '@/types/produtos';
 
 export function useListaCompraController(empresaId: string) {
   const queryClient = useQueryClient();
-  const produtoInputRef = useRef<HTMLInputElement>(null);
   const descricaoLivreInputRef = useRef<HTMLInputElement>(null);
 
   const [modoAvulso, setModoAvulso] = useState(false);
-  const [selectedProduto, setSelectedProduto] = useState<Produto | null>(null);
   const [codigoLivre, setCodigoLivre] = useState('');
   const [marcaLivre, setMarcaLivre] = useState('');
   const [descricaoLivre, setDescricaoLivre] = useState('');
   const [aplicacaoLivre, setAplicacaoLivre] = useState('');
   const [cadastrarProduto, setCadastrarProduto] = useState(false);
-  const [quantidade, setQuantidade] = useState('1');
+  const [quantidade, setQuantidade] = useState('');
   const [urgente, setUrgente] = useState(false);
   const [observacao, setObservacao] = useState('');
   const [entryError, setEntryError] = useState<string | null>(null);
@@ -89,25 +86,23 @@ export function useListaCompraController(empresaId: string) {
         : data.item.descricaoLivre || data.item.codigoLivre || 'Peça';
       setEntryFeedback(`"${label}" adicionada à lista.`);
 
-      setSelectedProduto(null);
       setCodigoLivre('');
       setMarcaLivre('');
       setDescricaoLivre('');
       setAplicacaoLivre('');
       setCadastrarProduto(false);
-      setQuantidade('1');
+      setQuantidade('');
       setUrgente(false);
       setObservacao('');
 
       void queryClient.invalidateQueries({ queryKey: ['lista-compra'] });
       void queryClient.invalidateQueries({ queryKey: ['lista-compra-resumo'] });
-      if (data.item.produtoId && cadastrarProduto) {
+      if (data.item.produtoId) {
         void queryClient.invalidateQueries({ queryKey: ['produtos'] });
       }
 
       setTimeout(() => {
-        if (modoAvulso) descricaoLivreInputRef.current?.focus();
-        else produtoInputRef.current?.focus();
+        descricaoLivreInputRef.current?.focus();
       }, 20);
     },
     onError: (error) => {
@@ -149,26 +144,14 @@ export function useListaCompraController(empresaId: string) {
     event.preventDefault();
     if (!empresaId) return;
 
-    const qtdNum = Number(quantidade.replace(',', '.'));
-    if (!Number.isFinite(qtdNum) || qtdNum <= 0) {
-      setEntryError('Informe uma quantidade maior que zero.');
-      return;
-    }
-
-    if (!modoAvulso) {
-      if (!selectedProduto) {
-        setEntryError('Selecione uma peça do catálogo ou alterne para lançamento avulso.');
+    let qtdNum: number | null = null;
+    if (quantidade.trim().length > 0) {
+      const parsed = Number(quantidade.replace(',', '.'));
+      if (!Number.isFinite(parsed) || parsed <= 0) {
+        setEntryError('Informe uma quantidade maior que zero ou deixe em branco (A definir).');
         return;
       }
-      setEntryError(null);
-      createMutation.mutate({
-        empresaId,
-        produtoId: selectedProduto.id,
-        quantidade: qtdNum,
-        urgente,
-        observacao: observacao.trim() || null,
-      });
-      return;
+      qtdNum = parsed;
     }
 
     if (!descricaoLivre.trim() && !codigoLivre.trim()) {
@@ -232,17 +215,16 @@ export function useListaCompraController(empresaId: string) {
   };
 
   return {
-    produtoInputRef,
     descricaoLivreInputRef,
     modoAvulso,
     toggleModoAvulso: () => {
-      setModoAvulso((prev) => !prev);
-      setEntryError(null);
-      setEntryFeedback(null);
-    },
-    selectedProduto,
-    selectProduto: (prod: Produto | null) => {
-      setSelectedProduto(prod);
+      setModoAvulso((prev) => {
+        const next = !prev;
+        if (next) {
+          setTimeout(() => descricaoLivreInputRef.current?.focus(), 20);
+        }
+        return next;
+      });
       setEntryError(null);
       setEntryFeedback(null);
     },
@@ -264,6 +246,7 @@ export function useListaCompraController(empresaId: string) {
     setObservacao,
     entryError,
     entryFeedback,
+    setEntryFeedback,
     isCreating: createMutation.isPending,
     handleQuickAdd,
     statusFilter,

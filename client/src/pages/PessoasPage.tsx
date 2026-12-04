@@ -1,10 +1,12 @@
 import { useState } from 'react';
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { Building2, Plus, Search, X } from 'lucide-react';
+import { Building2, Plus, Search, Upload, X } from 'lucide-react';
 import { Pagination } from '@/components/Pagination';
 import { PessoaModal } from '@/components/PessoaModal';
+import { ImportarPessoasModal } from '@/components/pessoas/ImportarPessoasModal';
 import { PessoasCards } from '@/components/pessoas/PessoasCards';
 import { PessoasTable } from '@/components/pessoas/PessoasTable';
+import { useAuth } from '@/contexts/AuthContext';
 import { useDebouncedValue } from '@/hooks/useDebouncedValue';
 import { ApiError, apiFetch } from '@/lib/api';
 import type { PapelPessoa, Pessoa, PessoasListResponse } from '@/types/pessoas';
@@ -19,21 +21,25 @@ const PAPEL_FILTERS: Array<{ value: PapelFilter; label: string }> = [
 ];
 
 export function PessoasPage() {
+  const { user } = useAuth();
   const queryClient = useQueryClient();
+  const isAdmin = user?.perfil === 'ADMIN';
 
   const [searchText, setSearchText] = useState('');
   const debouncedSearch = useDebouncedValue(searchText, 300);
+  const [startsWith, setStartsWith] = useState(false);
   const [papelFilter, setPapelFilter] = useState<PapelFilter>('TODOS');
   const [showInativos, setShowInativos] = useState(false);
   const [page, setPage] = useState(1);
 
   const [modalOpen, setModalOpen] = useState(false);
+  const [importModalOpen, setImportModalOpen] = useState(false);
   const [selectedPessoa, setSelectedPessoa] = useState<Pessoa | null>(null);
   const [actionError, setActionError] = useState<string | null>(null);
 
   const queryKey = [
     'pessoas',
-    { q: debouncedSearch, papel: papelFilter, showInativos, page },
+    { q: debouncedSearch, startsWith, papel: papelFilter, showInativos, page },
   ] as const;
 
   const pessoasQuery = useQuery({
@@ -43,6 +49,7 @@ export function PessoasPage() {
         page: String(page),
         pageSize: '20',
         ativo: showInativos ? 'all' : 'true',
+        modoBusca: startsWith ? 'startsWith' : 'contains',
       });
       if (debouncedSearch.trim()) params.set('q', debouncedSearch.trim());
       if (papelFilter !== 'TODOS') params.set('papel', papelFilter);
@@ -95,14 +102,27 @@ export function PessoasPage() {
           </p>
         </div>
 
-        <button
-          type="button"
-          onClick={openCreateModal}
-          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-amber-500 px-4 text-sm font-semibold text-slate-950 shadow-xs transition hover:bg-amber-400"
-        >
-          <Plus className="h-4 w-4" aria-hidden="true" />
-          <span>Novo Cadastro</span>
-        </button>
+        <div className="flex flex-wrap items-center gap-2">
+          {isAdmin && (
+            <button
+              type="button"
+              onClick={() => setImportModalOpen(true)}
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-800 shadow-xs transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700"
+            >
+              <Upload className="h-4 w-4 text-amber-600 dark:text-amber-400" aria-hidden="true" />
+              <span>Importar CSV</span>
+            </button>
+          )}
+
+          <button
+            type="button"
+            onClick={openCreateModal}
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-amber-500 px-4 text-sm font-semibold text-slate-950 shadow-xs transition hover:bg-amber-400"
+          >
+            <Plus className="h-4 w-4" aria-hidden="true" />
+            <span>Novo Cadastro</span>
+          </button>
+        </div>
       </div>
 
       <section
@@ -122,8 +142,8 @@ export function PessoasPage() {
                 setSearchText(event.target.value);
                 setPage(1);
               }}
-              placeholder="Buscar por Razão Social, Nome Fantasia ou CNPJ/CPF..."
-              aria-label="Buscar por Razão Social, Nome Fantasia ou CNPJ/CPF"
+              placeholder="Buscar por Razão Social, Nome Fantasia, Código ERP ou CNPJ/CPF..."
+              aria-label="Buscar por Razão Social, Nome Fantasia, Código ERP ou CNPJ/CPF"
               className="min-h-11 w-full rounded-lg border border-slate-300 bg-white pr-9 pl-9 text-sm text-slate-900 placeholder:text-slate-400 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-500"
             />
             {searchText && (
@@ -142,6 +162,19 @@ export function PessoasPage() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
+            <label className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 text-xs font-semibold text-slate-700 select-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
+              <input
+                type="checkbox"
+                checked={startsWith}
+                onChange={(event) => {
+                  setStartsWith(event.target.checked);
+                  setPage(1);
+                }}
+                className="h-4 w-4 rounded border-slate-300 accent-amber-500"
+              />
+              <span>Começa com</span>
+            </label>
+
             <div className="flex flex-wrap gap-1 rounded-lg bg-slate-100 p-1 dark:bg-slate-800">
               {PAPEL_FILTERS.map((option) => (
                 <button
@@ -245,6 +278,13 @@ export function PessoasPage() {
         pessoa={selectedPessoa}
         onClose={() => setModalOpen(false)}
       />
+
+      {isAdmin && (
+        <ImportarPessoasModal
+          isOpen={importModalOpen}
+          onClose={() => setImportModalOpen(false)}
+        />
+      )}
     </div>
   );
 }

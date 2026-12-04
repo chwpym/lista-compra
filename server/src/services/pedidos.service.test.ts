@@ -178,6 +178,84 @@ describe('pedidos.service (transações)', () => {
           err.code === 'LISTA_ITEM_CONFLITO',
       );
     });
+
+    it('aceita item com quantidade null na lista quando quantidadePedida é informada no pedido', async () => {
+      const { tx, calls } = createMockTx({
+        listaItems: [
+          {
+            id: 'lista-null-1',
+            empresaId: 'emp-1',
+            produtoId: 'prod-1',
+            codigoLivre: null,
+            marcaLivre: null,
+            descricaoLivre: null,
+            quantidade: null,
+            status: StatusListaCompra.A_COMPRAR,
+            produto: {
+              id: 'prod-1',
+              codigoErp: '5010',
+              codigoFabricante: null,
+              marca: 'BOSCH',
+              descricao: 'Vela de Ignição',
+            },
+          },
+        ],
+      });
+
+      const pedidoId = await executarGeracaoPedidoTx(tx, {
+        empresaId: 'emp-1',
+        fornecedorId: 'forn-1',
+        criadoPorId: 'user-1',
+        itensLista: [{ listaItemId: 'lista-null-1', quantidadePedida: 4 }],
+        itensExtras: [],
+      });
+
+      assert.equal(pedidoId, 'pedido-1');
+      assert.equal(calls.createdPedidoItems.length, 1);
+      assert.equal(
+        (calls.createdPedidoItems[0] as { quantidadePedida: number }).quantidadePedida,
+        4,
+      );
+    });
+
+    it('rejeita com 400 QUANTIDADE_INVALIDA quando item está sem quantidade e pedido não informa', async () => {
+      const { tx } = createMockTx({
+        listaItems: [
+          {
+            id: 'lista-null-2',
+            empresaId: 'emp-1',
+            produtoId: 'prod-1',
+            codigoLivre: null,
+            marcaLivre: null,
+            descricaoLivre: null,
+            quantidade: null,
+            status: StatusListaCompra.A_COMPRAR,
+            produto: {
+              id: 'prod-1',
+              codigoErp: '5010',
+              codigoFabricante: null,
+              marca: 'BOSCH',
+              descricao: 'Vela de Ignição',
+            },
+          },
+        ],
+      });
+
+      await assert.rejects(
+        () =>
+          executarGeracaoPedidoTx(tx, {
+            empresaId: 'emp-1',
+            fornecedorId: 'forn-1',
+            criadoPorId: 'user-1',
+            itensLista: [{ listaItemId: 'lista-null-2' }],
+            itensExtras: [],
+          }),
+        (err: unknown) =>
+          err instanceof AppError &&
+          err.statusCode === 400 &&
+          err.code === 'QUANTIDADE_INVALIDA',
+      );
+    });
   });
 
   describe('executarCancelamentoPedidoTx', () => {

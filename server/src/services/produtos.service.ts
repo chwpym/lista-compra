@@ -6,6 +6,7 @@ import {
 } from '../lib/documento';
 import { AppError } from '../lib/errors';
 import { prisma } from '../lib/prisma';
+import { escapeLikePattern } from '../lib/sql-search';
 import type { ListProdutosQuery, ProdutoBody } from '../schemas/produtos.schemas';
 import { fornecedorResumoSelect, serializeVinculo } from './produto-fornecedores.service';
 
@@ -26,6 +27,7 @@ export function serializeProduto(produto: ProdutoWithCount) {
     aplicacao: produto.aplicacao,
     unidade: produto.unidade,
     estoqueErp: decimalToNumber(produto.estoqueErp),
+    estoqueMinimo: decimalToNumber(produto.estoqueMinimo),
     precoVendaErp: decimalToNumber(produto.precoVendaErp),
     custoMedioErp: decimalToNumber(produto.custoMedioErp),
     ativo: produto.ativo,
@@ -35,24 +37,106 @@ export function serializeProduto(produto: ProdutoWithCount) {
   };
 }
 
-export async function listarProdutos(query: ListProdutosQuery) {
-  const { page, pageSize, q, semCodigoErp, ativo } = query;
-  const where: Prisma.ProdutoWhereInput = {};
+async function listarProdutosContainsPriorizado(query: ListProdutosQuery, q: string) {
+  const { page, pageSize, semCodigoErp, ativo } = query;
+  const escaped = escapeLikePattern(q);
+  const containsPattern = `%${escaped}%`;
+  const prefixPattern = `${escaped}%`;
 
+  const conditions: Prisma.Sql[] = [
+    Prisma.sql`(
+      COALESCE(p."codigoErp", '') ILIKE ${containsPattern} ESCAPE '\'
+      OR COALESCE(p."codigoFabricante", '') ILIKE ${containsPattern} ESCAPE '\'
+      OR COALESCE(p."ean", '') ILIKE ${containsPattern} ESCAPE '\'
+      OR COALESCE(p."marca", '') ILIKE ${containsPattern} ESCAPE '\'
+      OR p."descricao" ILIKE ${containsPattern} ESCAPE '\'
+      OR COALESCE(p."aplicacao", '') ILIKE ${containsPattern} ESCAPE '\'
+      OR EXISTS (
+        SELECT 1 FROM "produtos_fornecedores" pf
+        WHERE pf."produtoId" = p."id"
+          AND pf."codigoFornecedor" ILIKE ${containsPattern} ESCAPE '\'
+      )
+    )`,
+  ];
+
+  if (ativo === 'true') conditions.push(Prisma.sql`p."ativo" = true`);
+  else if (ativo === 'false') conditions.push(Prisma.sql`p."ativo" = false`);
+  if (semCodigoErp === 'true') conditions.push(Prisma.sql`p."codigoErp" IS NULL`);
+
+  const whereSql = Prisma.join(conditions, ' AND ');
+  const skip = (page - 1) * pageSize;
+
+  const [countRows, idRows] = await prisma.$transaction([
+    prisma.$queryRaw<Array<{ total: number }>>(
+      Prisma.sql`SELECT COUNT(*)::int AS total FROM "produtos" p WHERE ${whereSql}`,
+    ),
+    prisma.$queryRaw<Array<{ id: string }>>(
+      Prisma.sql`
+        SELECT p."id"
+        FROM "produtos" p
+        WHERE ${whereSql}
+        ORDER BY
+          p."ativo" DESC,
+          CASE
+            WHEN p."descricao" ILIKE ${prefixPattern} ESCAPE '\'
+              OR COALESCE(p."codigoErp", '') ILIKE ${prefixPattern} ESCAPE '\'
+            THEN 0
+            ELSE 1
+          END ASC,
+          p."descricao" ASC,
+          p."codigoErp" ASC
+        LIMIT ${pageSize} OFFSET ${skip}
+      `,
+    ),
+  ]);
+
+  const total = Number(countRows[0]?.total ?? 0);
+  const orderedIds = idRows.map((row) => row.id);
+  let orderedItems: ProdutoWithCount[] = [];
+
+  if (orderedIds.length > 0) {
+    const found = await prisma.produto.findMany({
+      where: { id: { in: orderedIds } },
+      include: { _count: { select: { fornecedores: true } } },
+    });
+    const byId = new Map(found.map((item) => [item.id, item]));
+    orderedItems = orderedIds
+      .map((id) => byId.get(id))
+      .filter((item): item is NonNullable<typeof item> => Boolean(item));
+  }
+
+  return {
+    items: orderedItems.map(serializeProduto),
+    pagination: {
+      page,
+      pageSize,
+      total,
+      totalPages: Math.max(1, Math.ceil(total / pageSize)),
+    },
+  };
+}
+
+export async function listarProdutos(query: ListProdutosQuery) {
+  const { page, pageSize, q, modoBusca, semCodigoErp, ativo } = query;
+
+  if (q && q.length > 0 && modoBusca === 'contains') {
+    return listarProdutosContainsPriorizado(query, q);
+  }
+
+  const where: Prisma.ProdutoWhereInput = {};
   if (ativo === 'true') where.ativo = true;
   else if (ativo === 'false') where.ativo = false;
 
   if (semCodigoErp === 'true') where.codigoErp = null;
 
-  if (q && q.length > 0) {
+  if (q && q.length > 0 && modoBusca === 'startsWith') {
     where.OR = [
-      { codigoErp: { contains: q, mode: 'insensitive' } },
-      { codigoFabricante: { contains: q, mode: 'insensitive' } },
-      { ean: { contains: q, mode: 'insensitive' } },
-      { marca: { contains: q, mode: 'insensitive' } },
-      { descricao: { contains: q, mode: 'insensitive' } },
-      { aplicacao: { contains: q, mode: 'insensitive' } },
-      { fornecedores: { some: { codigoFornecedor: { contains: q, mode: 'insensitive' } } } },
+      { descricao: { startsWith: q, mode: 'insensitive' } },
+      { codigoErp: { startsWith: q, mode: 'insensitive' } },
+      { codigoFabricante: { startsWith: q, mode: 'insensitive' } },
+      { ean: { startsWith: q, mode: 'insensitive' } },
+      { marca: { startsWith: q, mode: 'insensitive' } },
+      { fornecedores: { some: { codigoFornecedor: { startsWith: q, mode: 'insensitive' } } } },
     ];
   }
 
@@ -129,6 +213,7 @@ export async function criarProduto(body: ProdutoBody) {
       descricao: body.descricao,
       aplicacao: normalizeOptionalString(body.aplicacao),
       unidade: body.unidade,
+      estoqueMinimo: body.estoqueMinimo ?? null,
       ativo: body.ativo ?? true,
     },
     include: { _count: { select: { fornecedores: true } } },
@@ -170,6 +255,7 @@ export async function atualizarProduto(id: string, body: ProdutoBody) {
       descricao: body.descricao,
       aplicacao: normalizeOptionalString(body.aplicacao),
       unidade: body.unidade,
+      ...(body.estoqueMinimo !== undefined ? { estoqueMinimo: body.estoqueMinimo } : {}),
       ...(body.ativo !== undefined ? { ativo: body.ativo } : {}),
     },
     include: { _count: { select: { fornecedores: true } } },

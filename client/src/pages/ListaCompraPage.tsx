@@ -4,11 +4,14 @@ import { ClipboardList, ShoppingCart } from 'lucide-react';
 import { EditarListaItemModal } from '@/components/EditarListaItemModal';
 import { GerarPedidoModal } from '@/components/GerarPedidoModal';
 import { Pagination } from '@/components/Pagination';
+import { ProdutoModal } from '@/components/ProdutoModal';
 import { ListaFilterTabs } from '@/components/lista-compra/ListaFilterTabs';
 import { ListaItemsCards } from '@/components/lista-compra/ListaItemsCards';
 import { ListaItemsTable } from '@/components/lista-compra/ListaItemsTable';
 import { ListaQuickAddBar } from '@/components/lista-compra/ListaQuickAddBar';
 import { ListaSelectionBar } from '@/components/lista-compra/ListaSelectionBar';
+import { SelecionarProdutosModal } from '@/components/lista-compra/SelecionarProdutosModal';
+import { SugestoesReposicaoModal } from '@/components/produtos/SugestoesReposicaoModal';
 import { useEmpresa } from '@/contexts/EmpresaContext';
 import { useListaCompraController } from '@/hooks/useListaCompraController';
 import { ApiError } from '@/lib/api';
@@ -22,6 +25,9 @@ export function ListaCompraPage() {
   const ctrl = useListaCompraController(empresaId);
   const [editingItem, setEditingItem] = useState<ListaCompraItem | null>(null);
   const [gerarPedidoOpen, setGerarPedidoOpen] = useState(false);
+  const [buscarCatalogoOpen, setBuscarCatalogoOpen] = useState(false);
+  const [novoProdutoOpen, setNovoProdutoOpen] = useState(false);
+  const [reposicaoOpen, setReposicaoOpen] = useState(false);
 
   return (
     <div className={`space-y-4 ${ctrl.selectedCount > 0 ? 'pb-24' : ''}`}>
@@ -46,12 +52,12 @@ export function ListaCompraPage() {
       </div>
 
       <ListaQuickAddBar
-        produtoInputRef={ctrl.produtoInputRef}
         descricaoLivreInputRef={ctrl.descricaoLivreInputRef}
         modoAvulso={ctrl.modoAvulso}
         onToggleModoAvulso={ctrl.toggleModoAvulso}
-        selectedProduto={ctrl.selectedProduto}
-        onSelectProduto={ctrl.selectProduto}
+        onOpenBuscarCatalogo={() => setBuscarCatalogoOpen(true)}
+        onOpenNovoProduto={() => setNovoProdutoOpen(true)}
+        onOpenReposicao={() => setReposicaoOpen(true)}
         codigoLivre={ctrl.codigoLivre}
         onCodigoLivreChange={ctrl.setCodigoLivre}
         marcaLivre={ctrl.marcaLivre}
@@ -119,8 +125,8 @@ export function ListaCompraPage() {
               Nenhum item encontrado nesta visualização
             </p>
             <p className="max-w-md text-xs text-slate-500 dark:text-slate-400">
-              Use o lançamento rápido acima para adicionar peças faltantes ou altere os
-              filtros de status.
+              Clique em &quot;+ Buscar no Catálogo&quot; ou &quot;+ Item Avulso&quot; acima para
+              lançar peças faltantes.
             </p>
           </div>
         ) : (
@@ -169,6 +175,31 @@ export function ListaCompraPage() {
       />
 
       <EditarListaItemModal item={editingItem} onClose={() => setEditingItem(null)} />
+
+      <SelecionarProdutosModal
+        isOpen={buscarCatalogoOpen}
+        empresaId={empresaId}
+        onClose={() => setBuscarCatalogoOpen(false)}
+        onAdded={(total) => {
+          ctrl.setEntryFeedback(`${total} item(ns) adicionado(s) à lista a comprar.`);
+        }}
+      />
+
+      <ProdutoModal
+        isOpen={novoProdutoOpen}
+        produtoId={null}
+        autoCloseOnCreate
+        onClose={() => setNovoProdutoOpen(false)}
+        onCreated={(created) => {
+          ctrl.setEntryFeedback(`Produto "${created.descricao}" cadastrado no catálogo.`);
+        }}
+      />
+
+      <SugestoesReposicaoModal
+        isOpen={reposicaoOpen}
+        empresaId={empresaId}
+        onClose={() => setReposicaoOpen(false)}
+      />
 
       <GerarPedidoModal
         isOpen={gerarPedidoOpen}

@@ -84,8 +84,21 @@ export function ProdutosTable({
                 <td className="whitespace-nowrap px-4 py-3 text-center font-mono text-xs text-slate-700 dark:text-slate-300">
                   {produto.unidade}
                 </td>
-                <td className="whitespace-nowrap px-4 py-3 text-right font-mono text-xs font-semibold text-slate-800 tabular-nums dark:text-slate-200">
-                  {formatDecimalBr(produto.estoqueErp, 3)}
+                <td className="whitespace-nowrap px-4 py-3 text-right font-mono text-xs tabular-nums">
+                  <span className="font-semibold text-slate-800 dark:text-slate-200">
+                    {formatDecimalBr(produto.estoqueErp, 3)}
+                  </span>
+                  {produto.estoqueMinimo !== null && produto.estoqueMinimo > 0 && (
+                    <span
+                      className={`mt-0.5 block text-[11px] font-semibold ${
+                        (produto.estoqueErp ?? 0) <= produto.estoqueMinimo
+                          ? 'text-amber-700 dark:text-amber-400'
+                          : 'text-slate-400 dark:text-slate-500'
+                      }`}
+                    >
+                      Mín.: {formatDecimalBr(produto.estoqueMinimo, 3)}
+                    </span>
+                  )}
                 </td>
                 <td className="whitespace-nowrap px-4 py-3 text-center">
                   <button

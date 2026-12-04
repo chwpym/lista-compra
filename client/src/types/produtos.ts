@@ -31,6 +31,7 @@ export interface Produto {
   aplicacao: string | null;
   unidade: string;
   estoqueErp: number | null;
+  estoqueMinimo: number | null;
   precoVendaErp: number | null;
   custoMedioErp: number | null;
   ativo: boolean;
@@ -58,6 +59,21 @@ export interface ProdutoPayload {
   descricao: string;
   aplicacao?: string | null;
   unidade?: string;
+  estoqueMinimo?: number | null;
+}
+
+export interface SugestaoReposicaoItem {
+  produto: Produto;
+  estoqueErp: number | null;
+  estoqueMinimo: number;
+  quantidadeSugerida: number;
+  jaNaLista: boolean;
+  jaEmPedido: boolean;
+}
+
+export interface SugestoesReposicaoResponse {
+  items: SugestaoReposicaoItem[];
+  pagination: PaginationMeta;
 }
 
 export interface ImportacaoErpResumo {

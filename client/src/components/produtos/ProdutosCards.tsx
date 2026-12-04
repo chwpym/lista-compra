@@ -72,6 +72,17 @@ export function ProdutosCards({
                 <strong className="font-mono text-slate-900 tabular-nums dark:text-slate-100">
                   {formatDecimalBr(produto.estoqueErp, 3)}
                 </strong>
+                {produto.estoqueMinimo !== null && produto.estoqueMinimo > 0 && (
+                  <span
+                    className={`ml-1.5 font-mono font-semibold tabular-nums ${
+                      (produto.estoqueErp ?? 0) <= produto.estoqueMinimo
+                        ? 'text-amber-700 dark:text-amber-400'
+                        : 'text-slate-400 dark:text-slate-500'
+                    }`}
+                  >
+                    (Mín.: {formatDecimalBr(produto.estoqueMinimo, 3)})
+                  </span>
+                )}
               </span>
             </div>
 

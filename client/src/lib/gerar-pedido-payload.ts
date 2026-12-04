@@ -52,8 +52,11 @@ export function buildCreatePedidoPayload(params: {
   const itensLista: NonNullable<CreatePedidoPayload['itensLista']> = [];
   for (const row of params.rows) {
     const qtd = Number(row.quantidadePedida.replace(',', '.'));
-    if (!Number.isFinite(qtd) || qtd <= 0) {
-      return { error: 'Todas as quantidades devem ser maiores que zero.' };
+    if (!row.quantidadePedida.trim() || !Number.isFinite(qtd) || qtd <= 0) {
+      return {
+        error:
+          'Informe a quantidade (maior que zero) para todos os itens antes de confirmar o pedido.',
+      };
     }
     let valor: number | null = null;
     if (row.valorUnitario.trim()) {
@@ -103,4 +106,50 @@ export function buildCreatePedidoPayload(params: {
       itensExtras,
     },
   };
+}
+
+export function buildLoteListaPayload(
+  empresaId: string,
+  selectedList: Array<{
+    produto: { id: string; descricao: string };
+    quantidade: string;
+    urgente: boolean;
+    observacao: string;
+  }>,
+): {
+  itens?: Array<{
+    produtoId: string;
+    quantidade: number | null;
+    urgente: boolean;
+    observacao: string | null;
+  }>;
+  error?: string;
+} {
+  const itens: Array<{
+    produtoId: string;
+    quantidade: number | null;
+    urgente: boolean;
+    observacao: string | null;
+  }> = [];
+
+  for (const draft of selectedList) {
+    let qtdNum: number | null = null;
+    if (draft.quantidade.trim().length > 0) {
+      const parsed = Number(draft.quantidade.replace(',', '.'));
+      if (!Number.isFinite(parsed) || parsed <= 0) {
+        return {
+          error: `Quantidade inválida para "${draft.produto.descricao}". Informe > 0 ou deixe vazio.`,
+        };
+      }
+      qtdNum = parsed;
+    }
+    itens.push({
+      produtoId: draft.produto.id,
+      quantidade: qtdNum,
+      urgente: draft.urgente,
+      observacao: draft.observacao.trim() || null,
+    });
+  }
+
+  return empresaId ? { itens } : { error: 'Empresa ativa não selecionada.' };
 }

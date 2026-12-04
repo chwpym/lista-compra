@@ -87,6 +87,7 @@ model Usuario {
 
 model Pessoa {
   id           String      @id @default(uuid()) @db.Uuid
+  codigoErp    String?     @unique
   tipo         TipoPessoa
   papel        PapelPessoa @default(FORNECEDOR)
   documento    String      @unique
@@ -94,6 +95,13 @@ model Pessoa {
   nomeFantasia String?
   telefone     String?
   email        String?
+  cep          String?
+  logradouro   String?
+  numero       String?
+  complemento  String?
+  bairro       String?
+  cidade       String?
+  uf           String?
   ativo        Boolean     @default(true)
   createdAt    DateTime    @default(now())
   updatedAt    DateTime    @updatedAt
@@ -117,6 +125,7 @@ model Produto {
   aplicacao        String?
   unidade          String   @default("UN")
   estoqueErp       Decimal? @db.Decimal(14, 4)
+  estoqueMinimo    Decimal? @db.Decimal(14, 4)
   precoVendaErp    Decimal? @db.Decimal(14, 4)
   custoMedioErp    Decimal? @db.Decimal(14, 4)
   ativo            Boolean  @default(true)
@@ -163,7 +172,7 @@ model ListaCompraItem {
   marcaLivre         String?
   descricaoLivre     String?
   aplicacaoLivre     String?
-  quantidade         Decimal           @default(1) @db.Decimal(14, 4)
+  quantidade         Decimal?          @db.Decimal(14, 4)
   urgente            Boolean           @default(false)
   observacao         String?
   status             StatusListaCompra @default(A_COMPRAR)

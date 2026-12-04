@@ -19,6 +19,8 @@ interface ProdutoDadosFormProps {
   onAplicacaoChange: (value: string) => void;
   unidade: string;
   onUnidadeChange: (value: string) => void;
+  estoqueMinimo: string;
+  onEstoqueMinimoChange: (value: string) => void;
   submitError: string | null;
   produtoDetalhe: ProdutoDetalhe | null;
   onSubmit: (event: FormEvent<HTMLFormElement>) => void;
@@ -41,6 +43,8 @@ export function ProdutoDadosForm({
   onAplicacaoChange,
   unidade,
   onUnidadeChange,
+  estoqueMinimo,
+  onEstoqueMinimoChange,
   submitError,
   produtoDetalhe,
   onSubmit,
@@ -169,21 +173,42 @@ export function ProdutoDadosForm({
         </div>
       </div>
 
-      <div>
-        <label
-          htmlFor={`${formId}-aplicacao`}
-          className="mb-1.5 block text-sm font-semibold text-slate-700 dark:text-slate-300"
-        >
-          Aplicação (Veículo / Montadora)
-        </label>
-        <input
-          id={`${formId}-aplicacao`}
-          type="text"
-          value={aplicacao}
-          onChange={(event) => onAplicacaoChange(event.target.value)}
-          placeholder="Ex.: GOL / FOX / POLO 1.0 1.6 EA111"
-          className="min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
-        />
+      <div className="grid gap-4 sm:grid-cols-[1fr_11rem]">
+        <div>
+          <label
+            htmlFor={`${formId}-aplicacao`}
+            className="mb-1.5 block text-sm font-semibold text-slate-700 dark:text-slate-300"
+          >
+            Aplicação (Veículo / Montadora)
+          </label>
+          <input
+            id={`${formId}-aplicacao`}
+            type="text"
+            value={aplicacao}
+            onChange={(event) => onAplicacaoChange(event.target.value)}
+            placeholder="Ex.: GOL / FOX / POLO 1.0 1.6 EA111"
+            className="min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+          />
+        </div>
+
+        <div>
+          <label
+            htmlFor={`${formId}-estoque-minimo`}
+            className="mb-1.5 block text-sm font-semibold text-slate-700 dark:text-slate-300"
+          >
+            Estoque Mínimo
+          </label>
+          <input
+            id={`${formId}-estoque-minimo`}
+            type="number"
+            min="0"
+            step="any"
+            value={estoqueMinimo}
+            onChange={(event) => onEstoqueMinimoChange(event.target.value)}
+            placeholder="Vazio = desativado"
+            className="min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 font-mono text-sm text-slate-900 tabular-nums placeholder:font-sans placeholder:text-xs dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-500"
+          />
+        </div>
       </div>
 
       {isEditing &&

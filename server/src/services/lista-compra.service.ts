@@ -115,7 +115,7 @@ export async function criarItemListaCompra(
       data: {
         empresaId,
         produtoId: produto.id,
-        quantidade: body.quantidade,
+        quantidade: body.quantidade ?? null,
         urgente: body.urgente,
         observacao,
         status: StatusListaCompra.A_COMPRAR,
@@ -160,7 +160,7 @@ export async function criarItemListaCompra(
         marcaLivre: novoProdutoId ? null : marcaLivre,
         descricaoLivre: novoProdutoId ? null : descricaoLivre,
         aplicacaoLivre: novoProdutoId ? null : aplicacaoLivre,
-        quantidade: body.quantidade,
+        quantidade: body.quantidade ?? null,
         urgente: body.urgente,
         observacao,
         status: StatusListaCompra.A_COMPRAR,

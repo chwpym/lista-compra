@@ -42,6 +42,10 @@ export function GerarPedidoItensList({
           : listaItem.codigoLivre;
         const marca = prod ? prod.marca : listaItem.marcaLivre;
         const sugestao = prod ? sugestoesByProdutoId.get(prod.id) : undefined;
+        const parsedQtd = Number(row.quantidadePedida.replace(',', '.'));
+        const needsQtd =
+          listaItem.quantidade === null &&
+          (!row.quantidadePedida.trim() || !Number.isFinite(parsedQtd) || parsedQtd <= 0);
 
         return (
           <div
@@ -113,23 +117,32 @@ export function GerarPedidoItensList({
             </div>
 
             <div className="flex flex-wrap items-end gap-2">
-              <div className="w-24">
+              <div className="w-28">
                 <label
                   htmlFor={`qtd-${listaItem.id}`}
-                  className="mb-1 block text-[11px] font-semibold text-slate-600 dark:text-slate-300"
+                  className={`mb-1 block text-[11px] font-semibold ${
+                    needsQtd
+                      ? 'text-amber-700 dark:text-amber-400'
+                      : 'text-slate-600 dark:text-slate-300'
+                  }`}
                 >
-                  Qtd. pedir
+                  Qtd. pedir {needsQtd ? '(obrig.)' : ''}
                 </label>
                 <input
                   id={`qtd-${listaItem.id}`}
                   type="number"
                   step="any"
                   min="0.0001"
+                  placeholder={listaItem.quantidade === null ? 'Informe a qtd.' : 'Qtd.'}
                   value={row.quantidadePedida}
                   onChange={(e) =>
                     onUpdateRow(listaItem.id, { quantidadePedida: e.target.value })
                   }
-                  className="min-h-9 w-full rounded-lg border border-slate-300 bg-white px-2.5 text-sm font-semibold text-slate-900 tabular-nums dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100"
+                  className={`min-h-9 w-full rounded-lg border bg-white px-2.5 text-sm font-semibold text-slate-900 tabular-nums dark:bg-slate-900 dark:text-slate-100 ${
+                    needsQtd
+                      ? 'border-amber-400 ring-1 ring-amber-300 dark:border-amber-600 dark:ring-amber-800'
+                      : 'border-slate-300 dark:border-slate-600'
+                  }`}
                 />
               </div>
 

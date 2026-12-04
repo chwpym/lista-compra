@@ -15,6 +15,7 @@ interface ProdutoModalProps {
   produtoId: string | null;
   onClose: () => void;
   onCreated?: (produto: Produto) => void;
+  autoCloseOnCreate?: boolean;
 }
 
 export function ProdutoModal({
@@ -22,6 +23,7 @@ export function ProdutoModal({
   produtoId,
   onClose,
   onCreated,
+  autoCloseOnCreate = false,
 }: ProdutoModalProps) {
   const queryClient = useQueryClient();
   const formId = useId();
@@ -36,6 +38,7 @@ export function ProdutoModal({
   const [descricao, setDescricao] = useState('');
   const [aplicacao, setAplicacao] = useState('');
   const [unidade, setUnidade] = useState('UN');
+  const [estoqueMinimo, setEstoqueMinimo] = useState('');
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [createdNotice, setCreatedNotice] = useState(false);
 
@@ -62,6 +65,7 @@ export function ProdutoModal({
       setDescricao('');
       setAplicacao('');
       setUnidade('UN');
+      setEstoqueMinimo('');
     }
   }, [isOpen, produtoId]);
 
@@ -74,6 +78,11 @@ export function ProdutoModal({
     setDescricao(produtoDetalhe.descricao);
     setAplicacao(produtoDetalhe.aplicacao ?? '');
     setUnidade(produtoDetalhe.unidade || 'UN');
+    setEstoqueMinimo(
+      produtoDetalhe.estoqueMinimo !== null && produtoDetalhe.estoqueMinimo !== undefined
+        ? String(produtoDetalhe.estoqueMinimo)
+        : '',
+    );
   }, [isOpen, produtoDetalhe]);
 
   const mutation = useMutation({
@@ -94,11 +103,12 @@ export function ProdutoModal({
       if (produtoId) {
         void queryClient.invalidateQueries({ queryKey: ['produto', produtoId] });
         onClose();
-      } else if (onCreated) {
+      } else if (onCreated && !autoCloseOnCreate) {
         setCreatedNotice(true);
         setActiveTab('fornecedores');
         onCreated(data.produto);
       } else {
+        onCreated?.(data.produto);
         onClose();
       }
     },
@@ -116,6 +126,15 @@ export function ProdutoModal({
       setSubmitError('A descrição do produto deve ter ao menos 2 caracteres.');
       return;
     }
+    let parsedEstoqueMinimo: number | null = null;
+    if (estoqueMinimo.trim().length > 0) {
+      const parsed = Number(estoqueMinimo.replace(',', '.'));
+      if (!Number.isFinite(parsed) || parsed < 0) {
+        setSubmitError('O estoque mínimo deve ser um número maior ou igual a zero.');
+        return;
+      }
+      parsedEstoqueMinimo = parsed;
+    }
     mutation.mutate({
       codigoErp: codigoErp.trim() || null,
       codigoFabricante: codigoFabricante.trim() || null,
@@ -124,6 +143,7 @@ export function ProdutoModal({
       descricao: descricao.trim(),
       aplicacao: aplicacao.trim() || null,
       unidade: unidade.trim().toUpperCase() || 'UN',
+      estoqueMinimo: parsedEstoqueMinimo,
     });
   };
 
@@ -227,6 +247,11 @@ export function ProdutoModal({
             onAplicacaoChange={setAplicacao}
             unidade={unidade}
             onUnidadeChange={setUnidade}
+            estoqueMinimo={estoqueMinimo}
+            onEstoqueMinimoChange={(val) => {
+              setEstoqueMinimo(val);
+              if (submitError) setSubmitError(null);
+            }}
             submitError={submitError}
             produtoDetalhe={produtoDetalhe}
             onSubmit={handleSubmit}

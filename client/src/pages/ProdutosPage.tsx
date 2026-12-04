@@ -1,22 +1,26 @@
 import { useState } from 'react';
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { AlertTriangle, Package, Plus, Search, Upload, X } from 'lucide-react';
+import { AlertTriangle, Package, Plus, Search, Sparkles, Upload, X } from 'lucide-react';
 import { ImportarErpModal } from '@/components/ImportarErpModal';
 import { Pagination } from '@/components/Pagination';
 import { ProdutoModal } from '@/components/ProdutoModal';
 import { ProdutosCards } from '@/components/produtos/ProdutosCards';
 import { ProdutosTable } from '@/components/produtos/ProdutosTable';
+import { SugestoesReposicaoModal } from '@/components/produtos/SugestoesReposicaoModal';
 import { useAuth } from '@/contexts/AuthContext';
+import { useEmpresa } from '@/contexts/EmpresaContext';
 import { useDebouncedValue } from '@/hooks/useDebouncedValue';
 import { ApiError, apiFetch } from '@/lib/api';
 import type { Produto, ProdutosListResponse } from '@/types/produtos';
 
 export function ProdutosPage() {
   const { user } = useAuth();
+  const { empresaAtiva } = useEmpresa();
   const queryClient = useQueryClient();
 
   const [searchText, setSearchText] = useState('');
   const debouncedSearch = useDebouncedValue(searchText, 300);
+  const [startsWith, setStartsWith] = useState(false);
   const [onlySemCodigoErp, setOnlySemCodigoErp] = useState(false);
   const [showInativos, setShowInativos] = useState(false);
   const [page, setPage] = useState(1);
@@ -24,6 +28,7 @@ export function ProdutosPage() {
   const [produtoModalOpen, setProdutoModalOpen] = useState(false);
   const [editingProdutoId, setEditingProdutoId] = useState<string | null>(null);
   const [importModalOpen, setImportModalOpen] = useState(false);
+  const [reposicaoModalOpen, setReposicaoModalOpen] = useState(false);
   const [actionError, setActionError] = useState<string | null>(null);
 
   const isAdmin = user?.perfil === 'ADMIN';
@@ -31,13 +36,14 @@ export function ProdutosPage() {
   const produtosQuery = useQuery({
     queryKey: [
       'produtos',
-      { q: debouncedSearch, semCodigoErp: onlySemCodigoErp, showInativos, page },
+      { q: debouncedSearch, startsWith, semCodigoErp: onlySemCodigoErp, showInativos, page },
     ],
     queryFn: async () => {
       const params = new URLSearchParams({
         page: String(page),
         pageSize: '25',
         ativo: showInativos ? 'all' : 'true',
+        modoBusca: startsWith ? 'startsWith' : 'contains',
       });
       if (debouncedSearch.trim()) params.set('q', debouncedSearch.trim());
       if (onlySemCodigoErp) params.set('semCodigoErp', 'true');
@@ -91,6 +97,15 @@ export function ProdutosPage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setReposicaoModalOpen(true)}
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-amber-300 bg-amber-50 px-3.5 text-sm font-semibold text-amber-900 shadow-xs transition hover:bg-amber-100 dark:border-amber-800 dark:bg-amber-950/50 dark:text-amber-300 dark:hover:bg-amber-950/80"
+          >
+            <Sparkles className="h-4 w-4" aria-hidden="true" />
+            <span>Sugestões de Reposição</span>
+          </button>
+
           {isAdmin && (
             <button
               type="button"
@@ -150,6 +165,19 @@ export function ProdutosPage() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
+            <label className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 text-xs font-semibold text-slate-700 select-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
+              <input
+                type="checkbox"
+                checked={startsWith}
+                onChange={(event) => {
+                  setStartsWith(event.target.checked);
+                  setPage(1);
+                }}
+                className="h-4 w-4 rounded border-slate-300 accent-amber-500"
+              />
+              <span>Começa com</span>
+            </label>
+
             <button
               type="button"
               onClick={() => {
@@ -257,6 +285,12 @@ export function ProdutosPage() {
           onClose={() => setImportModalOpen(false)}
         />
       )}
+
+      <SugestoesReposicaoModal
+        isOpen={reposicaoModalOpen}
+        empresaId={empresaAtiva?.id ?? ''}
+        onClose={() => setReposicaoModalOpen(false)}
+      />
     </div>
   );
 }

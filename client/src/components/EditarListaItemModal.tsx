@@ -24,7 +24,7 @@ export function EditarListaItemModal({ item, onClose }: EditarListaItemModalProp
 
   useEffect(() => {
     if (!item) return;
-    setQuantidade(String(item.quantidade));
+    setQuantidade(item.quantidade !== null ? String(item.quantidade) : '');
     setUrgente(item.urgente);
     setObservacao(item.observacao ?? '');
     setCodigoLivre(item.codigoLivre ?? '');
@@ -58,10 +58,14 @@ export function EditarListaItemModal({ item, onClose }: EditarListaItemModalProp
     event.preventDefault();
     if (!item) return;
 
-    const qtdNum = Number(quantidade.replace(',', '.'));
-    if (!Number.isFinite(qtdNum) || qtdNum <= 0) {
-      setFormError('Informe uma quantidade maior que zero.');
-      return;
+    let qtdNum: number | null = null;
+    if (quantidade.trim().length > 0) {
+      const parsed = Number(quantidade.replace(',', '.'));
+      if (!Number.isFinite(parsed) || parsed <= 0) {
+        setFormError('Informe uma quantidade maior que zero ou deixe em branco (A definir).');
+        return;
+      }
+      qtdNum = parsed;
     }
 
     if (item.produtoId === null && !descricaoLivre.trim() && !codigoLivre.trim()) {
@@ -189,7 +193,7 @@ export function EditarListaItemModal({ item, onClose }: EditarListaItemModalProp
               htmlFor="edit-lista-qtd"
               className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300"
             >
-              Quantidade *
+              Quantidade (opcional)
             </label>
             <input
               id="edit-lista-qtd"
@@ -199,7 +203,8 @@ export function EditarListaItemModal({ item, onClose }: EditarListaItemModalProp
               autoFocus
               value={quantidade}
               onChange={(e) => setQuantidade(e.target.value)}
-              className="min-h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm font-semibold text-slate-900 tabular-nums dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+              placeholder="A definir"
+              className="min-h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm font-semibold text-slate-900 tabular-nums placeholder:font-normal placeholder:text-slate-400 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
             />
           </div>
 

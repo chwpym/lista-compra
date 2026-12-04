@@ -40,6 +40,17 @@ export function maskTelefoneInput(value: string): string {
   return `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`;
 }
 
+export function formatCep(value: string | null | undefined): string {
+  if (!value) return '';
+  const d = onlyDigits(value).slice(0, 8);
+  if (d.length <= 5) return d;
+  return `${d.slice(0, 5)}-${d.slice(5)}`;
+}
+
+export function maskCepInput(value: string): string {
+  return formatCep(value);
+}
+
 export function isValidCpf(value: string): boolean {
   const digits = onlyDigits(value);
   if (digits.length !== 11) return false;
@@ -115,12 +126,20 @@ export function formatDateTimeBr(value: string | null | undefined): string {
   }).format(date);
 }
 
-export function formatRelativeDateBr(value: string | null | undefined): string {
+export function formatRelativeDateBr(
+  value: string | null | undefined,
+  nowMs = Date.now(),
+): string {
   if (!value) return '—';
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return '—';
 
-  const diffSeconds = Math.round((date.getTime() - Date.now()) / 1000);
+  const diffMs = date.getTime() - nowMs;
+  if (diffMs >= 0) {
+    return 'agora';
+  }
+
+  const diffSeconds = Math.round(diffMs / 1000);
   const absSeconds = Math.abs(diffSeconds);
   const rtf = new Intl.RelativeTimeFormat('pt-BR', { numeric: 'auto' });
 

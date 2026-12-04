@@ -18,6 +18,12 @@
   .dark :focus-visible {
     outline-color: #fbbf24;
   }
+
+  input[type="search"]::-webkit-search-cancel-button,
+  input[type="search"]::-webkit-search-decoration {
+    -webkit-appearance: none;
+    appearance: none;
+  }
 }
 
 /* Mobile native <dialog> navigation drawer (Modern Web Guidance) */

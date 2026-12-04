@@ -36,7 +36,7 @@ export interface ListaCompraItem {
   marcaLivre: string | null;
   descricaoLivre: string | null;
   aplicacaoLivre: string | null;
-  quantidade: number;
+  quantidade: number | null;
   urgente: boolean;
   observacao: string | null;
   status: StatusListaCompra;
@@ -82,10 +82,27 @@ export interface CreateListaCompraPayload {
   marcaLivre?: string | null;
   descricaoLivre?: string | null;
   aplicacaoLivre?: string | null;
-  quantidade: number;
+  quantidade?: number | null;
   urgente: boolean;
   observacao?: string | null;
   cadastrarProduto?: boolean;
+}
+
+export interface CreateListaCompraLoteItemPayload {
+  produtoId: string;
+  quantidade?: number | null;
+  urgente?: boolean;
+  observacao?: string | null;
+}
+
+export interface CreateListaCompraLotePayload {
+  empresaId: string;
+  itens: CreateListaCompraLoteItemPayload[];
+}
+
+export interface CreateListaCompraLoteResponse {
+  totalAdicionados: number;
+  items: ListaCompraItem[];
 }
 
 export interface UpdateListaCompraPayload {
@@ -94,7 +111,7 @@ export interface UpdateListaCompraPayload {
   marcaLivre?: string | null;
   descricaoLivre?: string | null;
   aplicacaoLivre?: string | null;
-  quantidade?: number;
+  quantidade?: number | null;
   urgente?: boolean;
   observacao?: string | null;
 }
