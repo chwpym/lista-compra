@@ -21,7 +21,7 @@ Documentos relacionados:
 | **Fase 3.6** | Melhorias de homologação: busca sob demanda em lote, CNPJ/CEP, estoque mínimo, paginação e CSV fornecedores | ✅ Concluída | `ded7b73` | `20261204180000_fase_3_6_melhorias` |
 | **Fase 3.7** | Dashboard operacional como tela inicial (`/`) + Shell visual unificado sem linhas divisórias | ✅ Concluída | `1cb76f8` | — |
 | **Fase 4** | Importação XML NF-e, Tela lado a lado De-Para, atualização de `ProdutoFornecedor` e recebimento parcial | ✅ Concluída | `3cba828` | — |
-| **Fase 5** | PWA instalável (manifest, ícones, Service Worker) e polimento visual do shell (usuário único integrado ao menu) | 🚧 Próxima fase (Prompt pronto) | — | — |
+| **Fase 5** | PWA instalável (manifest, ícones, Service Worker) e polimento visual do shell (usuário único integrado ao menu) | ✅ Concluída | `a62f9b0` | — |
 
 ---
 
@@ -68,6 +68,8 @@ Documentos relacionados:
 - Telas `/xml` (`XmlListPage.tsx`) e `/xml/:id` (`XmlConferenciaPage.tsx`) com grade lado a lado XML × Sistema/Pedido, cadastro rápido pré-preenchido e modo leitura pós-conferência.
 - **Validação:** 58/58 testes em 21 suítes passando (`nfe-xml-parser`, `xml-matching`, `xml-conferencia`) e build completo sem erros.
 
-### Fase 5 — PWA Instalável & Polimento Visual do Shell *(Próxima fase — Prompt pronto)*
-- Remover bloco duplicado de usuário/Sair no cabeçalho desktop (`AppLayout.tsx`) e integrar visualmente o rodapé do usuário à mesma cor do menu (`AppLayout.tsx` + `MobileDrawer.tsx`), sem card/borda contrastante.
-- Tornar o app instalável como **PWA** (`vite-plugin-pwa`, manifest, ícones PNG/maskable/Apple Touch Icon, Service Worker para app shell mantendo `/api/*` estritamente em `NetworkOnly`, botão de instalação e aviso de nova versão / offline).
+### Fase 5 — PWA Instalável & Polimento Visual do Shell (`a62f9b0`)
+- Removido bloco duplicado de usuário/Sair do cabeçalho desktop em `AppLayout.tsx` e integrado o rodapé de usuário à mesma superfície do menu (`AppLayout.tsx` e `MobileDrawer.tsx`), sem card/borda contrastante.
+- Suporte completo a **PWA** com `vite-plugin-pwa`, ícones em `client/public/` (`favicon.svg`, `pwa-192x192.png`, `pwa-512x512.png`, `pwa-maskable-512x512.png`, `apple-touch-icon.png`), meta tags no `index.html`, `sw.js` com `navigateFallbackDenylist: [/^\/api\//]` e `/api/*` em `NetworkOnly`, e `Cache-Control: no-cache` no `server/src/app.ts`.
+- Experiência de instalação e ciclo de vida via `usePwaInstall.ts` (botão condicional `Instalar App`) e `PwaStatusBar.tsx` (aviso de nova versão disponível + indicador offline).
+- **Validação:** 58/58 testes em 21 suítes passando e build completo gerando `manifest.webmanifest`, `sw.js` e ícones sem erros.

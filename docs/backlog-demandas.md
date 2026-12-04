@@ -72,8 +72,8 @@ Registro contínuo de ajustes, melhorias de usabilidade e novas ideias levantada
 
 ## 9. PWA Instalável e Polimento Visual do Shell
 
-- [ ] **Remover usuário/Sair duplicado e integrar rodapé ao menu** — *Planejado para Fase 5*
+- [x] **Remover usuário/Sair duplicado e integrar rodapé ao menu** — *Concluído na Fase 5 (`a62f9b0`)*
   - Remover bloco duplicado de usuário/Sair no canto superior direito do `<header>` desktop (`AppLayout.tsx`).
   - Remover borda/fundo de card no rodapé da sidebar (`AppLayout.tsx`) e do `MobileDrawer.tsx`, integrando à mesma cor do menu.
-- [ ] **Suporte completo a PWA** — *Planejado para Fase 5*
+- [x] **Suporte completo a PWA** — *Concluído na Fase 5 (`a62f9b0`)*
   - Web App Manifest, ícones (`192x192`, `512x512`, `maskable`, `apple-touch-icon`), Service Worker para app shell com `/api/*` em `NetworkOnly`, botão discreto de instalação (`beforeinstallprompt`), aviso de atualização e indicador offline.
