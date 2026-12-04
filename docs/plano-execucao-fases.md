@@ -1,0 +1,65 @@
+# Plano de Execução e Histórico de Fases — Sistema de Controle de Compras
+
+Documento vivo com o acompanhamento oficial de todas as etapas, commits, migrations e entregas do **Sistema de Controle de Compras (Auto Peças)**.
+
+Documentos relacionados:
+- [diretrizes-arquitetura.md](./diretrizes-arquitetura.md) — Padrões de modularização (~250–300 linhas), SRP, Light/Dark Mode e 3 camadas no backend.
+- [backlog-demandas.md](./backlog-demandas.md) — Demandas levantadas durante os testes em homologação.
+- [skills/README.md](./skills/README.md) — Índice das skills de engenharia adotadas no repositório.
+
+---
+
+## Visão Geral das Fases
+
+| Fase | Escopo | Status | Commit | Migrations |
+| :--- | :--- | :--- | :--- | :--- |
+| **Fase 1** | Fundação, schema PostgreSQL/Prisma, Auth JWT/Cookie, App Shell e setup Render | ✅ Concluída | `87ffb4e` / `6a36ec0` / `d0709e8` | `20261204000000_init` |
+| **Fase 2** | Cadastros de Pessoas (PJ/PF), Produtos + Aba Códigos por Fornecedor e Importador TXT | ✅ Concluída | `3a3c6e7` | — |
+| **Fase 3** | Caderno Digital (Lista a Comprar) e Geração/Gestão de Pedidos | ✅ Concluída | `a5b2709` | — |
+| **Docs & Skills** | Diretrizes de arquitetura e skills de engenharia versionadas em `docs/` | ✅ Concluída | `9423b0a` | — |
+| **Fase 3.5** | Tema Claro/Escuro/Sistema (Tailwind v4) e Modularização das Fases 2 e 3 | ✅ Concluída | `71197b7` | — |
+| **Fase 3.6** | Melhorias de homologação: busca sob demanda em lote, CNPJ/CEP, estoque mínimo, paginação e CSV fornecedores | ✅ Concluída | `ded7b73` | `20261204180000_fase_3_6_melhorias` |
+| **Fase 3.7** | Dashboard operacional como tela inicial (`/`) + Shell visual unificado sem linhas divisórias | 🚧 Em andamento | — | — |
+| **Fase 4** | Importação XML NF-e, Tela lado a lado De-Para, atualização de `ProdutoFornecedor` e recebimento parcial | 📋 Planejada | — | — |
+
+---
+
+## Detalhamento por Fase
+
+### Fase 1 — Fundação & Infraestrutura (`87ffb4e`, `6a36ec0`, `d0709e8`)
+- Monorepo `npm workspaces` (`client/` React + Vite + Tailwind v4 + TanStack Query; `server/` Fastify 5 + Prisma 6 + PostgreSQL).
+- Modelagem completa das 10 tabelas (`Empresa`, `Usuario`, `Pessoa`, `Produto`, `ProdutoFornecedor`, `ListaCompraItem`, `Pedido`, `PedidoItem`, `XmlImportacao`, `XmlImportacaoItem`).
+- Seed idempotente (`EMPRESA MATRIZ`, `ADMIN` e `BALCAO`), autenticação via cookie `HttpOnly` JWT, multi-empresa silenciosa, `render.yaml` para deploy unificado no Render e migration inicial `20261204000000_init`.
+
+### Fase 2 — Cadastros & Importação ERP (`3a3c6e7`)
+- CRUD de Pessoas (`PJ`/`PF`, validação de dígitos verificadores de CPF/CNPJ, inativação lógica).
+- CRUD de Produtos (`codigoErp` opcional, normalização de EAN ignorando `"SEM GTIN"`, aba *Códigos por Fornecedor* com `ProdutoFornecedor`).
+- Importador em lote de relatório de estoque `.TXT` (Windows-1252, layout colunar fixo, deduplicação e bulk upsert em lotes de 500 registros).
+
+### Fase 3 — Caderno Digital & Gestão de Pedidos (`a5b2709`)
+- Tela **Lista a Comprar** (`/lista`) com lançamento rápido de itens cadastrados ou avulsos (com opção de já salvar no cadastro sem código ERP), flag `Urgente`, observação, filtros por status e seleção múltipla.
+- Geração transacional de **Pedidos** (`/pedidos` e `/pedidos/:id`) com trava contra compra duplicada (HTTP 409), sugestões de último valor/código de `ProdutoFornecedor`, cópia formatada para WhatsApp, impressão limpa e cancelamento com devolução opcional à lista.
+
+### Docs & Skills (`9423b0a`)
+- Formalização das diretrizes de engenharia em `docs/diretrizes-arquitetura.md` (meta de ~250–300 linhas por arquivo, SRP, 3 camadas no backend, Light/Dark Mode, sistema 100% genérico) e 6 skills adaptadas em `docs/skills/`.
+
+### Fase 3.5 — Tema Claro/Escuro/Sistema & Modularização (`71197b7`)
+- Suporte completo a **Claro / Escuro / Sistema** com `@custom-variant dark`, script anti-flash em `index.html`, `ThemeContext.tsx`, `ThemeToggle.tsx` e `@media print` sempre claro.
+- Refatoração modular dos arquivos extensos das Fases 2 e 3 com paridade funcional estrita (21/21 testes passando).
+
+### Fase 3.6 — Melhorias de Homologação (`ded7b73`)
+- **Migration `20261204180000_fase_3_6_melhorias`:** `Pessoa.codigoErp` + campos opcionais de endereço, `Produto.estoqueMinimo` e `ListaCompraItem.quantidade` opcional (`null` = *"A definir"*).
+- **Busca & Paginação:** modo `"Começa com"` (`startsWith`) + priorização de prefixo no modo `contains`; `Pagination.tsx` com `<<`, `< Ant`, campo numérico de página, `Próx >` e `>>`.
+- **Lista a Comprar & Cadastro Rápido:** novo `SelecionarProdutosModal.tsx` com busca sob demanda (`Buscar` / `Enter`) e seleção múltipla em lote (`POST /api/lista-compra/lote`), atalhos `+ Novo Produto` / `+ Novo Fornecedor` e validação de quantidade ao gerar pedido.
+- **Pessoas & Produtos:** proxy seguro de consultas CNPJ e CEP (`GET /api/consultas/cnpj/:cnpj` e `/cep/:cep`), importador CSV de fornecedores (`POST /api/pessoas/importar-csv` + `GET /api/pessoas/modelo-csv`), e `SugestoesReposicaoModal.tsx` via `GET /api/produtos/sugestoes-reposicao`.
+- **Polimentos:** remoção do `×` duplicado, `formatRelativeDateBr` tratando diferença de relógio como `"agora"` e texto de WhatsApp omitindo `R$ 0,00` quando não há valor.
+- **Validação:** 35/35 testes em 14 suítes passando e build completo sem erros.
+
+### Fase 3.7 — Dashboard Inicial & Shell Visual Unificado *(Em andamento)*
+- Unificação visual do shell (`AppLayout.tsx` + `MobileDrawer.tsx`) removendo as linhas divisórias em "T" entre sidebar e cabeçalho.
+- Endpoint `GET /api/dashboard` + tela inicial `/` (`DashboardPage.tsx`) com KPIs clicáveis, ações rápidas e painéis de urgentes/pedidos em andamento.
+
+### Fase 4 — Importação XML NF-e, De-Para & Conferência *(Planejada)*
+- Parser de XML NF-e (`fast-xml-parser`), bloqueio de duplicidade por `chaveAcesso` e cadastro rápido de fornecedor a partir do `<emit>`.
+- Tela lado a lado **XML × Nosso Sistema + Pedido**, matching em 3 níveis (`(fornecedorId, cProd)` → `cEAN`/`codigoFabricante` → seleção/cadastro rápido), fator de conversão de embalagem e atualização automática de `ProdutoFornecedor` (data última compra, entrada e valor).
+- Fechamento com tratamento explícito de recebimento parcial (padrão: devolver saldo restante para a Lista a Comprar, ou aguardar próxima NF / encerrar).
