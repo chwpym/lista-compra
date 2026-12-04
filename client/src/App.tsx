@@ -2,6 +2,7 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { AppLayout } from '@/components/AppLayout';
 import { ProtectedRoute } from '@/components/ProtectedRoute';
+import { PwaStatusBar } from '@/components/PwaStatusBar';
 import { NAV_ITEMS } from '@/config/navigation';
 import { AuthProvider } from '@/contexts/AuthContext';
 import { EmpresaProvider } from '@/contexts/EmpresaContext';
@@ -33,6 +34,7 @@ export function App() {
         <BrowserRouter>
           <AuthProvider>
             <EmpresaProvider>
+              <PwaStatusBar />
               <Routes>
                 <Route path="/login" element={<LoginPage />} />
 

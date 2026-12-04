@@ -1,17 +1,19 @@
 import { useState } from 'react';
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
-import { Building2, LogOut, Menu, Wrench } from 'lucide-react';
+import { Building2, Download, LogOut, Menu, Wrench } from 'lucide-react';
 import { MobileDrawer } from '@/components/MobileDrawer';
 import { ThemeToggle } from '@/components/ThemeToggle';
 import { NAV_ITEMS } from '@/config/navigation';
 import { useAuth } from '@/contexts/AuthContext';
 import { useEmpresa } from '@/contexts/EmpresaContext';
+import { usePwaInstall } from '@/hooks/usePwaInstall';
 
 const DRAWER_ID = 'mobile-nav-drawer';
 
 export function AppLayout() {
   const { user, logout, isLoggingOut } = useAuth();
   const { empresas, empresaAtiva, setEmpresaAtivaId, showSelector } = useEmpresa();
+  const { canInstall, promptInstall } = usePwaInstall();
   const [drawerOpen, setDrawerOpen] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
@@ -72,16 +74,16 @@ export function AppLayout() {
           })}
         </nav>
 
-        <div className="p-3">
-          <div className="rounded-xl bg-white/75 p-3 ring-1 ring-slate-200/70 dark:bg-slate-900/70 dark:ring-slate-800/80">
-            <div className="mb-3 flex items-center justify-between gap-2">
+        <div className="mt-auto px-3 pb-3 pt-2">
+          <div className="border-t border-slate-200/70 pt-3 dark:border-slate-800/70">
+            <div className="mb-2 flex items-center justify-between gap-2 px-1">
               <div className="min-w-0">
                 <p className="truncate text-sm font-semibold text-slate-900 dark:text-slate-100">
                   {user.nome}
                 </p>
                 <p className="truncate text-xs text-slate-500 dark:text-slate-400">{user.email}</p>
               </div>
-              <span className="shrink-0 rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-semibold text-amber-800 dark:bg-slate-800 dark:text-amber-400">
+              <span className="shrink-0 rounded-full bg-amber-500/15 px-2 py-0.5 text-[11px] font-semibold text-amber-700 dark:bg-amber-500/15 dark:text-amber-400">
                 {user.perfil}
               </span>
             </div>
@@ -90,9 +92,9 @@ export function AppLayout() {
               type="button"
               onClick={() => void handleLogout()}
               disabled={isLoggingOut}
-              className="flex w-full items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-100 disabled:opacity-50 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-100 dark:hover:bg-slate-800"
+              className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-200/75 hover:text-slate-900 disabled:opacity-50 dark:text-slate-400 dark:hover:bg-slate-900 dark:hover:text-slate-100"
             >
-              <LogOut className="h-4 w-4" aria-hidden="true" />
+              <LogOut className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>{isLoggingOut ? 'Saindo...' : 'Sair'}</span>
             </button>
           </div>
@@ -108,6 +110,8 @@ export function AppLayout() {
         empresaAtiva={empresaAtiva}
         onLogout={() => void handleLogout()}
         isLoggingOut={isLoggingOut}
+        canInstall={canInstall}
+        onInstall={() => void promptInstall()}
       />
 
       {/* Área principal */}
@@ -131,6 +135,17 @@ export function AppLayout() {
           </div>
 
           <div className="flex items-center gap-2.5 sm:gap-3">
+            {canInstall && (
+              <button
+                type="button"
+                onClick={() => void promptInstall()}
+                className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-slate-200/90 bg-white/80 px-2.5 text-xs font-semibold text-slate-700 transition hover:bg-white hover:text-slate-900 dark:border-slate-800 dark:bg-slate-900/80 dark:text-slate-200 dark:hover:bg-slate-800"
+              >
+                <Download className="h-3.5 w-3.5 shrink-0 text-amber-600 dark:text-amber-400" aria-hidden="true" />
+                <span>Instalar App</span>
+              </button>
+            )}
+
             <ThemeToggle variant="compact" />
 
             {/* Regra multi-empresa silenciosa: só exibe seletor quando há 2+ empresas ativas */}
@@ -155,22 +170,6 @@ export function AppLayout() {
                 </select>
               </div>
             )}
-
-            <div className="hidden items-center gap-3 sm:flex">
-              <div className="text-right">
-                <p className="text-xs font-semibold text-slate-800 dark:text-slate-100">{user.nome}</p>
-                <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">{user.perfil}</p>
-              </div>
-              <button
-                type="button"
-                onClick={() => void handleLogout()}
-                disabled={isLoggingOut}
-                className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 disabled:opacity-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
-              >
-                <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Sair</span>
-              </button>
-            </div>
           </div>
         </header>
 

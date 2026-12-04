@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef } from 'react';
 import { NavLink } from 'react-router-dom';
-import { LogOut, Wrench, X } from 'lucide-react';
+import { Download, LogOut, Wrench, X } from 'lucide-react';
 import { ThemeToggle } from '@/components/ThemeToggle';
 import { NAV_ITEMS } from '@/config/navigation';
 import type { Empresa, User } from '@/types/auth';
@@ -13,6 +13,8 @@ interface MobileDrawerProps {
   empresaAtiva: Empresa | null;
   onLogout: () => void;
   isLoggingOut: boolean;
+  canInstall: boolean;
+  onInstall: () => void;
 }
 
 export function MobileDrawer({
@@ -23,6 +25,8 @@ export function MobileDrawer({
   empresaAtiva,
   onLogout,
   isLoggingOut,
+  canInstall,
+  onInstall,
 }: MobileDrawerProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const scrollerRef = useRef<HTMLDivElement>(null);
@@ -200,18 +204,32 @@ export function MobileDrawer({
             })}
           </ul>
 
-          <div className="space-y-3 p-3">
+          <div className="space-y-3 px-3 pb-3 pt-2">
+            {canInstall && (
+              <button
+                type="button"
+                onClick={() => {
+                  closeDrawer();
+                  onInstall();
+                }}
+                className="flex min-h-10 w-full items-center justify-center gap-2 rounded-lg border border-slate-200/90 bg-white/75 px-3 py-2 text-sm font-semibold text-slate-800 transition hover:bg-white dark:border-slate-800 dark:bg-slate-900/80 dark:text-slate-100 dark:hover:bg-slate-800"
+              >
+                <Download className="h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" aria-hidden="true" />
+                <span>Instalar App</span>
+              </button>
+            )}
+
             <ThemeToggle variant="full" />
 
-            <div className="space-y-3 rounded-xl bg-white/80 p-3 ring-1 ring-slate-200/70 dark:bg-slate-900/70 dark:ring-slate-800/80">
-              <div className="flex items-center justify-between gap-2">
+            <div className="border-t border-slate-200/70 pt-3 dark:border-slate-800/70">
+              <div className="mb-2 flex items-center justify-between gap-2 px-1">
                 <div className="min-w-0">
                   <p className="truncate text-sm font-semibold text-slate-900 dark:text-slate-100">
                     {user.nome}
                   </p>
                   <p className="truncate text-xs text-slate-500 dark:text-slate-400">{user.email}</p>
                 </div>
-                <span className="shrink-0 rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-semibold text-amber-800 dark:bg-slate-800 dark:text-amber-400">
+                <span className="shrink-0 rounded-full bg-amber-500/15 px-2 py-0.5 text-[11px] font-semibold text-amber-700 dark:bg-amber-500/15 dark:text-amber-400">
                   {user.perfil}
                 </span>
               </div>
@@ -223,9 +241,9 @@ export function MobileDrawer({
                   onLogout();
                 }}
                 disabled={isLoggingOut}
-                className="flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-100 disabled:opacity-50 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-100 dark:hover:bg-slate-800"
+                className="flex min-h-11 w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-200/75 hover:text-slate-900 disabled:opacity-50 dark:text-slate-400 dark:hover:bg-slate-900 dark:hover:text-slate-100"
               >
-                <LogOut className="h-4 w-4" aria-hidden="true" />
+                <LogOut className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>{isLoggingOut ? 'Saindo...' : 'Sair'}</span>
               </button>
             </div>

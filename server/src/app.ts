@@ -54,6 +54,17 @@ export async function buildApp(): Promise<FastifyInstance> {
       root: clientDistPath,
       prefix: '/',
       wildcard: false,
+      setHeaders: (res, filePath) => {
+        const fileName = path.basename(filePath);
+        if (
+          fileName === 'sw.js' ||
+          fileName === 'registerSW.js' ||
+          fileName === 'manifest.webmanifest' ||
+          fileName === 'index.html'
+        ) {
+          res.setHeader('Cache-Control', 'no-cache');
+        }
+      },
     });
   }
 
@@ -66,7 +77,7 @@ export async function buildApp(): Promise<FastifyInstance> {
     }
 
     if (serveStaticSpa && fs.existsSync(indexHtmlPath)) {
-      return reply.sendFile('index.html');
+      return reply.header('Cache-Control', 'no-cache').sendFile('index.html');
     }
 
     return reply.status(404).send({
