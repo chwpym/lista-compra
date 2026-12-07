@@ -23,7 +23,7 @@ Documentos relacionados:
 | **Fase 4** | Importação XML NF-e, Tela lado a lado De-Para, atualização de `ProdutoFornecedor` e recebimento parcial | ✅ Concluída | `3cba828` | — |
 | **Fase 5** | PWA instalável (manifest, ícones, Service Worker) e polimento visual do shell (usuário único integrado ao menu) | ✅ Concluída | `a62f9b0` | — |
 | **Fase 6** | Configurações (Admin): gestão de usuários, troca de senha própria e cadastro/edição de empresas | ✅ Concluída | `8a88fbf` | — |
-| **Fase 7** | Histórico/comparativo de preços por fornecedor no produto + Relatório de compras por período/fornecedor | 🚧 Próxima fase (Prompt pronto) | — | — |
+| **Fase 7** | Histórico/comparativo de preços por fornecedor no produto + Relatório de compras por período/fornecedor | ✅ Concluída | `da10a4d` | — |
 
 ---
 
@@ -82,6 +82,8 @@ Documentos relacionados:
 - Gestão de empresas (`ADMIN` — `GET /api/empresas/todas` + CRUD em `empresas.routes.ts` / `empresas.service.ts`): personalização da matriz (`0001`), cadastro de novas filiais com consulta CNPJ integrada (`EmpresaModal.tsx`), trava impedindo desativar a última empresa ativa e invalidação imediata do `EmpresaContext`.
 - **Validação:** 74/74 testes em 28 suítes passando (`usuarios.service.test.ts` e `empresas.service.test.ts` incluídos) e build completo sem erros.
 
-### Fase 7 — Histórico de Preços & Relatórios de Compras *(Próxima fase — Prompt pronto)*
-- Comparativo e histórico de custos pagos por fornecedor dentro do cadastro de produto (a partir das entradas de XML em `xml_importacao_itens`).
-- Relatório resumido de compras por período e por fornecedor com filtros e exportação.
+### Fase 7 — Histórico de Preços & Relatórios de Compras (`da10a4d`)
+- Regras puras de agregação e exportação (`relatorios-compras-regras.ts`, `relatorios-compras-agregacao.ts`, `relatorios-compras-csv.ts`) calculando preço unitário convertido, comparativo por fornecedor (`valorMedioPonderado` e `isMelhorPreco`), variação percentual cronológica e geração de CSV com BOM UTF-8 (`\uFEFF`) e separador `;`.
+- Endpoints `GET /api/produtos/:produtoId/historico-precos`, `GET /api/relatorios/compras` e `GET /api/relatorios/compras/csv` (`relatorios.routes.ts` + `relatorios-compras.service.ts`).
+- 3ª aba **Histórico de Preços** no `ProdutoModal.tsx` (`ProdutoHistoricoPrecosTab.tsx`) e nova tela **Relatórios** (`/relatorios` — `RelatoriosPage.tsx` com filtros rápidos, `FornecedorAutocomplete`, KPIs, ranking por fornecedor, top 20 peças, relação de NFs conferidas, exportação CSV e impressão em papel claro).
+- **Validação:** 80/80 testes em 33 suítes passando (`relatorios-compras-regras.test.ts` incluído) e build completo sem erros.
