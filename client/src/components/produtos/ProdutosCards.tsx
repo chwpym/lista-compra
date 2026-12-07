@@ -27,20 +27,27 @@ export function ProdutosCards({
             }`}
           >
             <div className="flex items-start justify-between gap-2">
-              <div className="flex flex-wrap items-center gap-1.5">
-                {produto.codigoErp ? (
-                  <span className="rounded bg-slate-100 px-2 py-0.5 font-mono text-xs font-bold text-slate-800 tabular-nums dark:bg-slate-800 dark:text-slate-200">
-                    {produto.codigoErp}
-                  </span>
-                ) : (
-                  <span className="rounded border border-orange-200 bg-orange-100 px-2 py-0.5 text-xs font-semibold text-orange-800 dark:border-orange-800 dark:bg-orange-950/60 dark:text-orange-300">
-                    Sem ERP
-                  </span>
-                )}
-                {produto.marca && (
-                  <span className="rounded border border-slate-200 bg-white px-2 py-0.5 text-xs font-semibold text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
-                    {produto.marca}
-                  </span>
+              <div className="space-y-0.5">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {produto.codigoErp ? (
+                    <span className="rounded bg-slate-100 px-2 py-0.5 font-mono text-xs font-bold text-slate-800 tabular-nums dark:bg-slate-800 dark:text-slate-200">
+                      {produto.codigoErp}
+                    </span>
+                  ) : (
+                    <span className="rounded border border-orange-200 bg-orange-100 px-2 py-0.5 text-xs font-semibold text-orange-800 dark:border-orange-800 dark:bg-orange-950/60 dark:text-orange-300">
+                      Sem ERP
+                    </span>
+                  )}
+                  {produto.marca && (
+                    <span className="rounded border border-slate-200 bg-white px-2 py-0.5 text-xs font-semibold text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
+                      {produto.marca}
+                    </span>
+                  )}
+                </div>
+                {produto.codigoFabricante && produto.codigoFabricante !== produto.codigoErp && (
+                  <p className="font-mono text-xs text-slate-500 tabular-nums dark:text-slate-400">
+                    Fab.: {produto.codigoFabricante}
+                  </p>
                 )}
               </div>
 

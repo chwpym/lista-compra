@@ -76,7 +76,10 @@ export interface SugestoesReposicaoResponse {
   pagination: PaginationMeta;
 }
 
+export type FormatoImportacaoProdutos = 'TXT_DINAMICO' | 'TXT_SIMPLIFICADO' | 'CSV';
+
 export interface ImportacaoErpResumo {
+  formatoDetectado: FormatoImportacaoProdutos;
   totalLinhasLidas: number;
   totalValidos: number;
   criados: number;

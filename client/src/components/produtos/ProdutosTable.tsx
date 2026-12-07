@@ -46,12 +46,17 @@ export function ProdutosTable({
               >
                 <td className="whitespace-nowrap px-4 py-3">
                   {produto.codigoErp ? (
-                    <span className="font-mono text-xs font-semibold text-slate-900 tabular-nums dark:text-slate-100">
+                    <span className="block font-mono text-xs font-semibold text-slate-900 tabular-nums dark:text-slate-100">
                       {produto.codigoErp}
                     </span>
                   ) : (
                     <span className="inline-flex items-center rounded-md border border-orange-200 bg-orange-100 px-2 py-0.5 text-xs font-semibold text-orange-800 dark:border-orange-800 dark:bg-orange-950/60 dark:text-orange-300">
                       Sem ERP
+                    </span>
+                  )}
+                  {produto.codigoFabricante && produto.codigoFabricante !== produto.codigoErp && (
+                    <span className="mt-0.5 block font-mono text-xs text-slate-500 tabular-nums dark:text-slate-400">
+                      {produto.codigoFabricante}
                     </span>
                   )}
                 </td>
@@ -69,15 +74,9 @@ export function ProdutosTable({
                       </span>
                     )}
                   </div>
-                  {(produto.aplicacao || produto.codigoFabricante) && (
+                  {produto.aplicacao && (
                     <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
                       {produto.aplicacao}
-                      {produto.aplicacao && produto.codigoFabricante ? ' • ' : ''}
-                      {produto.codigoFabricante ? (
-                        <span className="tabular-nums">Fab.: {produto.codigoFabricante}</span>
-                      ) : (
-                        ''
-                      )}
                     </p>
                   )}
                 </td>

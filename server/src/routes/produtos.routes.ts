@@ -12,6 +12,7 @@ import {
 } from '../schemas/produtos.schemas';
 import { historicoPrecosQuerySchema } from '../schemas/relatorios.schemas';
 import { importarProdutosErpTxt } from '../services/importador-erp-txt.service';
+import { MODELO_PRODUTOS_CSV } from '../services/importador-produtos-csv';
 import { listarSugestoesReposicao } from '../services/produtos-reposicao.service';
 import { obterHistoricoPrecosProduto } from '../services/relatorios-compras.service';
 import {
@@ -34,6 +35,13 @@ export async function produtosRoutes(app: FastifyInstance): Promise<void> {
     return listarSugestoesReposicao(empresaId, query);
   });
 
+  app.get('/api/produtos/modelo-csv', { preHandler: [authenticate] }, async (_request, reply) => {
+    return reply
+      .header('Content-Type', 'text/csv; charset=utf-8')
+      .header('Content-Disposition', 'attachment; filename="modelo-produtos.csv"')
+      .send(`\uFEFF${MODELO_PRODUTOS_CSV}\r\n`);
+  });
+
   app.post(
     '/api/produtos/importar-erp-txt',
     { preHandler: [authenticate, requireRole('ADMIN')] },
@@ -42,7 +50,7 @@ export async function produtosRoutes(app: FastifyInstance): Promise<void> {
       if (!file) {
         throw new AppError(
           400,
-          'Envie o arquivo TXT no campo multipart "file".',
+          'Envie o arquivo TXT ou CSV no campo multipart "file".',
           'FILE_REQUIRED',
         );
       }
@@ -52,7 +60,7 @@ export async function produtosRoutes(app: FastifyInstance): Promise<void> {
         throw new AppError(400, 'O arquivo enviado está vazio.', 'EMPTY_FILE');
       }
 
-      return importarProdutosErpTxt(buffer);
+      return importarProdutosErpTxt(buffer, file.filename);
     },
   );
 
