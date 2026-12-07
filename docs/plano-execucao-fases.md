@@ -22,8 +22,8 @@ Documentos relacionados:
 | **Fase 3.7** | Dashboard operacional como tela inicial (`/`) + Shell visual unificado sem linhas divisórias | ✅ Concluída | `1cb76f8` | — |
 | **Fase 4** | Importação XML NF-e, Tela lado a lado De-Para, atualização de `ProdutoFornecedor` e recebimento parcial | ✅ Concluída | `3cba828` | — |
 | **Fase 5** | PWA instalável (manifest, ícones, Service Worker) e polimento visual do shell (usuário único integrado ao menu) | ✅ Concluída | `a62f9b0` | — |
-| **Fase 6** | Configurações (Admin): gestão de usuários, troca de senha própria e cadastro/edição de empresas | 🚧 Próxima fase (Prompt pronto) | — | — |
-| **Fase 7** | Histórico/comparativo de preços por fornecedor no produto + Relatório de compras por período/fornecedor | 📋 Planejada | — | — |
+| **Fase 6** | Configurações (Admin): gestão de usuários, troca de senha própria e cadastro/edição de empresas | ✅ Concluída | `8a88fbf` | — |
+| **Fase 7** | Histórico/comparativo de preços por fornecedor no produto + Relatório de compras por período/fornecedor | 🚧 Próxima fase (Prompt pronto) | — | — |
 
 ---
 
@@ -76,11 +76,12 @@ Documentos relacionados:
 - Experiência de instalação e ciclo de vida via `usePwaInstall.ts` (botão condicional `Instalar App`) e `PwaStatusBar.tsx` (aviso de nova versão disponível + indicador offline).
 - **Validação:** 58/58 testes em 21 suítes passando e build completo gerando `manifest.webmanifest`, `sw.js` e ícones sem erros.
 
-### Fase 6 — Configurações: Usuários, Troca de Senha e Empresas *(Próxima fase — Prompt pronto)*
-- Troca da própria senha para qualquer usuário autenticado (`PATCH /api/auth/alterar-senha`) e aba **Minha Conta**.
-- Gestão de usuários (`ADMIN`): cadastro, edição de perfil (`ADMIN`/`BALCAO`), ativação/inativação lógica (com trava impedindo auto-inativação ou remoção do último `ADMIN` ativo) e redefinição de senha.
-- Gestão de empresas (`ADMIN`): personalização da matriz (`0001`), cadastro de novas filiais (com consulta CNPJ integrada) e ativação/inativação (com trava impedindo desativar a última empresa ativa).
+### Fase 6 — Configurações: Usuários, Troca de Senha e Empresas (`8a88fbf`)
+- Troca da própria senha para qualquer usuário autenticado (`PATCH /api/auth/alterar-senha`) e aba **Minha Conta** (`MinhaContaTab.tsx`).
+- Gestão de usuários (`ADMIN` — `usuarios.routes.ts` / `usuarios.service.ts`): cadastro, edição de perfil (`ADMIN`/`BALCAO`), ativação/inativação lógica (com travas impedindo auto-inativação e remoção/inativação do último `ADMIN` ativo) e redefinição de senha (`UsuariosTab.tsx`, `UsuarioModal.tsx`, `RedefinirSenhaModal.tsx`).
+- Gestão de empresas (`ADMIN` — `GET /api/empresas/todas` + CRUD em `empresas.routes.ts` / `empresas.service.ts`): personalização da matriz (`0001`), cadastro de novas filiais com consulta CNPJ integrada (`EmpresaModal.tsx`), trava impedindo desativar a última empresa ativa e invalidação imediata do `EmpresaContext`.
+- **Validação:** 74/74 testes em 28 suítes passando (`usuarios.service.test.ts` e `empresas.service.test.ts` incluídos) e build completo sem erros.
 
-### Fase 7 — Histórico de Preços & Relatórios de Compras *(Planejada)*
+### Fase 7 — Histórico de Preços & Relatórios de Compras *(Próxima fase — Prompt pronto)*
 - Comparativo e histórico de custos pagos por fornecedor dentro do cadastro de produto (a partir das entradas de XML em `xml_importacao_itens`).
 - Relatório resumido de compras por período e por fornecedor com filtros e exportação.
