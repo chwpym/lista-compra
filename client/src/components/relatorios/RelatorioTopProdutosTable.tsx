@@ -11,7 +11,7 @@ export function RelatorioTopProdutosTable({ items }: RelatorioTopProdutosTablePr
     <section className="rounded-2xl border border-slate-200 bg-white shadow-2xs dark:border-slate-800 dark:bg-slate-900 print:border-slate-300 print:shadow-none">
       <div className="flex items-center justify-between gap-2 border-b border-slate-200 px-4 py-3 dark:border-slate-800">
         <div className="flex items-center gap-2">
-          <Package className="h-4 w-4 text-amber-600 dark:text-amber-400" aria-hidden="true" />
+          <Package className="h-4 w-4 text-brand-600 dark:text-brand-400" aria-hidden="true" />
           <h2 className="text-sm font-bold text-slate-900 dark:text-slate-100">
             Top 20 Peças Mais Compradas
           </h2>

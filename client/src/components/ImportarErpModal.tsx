@@ -112,7 +112,7 @@ export function ImportarErpModal({ isOpen, onClose }: ImportarErpModalProps) {
               type="submit"
               form="importar-erp-form"
               disabled={!selectedFile || importMutation.isPending}
-              className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-amber-500 px-5 text-sm font-semibold text-slate-950 shadow-xs transition hover:bg-amber-400 disabled:cursor-not-allowed disabled:opacity-55"
+              className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-brand-600 px-5 text-sm font-semibold text-brand-fg shadow-xs transition hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-55 dark:hover:bg-brand-500"
             >
               {importMutation.isPending ? (
                 <>
@@ -141,7 +141,7 @@ export function ImportarErpModal({ isOpen, onClose }: ImportarErpModalProps) {
             download="modelo-produtos.csv"
             className="inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 text-xs font-bold text-slate-800 transition hover:bg-slate-100 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-700"
           >
-            <Download className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400" aria-hidden="true" />
+            <Download className="h-3.5 w-3.5 text-brand-600 dark:text-brand-400" aria-hidden="true" />
             <span>Baixar modelo CSV</span>
           </a>
         </div>
@@ -160,8 +160,8 @@ export function ImportarErpModal({ isOpen, onClose }: ImportarErpModalProps) {
             htmlFor="erp-txt-file"
             className={`flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed px-4 py-8 text-center transition ${
               selectedFile
-                ? 'border-amber-400 bg-amber-50/50 dark:border-amber-600 dark:bg-amber-950/30'
-                : 'border-slate-300 bg-white hover:border-amber-400 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800/50 dark:hover:border-amber-500 dark:hover:bg-slate-800'
+                ? 'border-brand-400 bg-brand-50/50 dark:border-brand-500/60 dark:bg-brand-500/10'
+                : 'border-slate-300 bg-white hover:border-brand-400 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800/50 dark:hover:border-brand-500 dark:hover:bg-slate-800'
             }`}
           >
             <input
@@ -176,9 +176,9 @@ export function ImportarErpModal({ isOpen, onClose }: ImportarErpModalProps) {
             {selectedFile ? (
               <>
                 {isCsvSelected ? (
-                  <FileSpreadsheet className="h-8 w-8 text-amber-600 dark:text-amber-400" aria-hidden="true" />
+                  <FileSpreadsheet className="h-8 w-8 text-brand-600 dark:text-brand-400" aria-hidden="true" />
                 ) : (
-                  <FileText className="h-8 w-8 text-amber-600 dark:text-amber-400" aria-hidden="true" />
+                  <FileText className="h-8 w-8 text-brand-600 dark:text-brand-400" aria-hidden="true" />
                 )}
                 <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                   {selectedFile.name}

@@ -46,7 +46,7 @@ export function ListaCompraPage() {
           to="/pedidos"
           className="inline-flex min-h-10 shrink-0 items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-3.5 text-sm font-semibold text-slate-700 shadow-xs transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
         >
-          <ShoppingCart className="h-4 w-4 text-amber-600 dark:text-amber-400" aria-hidden="true" />
+          <ShoppingCart className="h-4 w-4 text-brand-600 dark:text-brand-400" aria-hidden="true" />
           <span>Ver Pedidos</span>
         </Link>
       </div>

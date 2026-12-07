@@ -39,7 +39,7 @@ export function XmlDeParaTable({
               >
                 Produtos no XML (Fornecedor)
               </th>
-              <th className="border-l border-slate-200 bg-amber-50/70 px-3 py-2 text-[11px] font-bold uppercase tracking-wider text-amber-950 dark:border-slate-700 dark:bg-amber-950/30 dark:text-amber-300">
+              <th className="border-l border-slate-200 bg-brand-50/70 px-3 py-2 text-[11px] font-bold uppercase tracking-wider text-brand-700 dark:border-slate-700 dark:bg-brand-500/10 dark:text-brand-300">
                 Produto no Sistema &amp; Pedido
               </th>
             </tr>

@@ -140,7 +140,7 @@ export function EmpresaModal({ isOpen, empresa, onClose }: EmpresaModalProps) {
             type="submit"
             form={formId}
             disabled={saveMutation.isPending}
-            className="inline-flex min-h-10 items-center justify-center rounded-lg bg-amber-500 px-4 py-2 text-sm font-semibold text-slate-950 shadow-xs transition hover:bg-amber-400 disabled:opacity-50"
+            className="inline-flex min-h-10 items-center justify-center rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-brand-fg shadow-xs transition hover:bg-brand-700 disabled:opacity-50 dark:hover:bg-brand-500"
           >
             {saveMutation.isPending
               ? 'Salvando...'
@@ -175,7 +175,7 @@ export function EmpresaModal({ isOpen, empresa, onClose }: EmpresaModalProps) {
             onChange={(event) => setCodigoErp(event.target.value)}
             placeholder="Ex.: 0001"
             required
-            className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm tabular-nums text-slate-900 shadow-xs focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-500/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+            className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm tabular-nums text-slate-900 shadow-xs focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
           />
         </div>
 
@@ -198,7 +198,7 @@ export function EmpresaModal({ isOpen, empresa, onClose }: EmpresaModalProps) {
                 setCnpjLookupSuccess(null);
               }}
               placeholder="00.000.000/0000-00"
-              className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm tabular-nums text-slate-900 shadow-xs focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-500/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+              className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm tabular-nums text-slate-900 shadow-xs focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
             />
             <button
               type="button"
@@ -234,7 +234,7 @@ export function EmpresaModal({ isOpen, empresa, onClose }: EmpresaModalProps) {
             onChange={(event) => setRazaoSocial(event.target.value)}
             placeholder="Ex.: Auto Peças Central Ltda"
             required
-            className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 shadow-xs focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-500/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+            className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 shadow-xs focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
           />
         </div>
       </form>

@@ -98,7 +98,7 @@ export function XmlDeParaRowRight({
                 </span>
               )}
               {item.produto.marca && (
-                <span className="text-[11px] font-bold uppercase text-amber-700 dark:text-amber-400">
+                <span className="text-[11px] font-bold uppercase text-brand-700 dark:text-brand-400">
                   {item.produto.marca}
                 </span>
               )}
@@ -232,7 +232,7 @@ export function XmlDeParaRowRight({
             type="button"
             disabled={isSaving}
             onClick={() => actions.onAceitarSugestao(item)}
-            className="inline-flex min-h-8 items-center gap-1 rounded-md bg-amber-500 px-2.5 text-xs font-bold text-slate-950 transition hover:bg-amber-400 disabled:opacity-50"
+            className="inline-flex min-h-8 items-center gap-1 rounded-md bg-brand-600 px-2.5 text-xs font-semibold text-brand-fg transition hover:bg-brand-700 disabled:opacity-50 dark:hover:bg-brand-500"
           >
             <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Aceitar Sugestão</span>
@@ -274,7 +274,7 @@ export function XmlDeParaRowRight({
         type="button"
         disabled={isSaving}
         onClick={() => actions.onAbrirSelecionar(item)}
-        className="inline-flex min-h-9 items-center gap-1.5 rounded-lg bg-slate-900 px-3 text-xs font-bold text-white transition hover:bg-slate-800 disabled:opacity-50 dark:bg-amber-500 dark:text-slate-950 dark:hover:bg-amber-400"
+        className="inline-flex min-h-9 items-center gap-1.5 rounded-lg bg-brand-600 px-3 text-xs font-semibold text-brand-fg transition hover:bg-brand-700 disabled:opacity-50 dark:hover:bg-brand-500"
       >
         <Search className="h-3.5 w-3.5" aria-hidden="true" />
         <span>Selecionar Produto</span>
@@ -285,7 +285,7 @@ export function XmlDeParaRowRight({
         onClick={() => actions.onAbrirCadastrar(item)}
         className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 text-xs font-semibold text-slate-800 transition hover:bg-slate-100 disabled:opacity-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700"
       >
-        <Plus className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400" aria-hidden="true" />
+        <Plus className="h-3.5 w-3.5 text-brand-600 dark:text-brand-400" aria-hidden="true" />
         <span>Cadastrar Rápido</span>
       </button>
       <button

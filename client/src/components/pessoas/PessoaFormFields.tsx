@@ -106,7 +106,7 @@ export function PessoaFormFields({
                 aria-pressed={tipo === option}
                 className={`min-h-10 rounded-lg border px-2.5 text-xs font-semibold transition ${
                   tipo === option
-                    ? 'border-amber-500 bg-amber-50 text-amber-900 dark:border-amber-600 dark:bg-amber-950/60 dark:text-amber-300'
+                    ? 'border-brand-500 bg-brand-50 text-brand-700 dark:border-brand-400 dark:bg-brand-500/15 dark:text-brand-300'
                     : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700'
                 }`}
               >
@@ -188,7 +188,7 @@ export function PessoaFormFields({
                 type="button"
                 disabled={isConsultingCnpj}
                 onClick={onConsultarCnpj}
-                className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-lg border border-amber-300 bg-amber-50 px-3 text-xs font-bold text-amber-900 transition hover:bg-amber-100 disabled:opacity-55 dark:border-amber-700/80 dark:bg-amber-950/60 dark:text-amber-300 dark:hover:bg-amber-950"
+                className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-lg border border-brand-200 bg-brand-50 px-3 text-xs font-semibold text-brand-700 transition hover:bg-brand-100 disabled:opacity-55 dark:border-brand-500/30 dark:bg-brand-500/15 dark:text-brand-300 dark:hover:bg-brand-500/25"
               >
                 {isConsultingCnpj ? (
                   <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />

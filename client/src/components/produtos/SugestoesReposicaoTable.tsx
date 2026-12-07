@@ -42,7 +42,7 @@ export function SugestoesReposicaoTable({
                 key={row.produto.id}
                 className={
                   isChecked
-                    ? 'bg-amber-50/60 dark:bg-amber-950/25'
+                    ? 'bg-brand-50/60 dark:bg-brand-500/10'
                     : 'hover:bg-slate-50 dark:hover:bg-slate-800/40'
                 }
               >
@@ -52,7 +52,7 @@ export function SugestoesReposicaoTable({
                     checked={isChecked}
                     onChange={() => onToggleItem(row)}
                     aria-label={`Selecionar ${row.produto.descricao}`}
-                    className="h-4 w-4 rounded border-slate-300 accent-amber-500"
+                    className="h-4 w-4 rounded border-slate-300 accent-brand-600"
                   />
                 </td>
                 <td className="px-3 py-2.5">

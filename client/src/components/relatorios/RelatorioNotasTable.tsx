@@ -12,7 +12,7 @@ export function RelatorioNotasTable({ notas }: RelatorioNotasTableProps) {
     <section className="rounded-2xl border border-slate-200 bg-white shadow-2xs dark:border-slate-800 dark:bg-slate-900 print:border-slate-300 print:shadow-none">
       <div className="flex items-center justify-between gap-2 border-b border-slate-200 px-4 py-3 dark:border-slate-800">
         <div className="flex items-center gap-2">
-          <FileCode2 className="h-4 w-4 text-amber-600 dark:text-amber-400" aria-hidden="true" />
+          <FileCode2 className="h-4 w-4 text-brand-600 dark:text-brand-400" aria-hidden="true" />
           <h2 className="text-sm font-bold text-slate-900 dark:text-slate-100">
             Notas Fiscais Conferidas
           </h2>
@@ -43,7 +43,7 @@ export function RelatorioNotasTable({ notas }: RelatorioNotasTableProps) {
                 <td className="px-4 py-2.5 tabular-nums">
                   <Link
                     to={`/xml/${nota.id}`}
-                    className="inline-flex items-center gap-1 font-semibold text-amber-700 hover:underline dark:text-amber-400"
+                    className="inline-flex items-center gap-1 font-semibold text-brand-700 hover:underline dark:text-brand-400"
                   >
                     <span>
                       {nota.numeroNf} / {nota.serie}
@@ -63,7 +63,7 @@ export function RelatorioNotasTable({ notas }: RelatorioNotasTableProps) {
                   {nota.pedidoId && nota.pedidoNumero !== null ? (
                     <Link
                       to={`/pedidos/${nota.pedidoId}`}
-                      className="inline-flex items-center gap-1 font-semibold text-slate-700 hover:text-amber-700 hover:underline dark:text-slate-300 dark:hover:text-amber-400"
+                      className="inline-flex items-center gap-1 font-semibold text-slate-700 hover:text-brand-700 hover:underline dark:text-slate-300 dark:hover:text-brand-400"
                     >
                       <span>#{nota.pedidoNumero}</span>
                       <ExternalLink className="h-3 w-3 print:hidden" aria-hidden="true" />
@@ -91,7 +91,7 @@ export function RelatorioNotasTable({ notas }: RelatorioNotasTableProps) {
               <div className="min-w-0">
                 <Link
                   to={`/xml/${nota.id}`}
-                  className="inline-flex items-center gap-1 text-sm font-bold text-amber-700 hover:underline tabular-nums dark:text-amber-400"
+                  className="inline-flex items-center gap-1 text-sm font-bold text-brand-700 hover:underline tabular-nums dark:text-brand-400"
                 >
                   <span>
                     NF {nota.numeroNf}/{nota.serie}

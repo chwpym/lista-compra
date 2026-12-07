@@ -114,7 +114,7 @@ export function ProdutosPage() {
               onClick={() => setImportModalOpen(true)}
               className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-800 shadow-xs transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700"
             >
-              <Upload className="h-4 w-4 text-amber-600 dark:text-amber-400" aria-hidden="true" />
+              <Upload className="h-4 w-4 text-brand-600 dark:text-brand-400" aria-hidden="true" />
               <span>Importar TXT (ERP)</span>
             </button>
           )}
@@ -122,7 +122,7 @@ export function ProdutosPage() {
           <button
             type="button"
             onClick={openCreateModal}
-            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-amber-500 px-4 text-sm font-semibold text-slate-950 shadow-xs transition hover:bg-amber-400"
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-brand-600 px-4 text-sm font-semibold text-brand-fg shadow-xs transition hover:bg-brand-700 dark:hover:bg-brand-500"
           >
             <Plus className="h-4 w-4" aria-hidden="true" />
             <span>Novo Produto</span>
@@ -175,7 +175,7 @@ export function ProdutosPage() {
                   setStartsWith(event.target.checked);
                   setPage(1);
                 }}
-                className="h-4 w-4 rounded border-slate-300 accent-amber-500"
+                className="h-4 w-4 rounded border-slate-300 accent-brand-600"
               />
               <span>Começa com</span>
             </label>
@@ -208,7 +208,7 @@ export function ProdutosPage() {
                   setShowInativos(event.target.checked);
                   setPage(1);
                 }}
-                className="h-4 w-4 rounded border-slate-300 accent-amber-500"
+                className="h-4 w-4 rounded border-slate-300 accent-brand-600"
               />
               <span>Mostrar inativos</span>
             </label>

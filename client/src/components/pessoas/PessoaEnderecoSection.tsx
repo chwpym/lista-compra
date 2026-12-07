@@ -48,7 +48,7 @@ export function PessoaEnderecoSection({
           className="h-4 w-4 shrink-0 text-slate-500 transition-transform duration-150 group-open:rotate-90 dark:text-slate-400"
           aria-hidden="true"
         />
-        <MapPin className="h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" aria-hidden="true" />
+        <MapPin className="h-4 w-4 shrink-0 text-brand-600 dark:text-brand-400" aria-hidden="true" />
         <span>Endereço (opcional)</span>
         {endereco.cidade && endereco.uf && (
           <span className="ml-auto text-xs font-normal text-slate-500 dark:text-slate-400">
@@ -86,7 +86,7 @@ export function PessoaEnderecoSection({
                 {isSearchingCep ? (
                   <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
                 ) : (
-                  <Search className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400" aria-hidden="true" />
+                  <Search className="h-3.5 w-3.5 text-brand-600 dark:text-brand-400" aria-hidden="true" />
                 )}
                 <span>Buscar</span>
               </button>

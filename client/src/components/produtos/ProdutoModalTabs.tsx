@@ -51,7 +51,7 @@ export function ProdutoModalTabs({
       locked
         ? 'cursor-not-allowed text-slate-400 dark:text-slate-600'
         : activeTab === tab
-          ? 'text-amber-700 dark:text-amber-400'
+          ? 'text-brand-700 dark:text-brand-400'
           : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
     }`;
 

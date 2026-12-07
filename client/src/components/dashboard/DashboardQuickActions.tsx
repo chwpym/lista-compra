@@ -68,7 +68,7 @@ export function DashboardQuickActions({
           type="button"
           disabled={!empresaId}
           onClick={onOpenBuscarCatalogo}
-          className="inline-flex min-h-10 items-center justify-center gap-2 rounded-lg bg-amber-500 px-3.5 text-sm font-semibold text-slate-950 shadow-xs transition hover:bg-amber-400 disabled:cursor-not-allowed disabled:opacity-50"
+          className="inline-flex min-h-10 items-center justify-center gap-2 rounded-lg bg-brand-600 px-3.5 text-sm font-semibold text-brand-fg shadow-xs transition hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-50 dark:hover:bg-brand-500"
         >
           <Search className="h-4 w-4" aria-hidden="true" />
           <span>+ Buscar no Catálogo</span>
@@ -79,7 +79,7 @@ export function DashboardQuickActions({
           onClick={onOpenNovoProduto}
           className="inline-flex min-h-10 items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-3.5 text-sm font-semibold text-slate-800 shadow-xs transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700"
         >
-          <PackagePlus className="h-4 w-4 text-amber-600 dark:text-amber-400" aria-hidden="true" />
+          <PackagePlus className="h-4 w-4 text-brand-600 dark:text-brand-400" aria-hidden="true" />
           <span>+ Novo Produto</span>
         </button>
 
@@ -96,7 +96,7 @@ export function DashboardQuickActions({
           to="/lista"
           className="inline-flex min-h-10 items-center justify-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-800/70 dark:text-slate-200 dark:hover:bg-slate-800"
         >
-          <ClipboardList className="h-4 w-4 text-amber-600 dark:text-amber-400" aria-hidden="true" />
+          <ClipboardList className="h-4 w-4 text-brand-600 dark:text-brand-400" aria-hidden="true" />
           <span>Lista a Comprar</span>
         </Link>
 

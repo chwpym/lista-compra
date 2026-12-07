@@ -32,15 +32,15 @@ export function SelecionarProdutosLista({
   return (
     <div className="space-y-3">
       {otherSelected.length > 0 && (
-        <div className="rounded-xl border border-amber-200 bg-amber-50/70 px-3 py-2 dark:border-amber-800/70 dark:bg-amber-950/30">
-          <p className="mb-1.5 text-[11px] font-bold uppercase tracking-wide text-amber-900 dark:text-amber-300">
+        <div className="rounded-xl border border-brand-200 bg-brand-50/70 px-3 py-2 dark:border-brand-500/30 dark:bg-brand-500/10">
+          <p className="mb-1.5 text-[11px] font-bold uppercase tracking-wide text-brand-700 dark:text-brand-300">
             Selecionados de outras buscas/páginas ({otherSelected.length})
           </p>
           <div className="flex flex-wrap gap-1.5">
             {otherSelected.map(({ produto, quantidade, urgente }) => (
               <span
                 key={produto.id}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-amber-300 bg-white px-2 py-1 text-xs font-medium text-slate-800 dark:border-amber-700/70 dark:bg-slate-900 dark:text-slate-200"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-brand-200 bg-white px-2 py-1 text-xs font-medium text-slate-800 dark:border-brand-500/30 dark:bg-slate-900 dark:text-slate-200"
               >
                 <span className="max-w-52 truncate font-semibold">{produto.descricao}</span>
                 <span className="text-[11px] text-slate-500 tabular-nums dark:text-slate-400">
@@ -86,7 +86,7 @@ export function SelecionarProdutosLista({
                   key={produto.id}
                   className={
                     isChecked
-                      ? 'bg-amber-50/70 dark:bg-amber-950/25'
+                      ? 'bg-brand-50/60 dark:bg-brand-500/10'
                       : 'hover:bg-slate-50 dark:hover:bg-slate-800/40'
                   }
                 >
@@ -96,7 +96,7 @@ export function SelecionarProdutosLista({
                       checked={isChecked}
                       onChange={() => onToggleProduto(produto)}
                       aria-label={`Selecionar ${produto.descricao}`}
-                      className="h-4 w-4 rounded border-slate-300 accent-amber-500"
+                      className="h-4 w-4 rounded border-slate-300 accent-brand-600"
                     />
                   </td>
                   <td className="px-3 py-2.5">
@@ -178,14 +178,14 @@ export function SelecionarProdutosLista({
           return (
             <li
               key={produto.id}
-              className={`space-y-2 p-3 ${isChecked ? 'bg-amber-50/60 dark:bg-amber-950/25' : ''}`}
+              className={`space-y-2 p-3 ${isChecked ? 'bg-brand-50/60 dark:bg-brand-500/10' : ''}`}
             >
               <label className="flex cursor-pointer items-start gap-2.5">
                 <input
                   type="checkbox"
                   checked={isChecked}
                   onChange={() => onToggleProduto(produto)}
-                  className="mt-1 h-4 w-4 shrink-0 rounded border-slate-300 accent-amber-500"
+                  className="mt-1 h-4 w-4 shrink-0 rounded border-slate-300 accent-brand-600"
                 />
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-1.5">

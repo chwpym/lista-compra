@@ -233,7 +233,7 @@ export function PessoaModal({ isOpen, pessoa, onClose, onSaved }: PessoaModalPro
             type="submit"
             form={formId}
             disabled={saveMutation.isPending}
-            className="min-h-10 rounded-lg bg-amber-500 px-5 text-sm font-semibold text-slate-950 shadow-xs transition hover:bg-amber-400 disabled:cursor-not-allowed disabled:opacity-60"
+            className="min-h-10 rounded-lg bg-brand-600 px-5 text-sm font-semibold text-brand-fg shadow-xs transition hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-60 dark:hover:bg-brand-500"
           >
             {saveMutation.isPending ? 'Salvando...' : isEditing ? 'Salvar Alterações' : 'Cadastrar'}
           </button>

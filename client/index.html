@@ -21,6 +21,15 @@
             window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
           var isDark = mode === 'dark' || (mode === 'system' && prefersDark);
           document.documentElement.classList.toggle('dark', isDark);
+          var savedAccent = localStorage.getItem('accent');
+          var accent =
+            savedAccent === 'azul' ||
+            savedAccent === 'petroleo' ||
+            savedAccent === 'grafite' ||
+            savedAccent === 'ambar'
+              ? savedAccent
+              : 'azul';
+          document.documentElement.dataset.accent = accent;
           var meta = document.querySelector('meta[name="color-scheme"]');
           if (meta) {
             meta.setAttribute('content', mode === 'system' ? 'light dark' : mode);

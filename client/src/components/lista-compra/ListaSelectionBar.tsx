@@ -22,7 +22,7 @@ export function ListaSelectionBar({
       <div className="mx-auto flex max-w-6xl flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center justify-between gap-3">
           <p className="text-sm font-semibold">
-            <span className="mr-1.5 inline-flex h-6 min-w-6 items-center justify-center rounded-full bg-amber-500 px-2 text-xs font-extrabold text-slate-950 tabular-nums">
+            <span className="mr-1.5 inline-flex h-6 min-w-6 items-center justify-center rounded-full bg-brand-600 px-2 text-xs font-extrabold text-brand-fg tabular-nums">
               {selectedCount}
             </span>
             {selectedCount === 1 ? 'item selecionado' : 'itens selecionados'}
@@ -40,7 +40,7 @@ export function ListaSelectionBar({
         <button
           type="button"
           onClick={onGenerateOrder}
-          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-amber-500 px-5 text-sm font-bold text-slate-950 shadow-sm transition hover:bg-amber-400"
+          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-brand-600 px-5 text-sm font-semibold text-brand-fg shadow-sm transition hover:bg-brand-700 dark:hover:bg-brand-500"
         >
           <ShoppingCart className="h-4 w-4" aria-hidden="true" />
           <span>Gerar Pedido para Fornecedor</span>

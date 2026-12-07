@@ -70,7 +70,7 @@ export function GerarPedidoExtraItemForm({
   };
 
   return (
-    <div className="space-y-3 rounded-xl border border-dashed border-amber-300 bg-amber-50/40 p-3.5 dark:border-amber-700/70 dark:bg-amber-950/20">
+    <div className="space-y-3 rounded-xl border border-dashed border-brand-300 bg-brand-50/40 p-3.5 dark:border-brand-500/40 dark:bg-brand-500/10">
       <p className="text-xs font-semibold text-slate-800 dark:text-slate-200">
         Incluir item direto neste pedido (sem passar pela lista)
       </p>

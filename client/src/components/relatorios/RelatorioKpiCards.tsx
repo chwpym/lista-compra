@@ -13,7 +13,7 @@ export function RelatorioKpiCards({ resumo }: RelatorioKpiCardsProps) {
       value: formatCurrencyBr(resumo.valorTotalComprado),
       detail: `${resumo.totalItensComprados} item(ns) conferido(s)`,
       icon: CircleDollarSign,
-      accent: 'text-amber-600 bg-amber-50 dark:bg-amber-950/50 dark:text-amber-400',
+      accent: 'text-brand-600 bg-brand-50 dark:bg-brand-500/15 dark:text-brand-400',
     },
     {
       label: 'Notas Conferidas',

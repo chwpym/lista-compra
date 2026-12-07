@@ -109,7 +109,7 @@ export function CancelarPedidoModal({
               type="checkbox"
               checked={devolverItensParaLista}
               onChange={(e) => setDevolverItensParaLista(e.target.checked)}
-              className="mt-0.5 h-4 w-4 rounded border-slate-300 accent-amber-500"
+              className="mt-0.5 h-4 w-4 rounded border-slate-300 accent-brand-600"
             />
             <div>
               <p className="font-semibold text-slate-900 dark:text-slate-100">

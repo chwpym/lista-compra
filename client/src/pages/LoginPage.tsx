@@ -1,6 +1,7 @@
 import { useId, useRef, useState, type FormEvent } from 'react';
 import { Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { Eye, EyeOff, Lock, Wrench } from 'lucide-react';
+import { AccentPicker } from '@/components/AccentPicker';
 import { ThemeToggle } from '@/components/ThemeToggle';
 import { useAuth } from '@/contexts/AuthContext';
 import { ApiError } from '@/lib/api';
@@ -53,13 +54,14 @@ export function LoginPage() {
 
   return (
     <div className="relative flex min-h-screen flex-col items-center justify-center bg-slate-100 px-4 py-8 dark:bg-slate-950">
-      <div className="absolute top-4 right-4">
+      <div className="absolute top-4 right-4 flex items-center gap-2">
+        <AccentPicker variant="compact" />
         <ThemeToggle variant="compact" />
       </div>
 
       <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-xl dark:border-slate-800 dark:bg-slate-900 dark:shadow-2xl sm:p-8">
         <div className="mb-6 flex items-center gap-3">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-amber-500 text-slate-950 shadow-sm">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-600 text-brand-fg shadow-sm">
             <Wrench className="h-6 w-6" aria-hidden="true" />
           </div>
           <div>
@@ -111,7 +113,7 @@ export function LoginPage() {
               aria-invalid={Boolean(errorMessage)}
               aria-describedby={errorMessage ? errorId : undefined}
               placeholder="balcao@sistema.local"
-              className="min-h-12 w-full rounded-lg border border-slate-300 bg-white px-3.5 text-base text-slate-900 placeholder:text-slate-400 focus:border-amber-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-500"
+              className="min-h-12 w-full rounded-lg border border-slate-300 bg-white px-3.5 text-base text-slate-900 placeholder:text-slate-400 focus:border-brand-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-500"
             />
           </div>
 
@@ -138,7 +140,7 @@ export function LoginPage() {
                 aria-invalid={Boolean(errorMessage)}
                 aria-describedby={errorMessage ? errorId : undefined}
                 placeholder="Digite sua senha"
-                className="min-h-12 w-full rounded-lg border border-slate-300 bg-white pr-12 pl-3.5 text-base text-slate-900 placeholder:text-slate-400 focus:border-amber-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-500"
+                className="min-h-12 w-full rounded-lg border border-slate-300 bg-white pr-12 pl-3.5 text-base text-slate-900 placeholder:text-slate-400 focus:border-brand-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-500"
               />
               <button
                 type="button"
@@ -159,7 +161,7 @@ export function LoginPage() {
           <button
             type="submit"
             disabled={isLoggingIn}
-            className="flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-amber-500 px-4 text-base font-semibold text-slate-950 shadow-sm transition hover:bg-amber-400 disabled:cursor-not-allowed disabled:opacity-60"
+            className="flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-brand-600 px-4 text-base font-semibold text-brand-fg shadow-sm transition hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-60 dark:hover:bg-brand-500"
           >
             <Lock className="h-4 w-4" aria-hidden="true" />
             <span>{isLoggingIn ? 'Entrando...' : 'Entrar'}</span>

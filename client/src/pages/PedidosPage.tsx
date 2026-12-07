@@ -80,7 +80,7 @@ export function PedidosPage() {
 
         <Link
           to="/lista"
-          className="inline-flex min-h-10 shrink-0 items-center justify-center gap-2 rounded-lg bg-amber-500 px-4 text-sm font-bold text-slate-950 shadow-xs transition hover:bg-amber-400"
+          className="inline-flex min-h-10 shrink-0 items-center justify-center gap-2 rounded-lg bg-brand-600 px-4 text-sm font-semibold text-brand-fg shadow-xs transition hover:bg-brand-700 dark:hover:bg-brand-500"
         >
           <ClipboardList className="h-4 w-4" aria-hidden="true" />
           <span>Ir para Lista a Comprar</span>
@@ -110,7 +110,7 @@ export function PedidosPage() {
                 }}
                 className={`AppTabs-tab shrink-0 px-3.5 py-3 text-sm font-semibold whitespace-nowrap transition ${
                   isSelected
-                    ? 'text-slate-900 dark:text-amber-400'
+                    ? 'text-brand-700 dark:text-brand-400'
                     : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200'
                 }`}
               >

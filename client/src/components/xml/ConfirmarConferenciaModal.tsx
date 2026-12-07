@@ -222,7 +222,7 @@ export function ConfirmarConferenciaModal({
                             key={op.value}
                             className={`flex cursor-pointer items-start gap-2 rounded-lg border p-2 text-xs transition ${
                               checked
-                                ? 'border-amber-500 bg-amber-50/80 text-slate-900 dark:border-amber-500 dark:bg-amber-950/40 dark:text-slate-100'
+                                ? 'border-brand-500 bg-brand-50/80 text-slate-900 dark:border-brand-400 dark:bg-brand-500/15 dark:text-slate-100'
                                 : 'border-slate-200 bg-slate-50/50 text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800/50 dark:text-slate-300 dark:hover:bg-slate-800'
                             }`}
                           >
@@ -236,7 +236,7 @@ export function ConfirmarConferenciaModal({
                                   [item.pedidoItemId]: op.value,
                                 }))
                               }
-                              className="mt-0.5 accent-amber-500"
+                              className="mt-0.5 accent-brand-600"
                             />
                             <span className="leading-tight">
                               <strong className="block font-semibold">{op.label}</strong>

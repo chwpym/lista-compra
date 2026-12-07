@@ -37,7 +37,7 @@ export function PedidoXmlSection({
                   <div className="flex flex-wrap items-center gap-2">
                     <Link
                       to={`/xml/${xml.id}`}
-                      className="font-bold text-slate-900 underline-offset-2 hover:text-amber-700 hover:underline tabular-nums dark:text-slate-100 dark:hover:text-amber-400"
+                      className="font-bold text-slate-900 underline-offset-2 hover:text-brand-700 hover:underline tabular-nums dark:text-slate-100 dark:hover:text-brand-400"
                     >
                       NF {xml.numeroNf} / Série {xml.serie}
                     </Link>

@@ -110,7 +110,7 @@ export function ProdutoAutocomplete({
 
   if (value) {
     return (
-      <div className="flex min-h-11 items-center justify-between gap-2 rounded-lg border border-amber-300 bg-amber-50/75 px-3 py-1.5 text-sm dark:border-amber-700/70 dark:bg-amber-950/40">
+      <div className="flex min-h-11 items-center justify-between gap-2 rounded-lg border border-brand-300 bg-brand-50/75 px-3 py-1.5 text-sm dark:border-brand-500/40 dark:bg-brand-500/15">
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-1.5">
             {value.codigoErp ? (
@@ -145,7 +145,7 @@ export function ProdutoAutocomplete({
           }}
           disabled={disabled}
           aria-label="Trocar peça selecionada"
-          className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-slate-500 transition hover:bg-amber-200/70 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-amber-900/50 dark:hover:text-white"
+          className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-slate-500 transition hover:bg-brand-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-brand-500/25 dark:hover:text-white"
         >
           <X className="h-4 w-4" aria-hidden="true" />
         </button>
@@ -207,7 +207,7 @@ export function ProdutoAutocomplete({
                   onClick={() => handleSelectOption(produto)}
                   className={`flex w-full flex-col gap-0.5 border-b border-slate-100 px-3 py-2 text-left text-sm last:border-b-0 transition dark:border-slate-700/70 ${
                     active
-                      ? 'bg-amber-50 text-slate-900 dark:bg-amber-950/50 dark:text-slate-100'
+                      ? 'bg-brand-50 text-slate-900 dark:bg-brand-500/15 dark:text-slate-100'
                       : 'text-slate-800 hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-slate-700/60'
                   }`}
                 >

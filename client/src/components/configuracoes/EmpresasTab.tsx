@@ -78,7 +78,7 @@ export function EmpresasTab() {
         <button
           type="button"
           onClick={handleOpenCreate}
-          className="inline-flex min-h-10 shrink-0 items-center justify-center gap-1.5 rounded-lg bg-amber-500 px-4 py-2 text-sm font-semibold text-slate-950 shadow-xs transition hover:bg-amber-400"
+          className="inline-flex min-h-10 shrink-0 items-center justify-center gap-1.5 rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-brand-fg shadow-xs transition hover:bg-brand-700 dark:hover:bg-brand-500"
         >
           <Plus className="h-4 w-4" aria-hidden="true" />
           <span>Nova Empresa</span>
@@ -209,7 +209,7 @@ export function EmpresasTab() {
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
-                      <p className="text-xs font-semibold tabular-nums text-amber-700 dark:text-amber-400">
+                      <p className="text-xs font-semibold tabular-nums text-brand-700 dark:text-brand-400">
                         ERP {empresa.codigoErp}
                       </p>
                       <p className="truncate font-semibold text-slate-900 dark:text-slate-100">

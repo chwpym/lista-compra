@@ -151,7 +151,7 @@ export function SelecionarProdutosModal({
                 onClick={() => setNovoProdutoOpen(true)}
                 className="inline-flex min-h-9 items-center gap-1 rounded-lg border border-slate-300 bg-white px-3 text-xs font-semibold text-slate-800 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700"
               >
-                <Plus className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400" aria-hidden="true" />
+                <Plus className="h-3.5 w-3.5 text-brand-600 dark:text-brand-400" aria-hidden="true" />
                 <span>Novo Produto</span>
               </button>
             </div>
@@ -167,7 +167,7 @@ export function SelecionarProdutosModal({
                 type="button"
                 disabled={!empresaId || selectedList.length === 0 || loteMutation.isPending}
                 onClick={handleConfirmAdd}
-                className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-amber-500 px-5 text-sm font-bold text-slate-950 shadow-xs transition hover:bg-amber-400 disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-brand-600 px-5 text-sm font-semibold text-brand-fg shadow-xs transition hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-50 dark:hover:bg-brand-500"
               >
                 <Plus className="h-4 w-4" aria-hidden="true" />
                 <span>
@@ -202,14 +202,14 @@ export function SelecionarProdutosModal({
                 type="checkbox"
                 checked={startsWithInput}
                 onChange={(e) => setStartsWithInput(e.target.checked)}
-                className="h-4 w-4 rounded border-slate-300 accent-amber-500"
+                className="h-4 w-4 rounded border-slate-300 accent-brand-600"
               />
               <span>Começa com</span>
             </label>
             <button
               type="submit"
               disabled={produtosQuery.isFetching}
-              className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-lg bg-slate-900 px-5 text-sm font-bold text-white transition hover:bg-slate-800 disabled:opacity-60 dark:bg-amber-500 dark:text-slate-950 dark:hover:bg-amber-400"
+              className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-lg bg-slate-900 px-5 text-sm font-semibold text-white transition hover:bg-slate-800 disabled:opacity-60 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white"
             >
               <Search className="h-4 w-4" aria-hidden="true" />
               <span>Buscar</span>

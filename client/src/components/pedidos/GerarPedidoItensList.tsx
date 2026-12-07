@@ -86,8 +86,8 @@ export function GerarPedidoItensList({
               )}
 
               {sugestao && (
-                <div className="flex flex-wrap items-center gap-2 text-[11px] text-amber-800 dark:text-amber-300">
-                  <span className="rounded bg-amber-50 px-2 py-0.5 font-medium ring-1 ring-amber-200 tabular-nums dark:bg-amber-950/50 dark:ring-amber-800">
+                <div className="flex flex-wrap items-center gap-2 text-[11px] text-brand-700 dark:text-brand-300">
+                  <span className="rounded bg-brand-50 px-2 py-0.5 font-medium ring-1 ring-brand-200 tabular-nums dark:bg-brand-500/15 dark:ring-brand-500/30">
                     Cód. forn.: <strong className="font-mono">{sugestao.codigoFornecedor}</strong>
                     {sugestao.ultimoValorCompra !== null && (
                       <>
@@ -107,7 +107,7 @@ export function GerarPedidoItensList({
                           valorUnitario: String(sugestao.ultimoValorCompra),
                         })
                       }
-                      className="font-bold text-amber-700 underline hover:text-amber-900 dark:text-amber-300 dark:hover:text-amber-200"
+                      className="font-bold text-brand-700 underline hover:text-brand-600 dark:text-brand-300 dark:hover:text-brand-200"
                     >
                       Usar valor
                     </button>
@@ -187,11 +187,11 @@ export function GerarPedidoItensList({
         return (
           <div
             key={extra.tempId}
-            className="flex flex-col gap-3 rounded-xl border border-amber-200 bg-amber-50/40 p-3 dark:border-amber-800/70 dark:bg-amber-950/20 sm:flex-row sm:items-center sm:justify-between"
+            className="flex flex-col gap-3 rounded-xl border border-brand-200 bg-brand-50/40 p-3 dark:border-brand-500/30 dark:bg-brand-500/10 sm:flex-row sm:items-center sm:justify-between"
           >
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-1.5">
-                <span className="rounded bg-amber-200/80 px-1.5 py-0.5 text-[10px] font-bold uppercase text-amber-900 dark:bg-amber-900/70 dark:text-amber-200">
+                <span className="rounded bg-brand-100 px-1.5 py-0.5 text-[10px] font-bold uppercase text-brand-700 dark:bg-brand-500/20 dark:text-brand-300">
                   Item Extra
                 </span>
                 <span className="text-sm font-semibold text-slate-900 dark:text-slate-100">

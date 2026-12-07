@@ -72,7 +72,7 @@ export function ListaFilterTabs({
               onClick={() => onStatusChange(tab.key)}
               className={`AppTabs-tab inline-flex shrink-0 items-center gap-2 px-3.5 py-3 text-sm font-semibold whitespace-nowrap transition ${
                 isSelected
-                  ? 'text-slate-900 dark:text-amber-400'
+                  ? 'text-brand-700 dark:text-brand-400'
                   : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200'
               }`}
             >
@@ -81,7 +81,7 @@ export function ListaFilterTabs({
                 <span
                   className={`rounded-full px-2 py-0.5 text-xs font-bold tabular-nums ${
                     isSelected
-                      ? 'bg-amber-100 text-amber-900 dark:bg-amber-950/70 dark:text-amber-300'
+                      ? 'bg-brand-50 text-brand-700 ring-1 ring-brand-200 dark:bg-brand-500/15 dark:text-brand-300 dark:ring-brand-500/30'
                       : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'
                   }`}
                 >

@@ -106,7 +106,7 @@ export function ProdutosTable({
                     title="Gerenciar códigos por fornecedor"
                     className={`inline-flex min-h-7 min-w-8 items-center justify-center rounded-full px-2.5 text-xs font-bold tabular-nums transition ${
                       fornecedoresCount > 0
-                        ? 'bg-amber-100 text-amber-900 hover:bg-amber-200 dark:bg-amber-950/70 dark:text-amber-300 dark:hover:bg-amber-950'
+                        ? 'bg-brand-50 text-brand-700 hover:bg-brand-100 dark:bg-brand-500/15 dark:text-brand-300 dark:hover:bg-brand-500/25'
                         : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700'
                     }`}
                   >

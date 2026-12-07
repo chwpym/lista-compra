@@ -114,7 +114,7 @@ export function EditarListaItemModal({ item, onClose }: EditarListaItemModalProp
             type="submit"
             form="editar-lista-item-form"
             disabled={updateMutation.isPending}
-            className="inline-flex min-h-10 items-center justify-center rounded-lg bg-amber-500 px-4 text-sm font-semibold text-slate-950 transition hover:bg-amber-400 disabled:opacity-50"
+            className="inline-flex min-h-10 items-center justify-center rounded-lg bg-brand-600 px-4 text-sm font-semibold text-brand-fg transition hover:bg-brand-700 disabled:opacity-50 dark:hover:bg-brand-500"
           >
             {updateMutation.isPending ? 'Salvando...' : 'Salvar Alterações'}
           </button>

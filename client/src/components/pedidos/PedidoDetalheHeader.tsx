@@ -71,7 +71,7 @@ export function PedidoDetalheHeader({
             <button
               type="button"
               onClick={onNavigateXml}
-              className="inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-amber-500 px-3.5 text-xs font-bold text-slate-950 shadow-xs transition hover:bg-amber-400"
+              className="inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-brand-600 px-3.5 text-xs font-semibold text-brand-fg shadow-xs transition hover:bg-brand-700 dark:hover:bg-brand-500"
             >
               <FileCode2 className="h-4 w-4" aria-hidden="true" />
               <span>Importar XML para Conferência</span>
@@ -167,8 +167,8 @@ export function PedidoDetalheHeader({
                   : pedido.resumo.percentualRecebido >= 100
                     ? 'bg-emerald-500'
                     : pedido.resumo.percentualRecebido > 0
-                      ? 'bg-sky-500'
-                      : 'bg-amber-400'
+                      ? 'bg-brand-500'
+                      : 'bg-slate-300 dark:bg-slate-700'
               }`}
               style={{ width: `${pedido.resumo.percentualRecebido}%` }}
             />

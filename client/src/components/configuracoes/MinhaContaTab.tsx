@@ -1,6 +1,8 @@
 import { useState, type FormEvent } from 'react';
 import { useMutation } from '@tanstack/react-query';
-import { CheckCircle2, KeyRound, ShieldCheck, UserCircle2 } from 'lucide-react';
+import { CheckCircle2, KeyRound, Palette, ShieldCheck, UserCircle2 } from 'lucide-react';
+import { AccentPicker } from '@/components/AccentPicker';
+import { ThemeToggle } from '@/components/ThemeToggle';
 import { useAuth } from '@/contexts/AuthContext';
 import { ApiError, apiFetch } from '@/lib/api';
 import type { AlterarSenhaPayload } from '@/types/configuracoes';
@@ -70,7 +72,7 @@ export function MinhaContaTab() {
     <div className="grid gap-6 lg:grid-cols-12">
       <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900 lg:col-span-5">
         <div className="flex items-center gap-3">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-amber-500/15 text-amber-700 dark:text-amber-400">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-700 dark:bg-brand-500/15 dark:text-brand-400">
             <UserCircle2 className="h-6 w-6" aria-hidden="true" />
           </div>
           <div className="min-w-0">
@@ -102,7 +104,7 @@ export function MinhaContaTab() {
               <span
                 className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold ${
                   user.perfil === 'ADMIN'
-                    ? 'bg-amber-500/15 text-amber-800 dark:text-amber-300'
+                    ? 'bg-brand-50 text-brand-700 dark:bg-brand-500/15 dark:text-brand-300'
                     : 'bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-300'
                 }`}
               >
@@ -163,7 +165,7 @@ export function MinhaContaTab() {
               value={senhaAtual}
               onChange={(event) => setSenhaAtual(event.target.value)}
               required
-              className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 shadow-xs focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-500/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+              className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 shadow-xs focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
             />
           </div>
 
@@ -183,7 +185,7 @@ export function MinhaContaTab() {
                 value={novaSenha}
                 onChange={(event) => setNovaSenha(event.target.value)}
                 required
-                className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 shadow-xs focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-500/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 shadow-xs focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
               />
             </div>
 
@@ -202,7 +204,7 @@ export function MinhaContaTab() {
                 value={confirmacaoNovaSenha}
                 onChange={(event) => setConfirmacaoNovaSenha(event.target.value)}
                 required
-                className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 shadow-xs focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-500/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 shadow-xs focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
               />
             </div>
           </div>
@@ -211,12 +213,44 @@ export function MinhaContaTab() {
             <button
               type="submit"
               disabled={alterarSenhaMutation.isPending}
-              className="inline-flex min-h-10 items-center justify-center rounded-lg bg-amber-500 px-4 py-2 text-sm font-semibold text-slate-950 shadow-xs transition hover:bg-amber-400 disabled:opacity-50"
+              className="inline-flex min-h-10 items-center justify-center rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-brand-fg shadow-xs transition hover:bg-brand-700 disabled:opacity-50 dark:hover:bg-brand-500"
             >
               {alterarSenhaMutation.isPending ? 'Salvando...' : 'Atualizar Senha'}
             </button>
           </div>
         </form>
+      </section>
+
+      <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900 lg:col-span-12">
+        <div className="flex items-center gap-3">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-700 dark:bg-brand-500/15 dark:text-brand-400">
+            <Palette className="h-5 w-5" aria-hidden="true" />
+          </div>
+          <div>
+            <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
+              Aparência e Cor do Tema
+            </h2>
+            <p className="text-xs text-slate-500 dark:text-slate-400">
+              Escolha o modo de iluminação e a paleta de destaque da interface
+            </p>
+          </div>
+        </div>
+
+        <div className="mt-5 grid gap-5 lg:grid-cols-12">
+          <div className="space-y-2 lg:col-span-4">
+            <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              Aparência
+            </p>
+            <ThemeToggle variant="full" />
+          </div>
+
+          <div className="space-y-2 lg:col-span-8">
+            <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              Cor do Tema
+            </p>
+            <AccentPicker variant="cards" />
+          </div>
+        </div>
       </section>
     </div>
   );

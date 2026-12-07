@@ -11,7 +11,7 @@ export function RelatorioPorFornecedorTable({ items }: RelatorioPorFornecedorTab
     <section className="rounded-2xl border border-slate-200 bg-white shadow-2xs dark:border-slate-800 dark:bg-slate-900 print:border-slate-300 print:shadow-none">
       <div className="flex items-center justify-between gap-2 border-b border-slate-200 px-4 py-3 dark:border-slate-800">
         <div className="flex items-center gap-2">
-          <Building2 className="h-4 w-4 text-amber-600 dark:text-amber-400" aria-hidden="true" />
+          <Building2 className="h-4 w-4 text-brand-600 dark:text-brand-400" aria-hidden="true" />
           <h2 className="text-sm font-bold text-slate-900 dark:text-slate-100">
             Compras por Fornecedor
           </h2>
@@ -61,7 +61,7 @@ export function RelatorioPorFornecedorTable({ items }: RelatorioPorFornecedorTab
                   <div className="flex items-center gap-2">
                     <div className="h-2 flex-1 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
                       <div
-                        className="h-full rounded-full bg-amber-500 dark:bg-amber-400"
+                        className="h-full rounded-full bg-brand-500 dark:bg-brand-400"
                         style={{ width: `${Math.min(100, Math.max(0, item.participacaoPercentual))}%` }}
                       />
                     </div>
@@ -96,7 +96,7 @@ export function RelatorioPorFornecedorTable({ items }: RelatorioPorFornecedorTab
             <div className="flex items-center gap-2">
               <div className="h-2 flex-1 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
                 <div
-                  className="h-full rounded-full bg-amber-500 dark:bg-amber-400"
+                  className="h-full rounded-full bg-brand-500 dark:bg-brand-400"
                   style={{ width: `${Math.min(100, Math.max(0, item.participacaoPercentual))}%` }}
                 />
               </div>

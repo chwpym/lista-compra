@@ -31,7 +31,7 @@ export function DashboardListaPanel({
 
         <Link
           to="/lista"
-          className="shrink-0 text-xs font-semibold text-amber-700 transition hover:text-amber-600 dark:text-amber-400 dark:hover:text-amber-300"
+          className="shrink-0 text-xs font-semibold text-brand-700 transition hover:text-brand-600 dark:text-brand-400 dark:hover:text-brand-300"
         >
           Ver lista completa →
         </Link>
@@ -62,7 +62,7 @@ export function DashboardListaPanel({
           <button
             type="button"
             onClick={onOpenBuscarCatalogo}
-            className="inline-flex min-h-9 items-center gap-1.5 rounded-lg bg-amber-500 px-3.5 text-xs font-semibold text-slate-950 transition hover:bg-amber-400"
+            className="inline-flex min-h-9 items-center gap-1.5 rounded-lg bg-brand-600 px-3.5 text-xs font-semibold text-brand-fg transition hover:bg-brand-700 dark:hover:bg-brand-500"
           >
             <Search className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Adicionar itens do catálogo</span>

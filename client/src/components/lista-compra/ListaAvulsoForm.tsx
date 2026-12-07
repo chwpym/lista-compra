@@ -170,7 +170,7 @@ export function ListaAvulsoForm({
           <button
             type="submit"
             disabled={isSubmitting || disabled}
-            className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-lg bg-amber-500 px-3 text-sm font-bold text-slate-950 shadow-xs transition hover:bg-amber-400 disabled:opacity-50"
+            className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-lg bg-brand-600 px-3 text-sm font-semibold text-brand-fg shadow-xs transition hover:bg-brand-700 disabled:opacity-50 dark:hover:bg-brand-500"
           >
             <Plus className="h-4 w-4" aria-hidden="true" />
             <span>{isSubmitting ? 'Salvando...' : 'Adicionar à Lista'}</span>
@@ -183,7 +183,7 @@ export function ListaAvulsoForm({
           type="checkbox"
           checked={cadastrarProduto}
           onChange={(e) => onCadastrarProdutoChange(e.target.checked)}
-          className="h-4 w-4 rounded border-slate-300 accent-amber-500"
+          className="h-4 w-4 rounded border-slate-300 accent-brand-600"
         />
         <span>Já salvar também no cadastro de produtos (sem código ERP)</span>
       </label>

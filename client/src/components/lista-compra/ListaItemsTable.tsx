@@ -55,7 +55,7 @@ export function ListaItemsTable({
                   checked={allPageSelected}
                   onChange={onToggleSelectAll}
                   aria-label="Selecionar todos os itens da página"
-                  className="h-4 w-4 rounded border-slate-300 accent-amber-500"
+                  className="h-4 w-4 rounded border-slate-300 accent-brand-600"
                 />
               )}
             </th>
@@ -77,7 +77,7 @@ export function ListaItemsTable({
                 key={item.id}
                 className={`transition ${
                   isChecked
-                    ? 'bg-amber-50/70 dark:bg-amber-950/30'
+                    ? 'bg-brand-50/60 dark:bg-brand-500/10'
                     : item.urgente && item.status === 'A_COMPRAR'
                       ? 'bg-red-50/30 hover:bg-red-50/50 dark:bg-red-950/20 dark:hover:bg-red-950/30'
                       : 'hover:bg-slate-50/80 dark:hover:bg-slate-800/50'
@@ -90,7 +90,7 @@ export function ListaItemsTable({
                       checked={isChecked}
                       onChange={() => onToggleSelectItem(item)}
                       aria-label={`Selecionar ${item.produto?.descricao ?? item.descricaoLivre ?? 'item'}`}
-                      className="h-4 w-4 rounded border-slate-300 accent-amber-500"
+                      className="h-4 w-4 rounded border-slate-300 accent-brand-600"
                     />
                   )}
                 </td>

@@ -47,12 +47,12 @@ export function ThemeToggle({ variant = 'compact' }: ThemeToggleProps) {
               variant === 'full'
                 ? `min-h-9 flex-1 px-2 text-xs ${
                     active
-                      ? 'bg-white text-slate-900 shadow-xs dark:bg-amber-500 dark:text-slate-950'
+                      ? 'bg-white text-brand-700 shadow-xs ring-1 ring-slate-200/90 dark:bg-brand-500/15 dark:text-brand-300 dark:ring-1 dark:ring-brand-500/30'
                       : 'text-slate-600 hover:bg-white/60 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100'
                   }`
                 : `h-7 px-2 text-xs ${
                     active
-                      ? 'bg-white text-slate-900 shadow-xs dark:bg-slate-700 dark:text-amber-300'
+                      ? 'bg-white text-brand-600 shadow-xs dark:bg-slate-800 dark:text-brand-400'
                       : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100'
                   }`
             }`}

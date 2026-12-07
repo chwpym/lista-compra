@@ -94,7 +94,7 @@ export function ProdutoFornecedorAddForm({
         <button
           type="submit"
           disabled={isSubmitting}
-          className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-lg bg-amber-500 px-4 text-sm font-semibold text-slate-950 shadow-xs transition hover:bg-amber-400 disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-lg bg-brand-600 px-4 text-sm font-semibold text-brand-fg shadow-xs transition hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-60 dark:hover:bg-brand-500"
         >
           <Plus className="h-4 w-4" aria-hidden="true" />
           <span>{isSubmitting ? 'Incluindo...' : 'Incluir'}</span>

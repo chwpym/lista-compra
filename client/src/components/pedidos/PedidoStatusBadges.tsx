@@ -93,8 +93,8 @@ export function PedidoProgressBar({
               : percentual >= 100
                 ? 'bg-emerald-500'
                 : percentual > 0
-                  ? 'bg-sky-500'
-                  : 'bg-amber-400'
+                  ? 'bg-brand-500'
+                  : 'bg-slate-300 dark:bg-slate-700'
           }`}
           style={{ width: `${percentual}%` }}
         />

@@ -239,7 +239,7 @@ export function XmlConferenciaPage() {
                 setConfirmError(null);
                 setConfirmModalOpen(true);
               }}
-              className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-amber-500 px-5 text-sm font-bold text-slate-950 shadow-xs transition hover:bg-amber-400 disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-brand-600 px-5 text-sm font-semibold text-brand-fg shadow-xs transition hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-50 dark:hover:bg-brand-500"
             >
               <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
               <span>Confirmar Conferência</span>

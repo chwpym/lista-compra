@@ -124,7 +124,7 @@ export function RelatoriosPage() {
       <header className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <div className="flex items-center gap-2">
-            <BarChart3 className="h-5 w-5 text-amber-600 dark:text-amber-400" aria-hidden="true" />
+            <BarChart3 className="h-5 w-5 text-brand-600 dark:text-brand-400" aria-hidden="true" />
             <h1 className="text-xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
               Relatório de Compras
             </h1>
@@ -218,7 +218,7 @@ export function RelatoriosPage() {
           </p>
           <Link
             to="/xml"
-            className="mt-4 inline-flex min-h-10 items-center gap-2 rounded-lg bg-amber-500 px-4 text-sm font-semibold text-slate-950 shadow-xs transition hover:bg-amber-400 print:hidden"
+            className="mt-4 inline-flex min-h-10 items-center gap-2 rounded-lg bg-brand-600 px-4 text-sm font-semibold text-brand-fg shadow-xs transition hover:bg-brand-700 dark:hover:bg-brand-500 print:hidden"
           >
             <FileCode2 className="h-4 w-4" aria-hidden="true" />
             Ir para Importar XML

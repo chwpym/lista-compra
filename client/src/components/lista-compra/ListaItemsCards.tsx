@@ -46,7 +46,7 @@ export function ListaItemsCards({
               type="checkbox"
               checked={allPageSelected}
               onChange={onToggleSelectAll}
-              className="h-4 w-4 rounded border-slate-300 accent-amber-500"
+              className="h-4 w-4 rounded border-slate-300 accent-brand-600"
             />
             <span>Selecionar todos da página ({selectableCount})</span>
           </label>
@@ -64,7 +64,7 @@ export function ListaItemsCards({
               key={item.id}
               className={`space-y-2.5 p-4 ${
                 isChecked
-                  ? 'bg-amber-50/70 dark:bg-amber-950/30'
+                  ? 'bg-brand-50/60 dark:bg-brand-500/10'
                   : item.urgente && item.status === 'A_COMPRAR'
                     ? 'bg-red-50/30 dark:bg-red-950/20'
                     : ''
@@ -78,7 +78,7 @@ export function ListaItemsCards({
                       checked={isChecked}
                       onChange={() => onToggleSelectItem(item)}
                       aria-label={`Selecionar ${item.produto?.descricao ?? item.descricaoLivre ?? 'item'}`}
-                      className="mt-1 h-4 w-4 rounded border-slate-300 accent-amber-500"
+                      className="mt-1 h-4 w-4 rounded border-slate-300 accent-brand-600"
                     />
                   )}
                   <div className="min-w-0">

@@ -141,7 +141,7 @@ export function XmlConferenciaHeader({
               htmlFor="xml-pedido-select"
               className="flex items-center gap-1.5 text-xs font-bold text-slate-800 dark:text-slate-200"
             >
-              <Link2 className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400" aria-hidden="true" />
+              <Link2 className="h-3.5 w-3.5 text-brand-600 dark:text-brand-400" aria-hidden="true" />
               <span>Pedido Vinculado</span>
             </label>
 
@@ -191,7 +191,7 @@ export function XmlConferenciaHeader({
               </span>
               <Link
                 to={`/pedidos/${xml.pedido.id}`}
-                className="inline-flex items-center gap-1 font-semibold text-amber-700 hover:underline dark:text-amber-400"
+                className="inline-flex items-center gap-1 font-semibold text-brand-700 hover:underline dark:text-brand-400"
               >
                 <span>Ver pedido</span>
                 <ExternalLink className="h-3 w-3" aria-hidden="true" />

@@ -56,7 +56,7 @@ export function XmlListTable({ items, deletingId, onDelete }: XmlListTableProps)
                   <td className="whitespace-nowrap px-4 py-3">
                     <Link
                       to={`/xml/${xml.id}`}
-                      className="font-mono text-xs font-bold text-slate-900 underline-offset-2 hover:text-amber-700 hover:underline tabular-nums dark:text-slate-100 dark:hover:text-amber-400"
+                      className="font-mono text-xs font-bold text-slate-900 underline-offset-2 hover:text-brand-700 hover:underline tabular-nums dark:text-slate-100 dark:hover:text-brand-400"
                     >
                       NF {xml.numeroNf} / {xml.serie}
                     </Link>
@@ -90,7 +90,7 @@ export function XmlListTable({ items, deletingId, onDelete }: XmlListTableProps)
                         to={`/xml/${xml.id}`}
                         className={`inline-flex min-h-9 items-center gap-1.5 rounded-lg px-3 text-xs font-semibold transition ${
                           pendente
-                            ? 'bg-amber-500 text-slate-950 hover:bg-amber-400'
+                            ? 'bg-brand-600 text-brand-fg hover:bg-brand-700 dark:hover:bg-brand-500'
                             : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700'
                         }`}
                       >
@@ -161,7 +161,7 @@ export function XmlListTable({ items, deletingId, onDelete }: XmlListTableProps)
                   to={`/xml/${xml.id}`}
                   className={`inline-flex min-h-10 flex-1 items-center justify-center gap-1.5 rounded-lg px-3 text-xs font-bold transition ${
                     pendente
-                      ? 'bg-amber-500 text-slate-950 hover:bg-amber-400'
+                      ? 'bg-brand-600 text-brand-fg hover:bg-brand-700 dark:hover:bg-brand-500'
                       : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700'
                   }`}
                 >

@@ -16,7 +16,7 @@ interface DashboardKpiGridProps {
 }
 
 const CARD_BASE =
-  'group flex flex-col justify-between gap-3 rounded-xl border border-slate-200/90 bg-white p-4 text-left shadow-xs transition hover:-translate-y-0.5 hover:border-amber-400/70 hover:shadow-sm dark:border-slate-800 dark:bg-slate-900 dark:hover:border-amber-500/50';
+  'group flex flex-col justify-between gap-3 rounded-xl border border-slate-200/90 bg-white p-4 text-left shadow-xs transition hover:-translate-y-0.5 hover:border-brand-400/70 hover:shadow-sm dark:border-slate-800 dark:bg-slate-900 dark:hover:border-brand-500/50';
 
 export function DashboardKpiGrid({ kpis, isLoading, onOpenReposicao }: DashboardKpiGridProps) {
   if (isLoading && !kpis) {
@@ -75,7 +75,7 @@ export function DashboardKpiGrid({ kpis, isLoading, onOpenReposicao }: Dashboard
           )}
         </div>
 
-        <p className="text-xs font-medium text-slate-500 group-hover:text-amber-700 dark:text-slate-400 dark:group-hover:text-amber-400">
+        <p className="text-xs font-medium text-slate-500 group-hover:text-brand-700 dark:text-slate-400 dark:group-hover:text-brand-400">
           Abrir caderno digital →
         </p>
       </Link>
@@ -120,7 +120,7 @@ export function DashboardKpiGrid({ kpis, isLoading, onOpenReposicao }: Dashboard
           {data.produtosAbaixoMinimo}
         </span>
 
-        <p className="text-xs font-medium text-slate-500 group-hover:text-amber-700 dark:text-slate-400 dark:group-hover:text-amber-400">
+        <p className="text-xs font-medium text-slate-500 group-hover:text-brand-700 dark:text-slate-400 dark:group-hover:text-brand-400">
           Ver sugestões de reposição →
         </p>
       </button>
@@ -145,7 +145,7 @@ export function DashboardKpiGrid({ kpis, isLoading, onOpenReposicao }: Dashboard
           {data.produtosSemCodigoErp}
         </span>
 
-        <p className="text-xs font-medium text-slate-500 group-hover:text-amber-700 dark:text-slate-400 dark:group-hover:text-amber-400">
+        <p className="text-xs font-medium text-slate-500 group-hover:text-brand-700 dark:text-slate-400 dark:group-hover:text-brand-400">
           Filtrar no catálogo →
         </p>
       </Link>
@@ -164,7 +164,7 @@ export function DashboardKpiGrid({ kpis, isLoading, onOpenReposicao }: Dashboard
           {data.xmlsPendentes}
         </span>
 
-        <p className="text-xs font-medium text-slate-500 group-hover:text-amber-700 dark:text-slate-400 dark:group-hover:text-amber-400">
+        <p className="text-xs font-medium text-slate-500 group-hover:text-brand-700 dark:text-slate-400 dark:group-hover:text-brand-400">
           Aguardando conferência →
         </p>
       </Link>

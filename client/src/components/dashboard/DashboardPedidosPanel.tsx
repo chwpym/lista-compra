@@ -27,7 +27,7 @@ export function DashboardPedidosPanel({ pedidos, isLoading }: DashboardPedidosPa
 
         <Link
           to="/pedidos"
-          className="shrink-0 text-xs font-semibold text-amber-700 transition hover:text-amber-600 dark:text-amber-400 dark:hover:text-amber-300"
+          className="shrink-0 text-xs font-semibold text-brand-700 transition hover:text-brand-600 dark:text-brand-400 dark:hover:text-brand-300"
         >
           Ver todos os pedidos →
         </Link>
@@ -114,8 +114,8 @@ export function DashboardPedidosPanel({ pedidos, isLoading }: DashboardPedidosPa
                           barWidth >= 100
                             ? 'bg-emerald-500'
                             : barWidth > 0
-                              ? 'bg-sky-500'
-                              : 'bg-amber-400'
+                              ? 'bg-brand-500'
+                              : 'bg-slate-300 dark:bg-slate-700'
                         }`}
                         style={{ width: `${barWidth}%` }}
                       />

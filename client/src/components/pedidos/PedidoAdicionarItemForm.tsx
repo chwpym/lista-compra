@@ -65,7 +65,7 @@ export function PedidoAdicionarItemForm({
   return (
     <form
       onSubmit={handleSubmit}
-      className="space-y-3 border-b border-slate-200 bg-amber-50/40 p-4 dark:border-slate-800 dark:bg-amber-950/20 print:hidden"
+      className="space-y-3 border-b border-slate-200 bg-brand-50/40 p-4 dark:border-slate-800 dark:bg-brand-500/10 print:hidden"
     >
       <p className="text-xs font-bold text-slate-800 dark:text-slate-200">
         Adicionar item extra neste pedido em aberto
@@ -134,7 +134,7 @@ export function PedidoAdicionarItemForm({
         <button
           type="submit"
           disabled={isSubmitting}
-          className="inline-flex min-h-9 items-center gap-1 rounded-lg bg-amber-500 px-3.5 text-xs font-bold text-slate-950 hover:bg-amber-400 disabled:opacity-50"
+          className="inline-flex min-h-9 items-center gap-1 rounded-lg bg-brand-600 px-3.5 text-xs font-semibold text-brand-fg hover:bg-brand-700 disabled:opacity-50 dark:hover:bg-brand-500"
         >
           <Plus className="h-3.5 w-3.5" aria-hidden="true" />
           <span>{isSubmitting ? 'Incluindo...' : 'Incluir'}</span>

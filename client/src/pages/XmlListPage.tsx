@@ -133,7 +133,7 @@ export function XmlListPage() {
                 }}
                 className={`AppTabs-tab shrink-0 px-3.5 py-3 text-sm font-semibold whitespace-nowrap transition ${
                   isSelected
-                    ? 'text-slate-900 dark:text-amber-400'
+                    ? 'text-brand-700 dark:text-brand-400'
                     : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200'
                 }`}
               >

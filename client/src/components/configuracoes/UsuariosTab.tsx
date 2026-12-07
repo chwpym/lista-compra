@@ -86,7 +86,7 @@ export function UsuariosTab() {
               onChange={(event) => setBusca(event.target.value)}
               placeholder="Buscar por nome ou e-mail..."
               aria-label="Buscar usuários por nome ou e-mail"
-              className="h-10 w-full rounded-lg border border-slate-300 bg-white pl-9 pr-3 text-sm text-slate-900 shadow-xs focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-500/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+              className="h-10 w-full rounded-lg border border-slate-300 bg-white pl-9 pr-3 text-sm text-slate-900 shadow-xs focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
             />
           </div>
 
@@ -95,7 +95,7 @@ export function UsuariosTab() {
               type="checkbox"
               checked={mostrarInativos}
               onChange={(event) => setMostrarInativos(event.target.checked)}
-              className="h-4 w-4 rounded border-slate-300 text-amber-500 focus:ring-amber-500 dark:border-slate-600 dark:bg-slate-800"
+              className="h-4 w-4 rounded border-slate-300 accent-brand-600 focus:ring-brand-500 dark:border-slate-600 dark:bg-slate-800"
             />
             <span>Mostrar inativos</span>
           </label>
@@ -104,7 +104,7 @@ export function UsuariosTab() {
         <button
           type="button"
           onClick={handleOpenCreate}
-          className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-lg bg-amber-500 px-4 py-2 text-sm font-semibold text-slate-950 shadow-xs transition hover:bg-amber-400"
+          className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-brand-fg shadow-xs transition hover:bg-brand-700 dark:hover:bg-brand-500"
         >
           <Plus className="h-4 w-4" aria-hidden="true" />
           <span>Novo Usuário</span>

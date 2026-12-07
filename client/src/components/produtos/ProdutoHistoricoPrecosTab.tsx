@@ -105,7 +105,7 @@ export function ProdutoHistoricoPrecosTab({
     { label: 'Último Preço', value: formatCurrencyBr(resumo.ultimoPreco), cls: 'border-slate-200 bg-slate-50/70 dark:border-slate-800 dark:bg-slate-800/50', valCls: 'text-base text-slate-900 tabular-nums dark:text-slate-100' },
     { label: 'Menor Preço', value: formatCurrencyBr(resumo.menorPreco), cls: 'border-emerald-200 bg-emerald-50/60 dark:border-emerald-900/60 dark:bg-emerald-950/30', valCls: 'text-base text-emerald-800 tabular-nums dark:text-emerald-300' },
     { label: 'Maior Preço', value: formatCurrencyBr(resumo.maiorPreco), cls: 'border-slate-200 bg-slate-50/70 dark:border-slate-800 dark:bg-slate-800/50', valCls: 'text-base text-slate-900 tabular-nums dark:text-slate-100' },
-    { label: 'Melhor Fornecedor', value: resumo.melhorFornecedorNome ?? '—', cls: 'border-amber-200 bg-amber-50/60 dark:border-amber-900/60 dark:bg-amber-950/30', valCls: 'truncate text-sm text-slate-900 dark:text-slate-100' },
+    { label: 'Melhor Fornecedor', value: resumo.melhorFornecedorNome ?? '—', cls: 'border-brand-200 bg-brand-50/60 dark:border-brand-500/30 dark:bg-brand-500/10', valCls: 'truncate text-sm text-slate-900 dark:text-slate-100' },
   ];
 
   return (
@@ -200,7 +200,7 @@ export function ProdutoHistoricoPrecosTab({
                     <Link
                       to={`/xml/${entrada.xmlImportacaoId}`}
                       onClick={onNavigate}
-                      className="inline-flex items-center gap-1 font-semibold text-amber-700 hover:underline dark:text-amber-400"
+                      className="inline-flex items-center gap-1 font-semibold text-brand-700 hover:underline dark:text-brand-400"
                     >
                       <span>{entrada.numeroNf}/{entrada.serie}</span>
                       <ExternalLink className="h-3 w-3" aria-hidden="true" />

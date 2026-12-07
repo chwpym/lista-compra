@@ -64,7 +64,7 @@ export function PwaStatusBar() {
           className="pointer-events-auto flex w-full items-center gap-3 rounded-xl border border-slate-200 bg-white/95 px-3.5 py-3 text-slate-900 shadow-lg backdrop-blur-xs dark:border-slate-700/80 dark:bg-slate-900/95 dark:text-slate-100"
         >
           <RefreshCw
-            className={`h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400 ${
+            className={`h-4 w-4 shrink-0 text-brand-600 dark:text-brand-400 ${
               isUpdating ? 'animate-spin motion-reduce:animate-none' : ''
             }`}
             aria-hidden="true"
@@ -82,7 +82,7 @@ export function PwaStatusBar() {
               type="button"
               onClick={() => void handleUpdate()}
               disabled={isUpdating}
-              className="inline-flex h-8 items-center rounded-lg bg-amber-500 px-2.5 text-xs font-semibold text-slate-950 transition hover:bg-amber-400 disabled:opacity-60"
+              className="inline-flex h-8 items-center rounded-lg bg-brand-600 px-2.5 text-xs font-semibold text-brand-fg transition hover:bg-brand-700 disabled:opacity-60 dark:hover:bg-brand-500"
             >
               {isUpdating ? 'Atualizando...' : 'Atualizar agora'}
             </button>

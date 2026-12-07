@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef } from 'react';
 import { NavLink } from 'react-router-dom';
 import { Download, LogOut, Wrench, X } from 'lucide-react';
+import { AccentPicker } from '@/components/AccentPicker';
 import { ThemeToggle } from '@/components/ThemeToggle';
 import { NAV_ITEMS } from '@/config/navigation';
 import type { Empresa, User } from '@/types/auth';
@@ -155,7 +156,7 @@ export function MobileDrawer({
         >
           <div className="flex items-center justify-between px-4 py-3.5">
             <div className="flex items-center gap-2.5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-amber-500 text-slate-950 shadow-xs">
+              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-600 text-brand-fg shadow-xs">
                 <Wrench className="h-5 w-5" aria-hidden="true" />
               </div>
               <div className="min-w-0">
@@ -191,13 +192,20 @@ export function MobileDrawer({
                     className={({ isActive }) =>
                       `flex min-h-11 items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition ${
                         isActive
-                          ? 'bg-amber-500 text-slate-950 shadow-xs'
+                          ? 'bg-white text-brand-700 shadow-xs ring-1 ring-slate-200/90 dark:bg-brand-500/15 dark:text-brand-300 dark:ring-1 dark:ring-brand-500/25'
                           : 'text-slate-700 hover:bg-slate-200/75 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-900 dark:hover:text-white'
                       }`
                     }
                   >
-                    <Icon className="h-5 w-5 shrink-0" aria-hidden="true" />
-                    <span>{item.label}</span>
+                    {({ isActive }) => (
+                      <>
+                        <Icon
+                          className={`h-5 w-5 shrink-0 ${isActive ? 'text-brand-600 dark:text-brand-400' : ''}`}
+                          aria-hidden="true"
+                        />
+                        <span>{item.label}</span>
+                      </>
+                    )}
                   </NavLink>
                 </li>
               );
@@ -214,12 +222,17 @@ export function MobileDrawer({
                 }}
                 className="flex min-h-10 w-full items-center justify-center gap-2 rounded-lg border border-slate-200/90 bg-white/75 px-3 py-2 text-sm font-semibold text-slate-800 transition hover:bg-white dark:border-slate-800 dark:bg-slate-900/80 dark:text-slate-100 dark:hover:bg-slate-800"
               >
-                <Download className="h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" aria-hidden="true" />
+                <Download className="h-4 w-4 shrink-0 text-brand-600 dark:text-brand-400" aria-hidden="true" />
                 <span>Instalar App</span>
               </button>
             )}
 
-            <ThemeToggle variant="full" />
+            <div className="flex items-center gap-2">
+              <AccentPicker variant="compact" placement="up" />
+              <div className="min-w-0 flex-1">
+                <ThemeToggle variant="full" />
+              </div>
+            </div>
 
             <div className="border-t border-slate-200/70 pt-3 dark:border-slate-800/70">
               <div className="mb-2 flex items-center justify-between gap-2 px-1">
@@ -229,7 +242,7 @@ export function MobileDrawer({
                   </p>
                   <p className="truncate text-xs text-slate-500 dark:text-slate-400">{user.email}</p>
                 </div>
-                <span className="shrink-0 rounded-full bg-amber-500/15 px-2 py-0.5 text-[11px] font-semibold text-amber-700 dark:bg-amber-500/15 dark:text-amber-400">
+                <span className="shrink-0 rounded-full bg-brand-50 px-2 py-0.5 text-[11px] font-semibold text-brand-700 dark:bg-brand-500/15 dark:text-brand-300">
                   {user.perfil}
                 </span>
               </div>

@@ -217,7 +217,7 @@ export function GerarPedidoModal({
                 type="submit"
                 form="gerar-pedido-form"
                 disabled={createMutation.isPending || (rows.length === 0 && extras.length === 0)}
-                className="inline-flex min-h-10 items-center justify-center gap-2 rounded-lg bg-amber-500 px-5 text-sm font-bold text-slate-950 shadow-xs transition hover:bg-amber-400 disabled:opacity-50"
+                className="inline-flex min-h-10 items-center justify-center gap-2 rounded-lg bg-brand-600 px-5 text-sm font-semibold text-brand-fg shadow-xs transition hover:bg-brand-700 disabled:opacity-50 dark:hover:bg-brand-500"
               >
                 <ShoppingCart className="h-4 w-4" aria-hidden="true" />
                 <span>{createMutation.isPending ? 'Gerando Pedido...' : 'Confirmar Pedido'}</span>
@@ -236,7 +236,7 @@ export function GerarPedidoModal({
                 <button
                   type="button"
                   onClick={() => setNovoFornecedorOpen(true)}
-                  className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[11px] font-bold text-amber-700 transition hover:bg-amber-50 dark:text-amber-400 dark:hover:bg-amber-950/50"
+                  className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[11px] font-bold text-brand-700 transition hover:bg-brand-50 dark:text-brand-400 dark:hover:bg-brand-500/15"
                 >
                   <UserPlus className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>+ Novo Fornecedor</span>
@@ -277,9 +277,9 @@ export function GerarPedidoModal({
                 <button
                   type="button"
                   onClick={applyAllSuggestedPrices}
-                  className="inline-flex min-h-8 items-center gap-1.5 rounded-lg border border-amber-300 bg-amber-50 px-2.5 text-xs font-semibold text-amber-900 transition hover:bg-amber-100 dark:border-amber-700/70 dark:bg-amber-950/50 dark:text-amber-300 dark:hover:bg-amber-950/80"
+                  className="inline-flex min-h-8 items-center gap-1.5 rounded-lg border border-brand-200 bg-brand-50 px-2.5 text-xs font-semibold text-brand-700 transition hover:bg-brand-100 dark:border-brand-500/30 dark:bg-brand-500/15 dark:text-brand-300 dark:hover:bg-brand-500/25"
                 >
-                  <Sparkles className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400" aria-hidden="true" />
+                  <Sparkles className="h-3.5 w-3.5 text-brand-600 dark:text-brand-400" aria-hidden="true" />
                   <span>Aplicar últimos valores</span>
                 </button>
               )}

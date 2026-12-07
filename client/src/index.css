@@ -1,8 +1,76 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
-:root {
+@theme inline {
+  --color-brand-50: var(--brand-50);
+  --color-brand-100: var(--brand-100);
+  --color-brand-200: var(--brand-200);
+  --color-brand-300: var(--brand-300);
+  --color-brand-400: var(--brand-400);
+  --color-brand-500: var(--brand-500);
+  --color-brand-600: var(--brand-600);
+  --color-brand-700: var(--brand-700);
+  --color-brand-fg: var(--brand-fg);
+}
+
+:root,
+:root[data-accent="azul"] {
   color-scheme: light;
+  --brand-50: #eff6ff;
+  --brand-100: #dbeafe;
+  --brand-200: #bfdbfe;
+  --brand-300: #93c5fd;
+  --brand-400: #60a5fa;
+  --brand-500: #3b82f6;
+  --brand-600: #2563eb;
+  --brand-700: #1d4ed8;
+  --brand-fg: #ffffff;
+}
+
+:root[data-accent="petroleo"] {
+  --brand-50: #ecfeff;
+  --brand-100: #c2ebf7;
+  --brand-200: #99e2ec;
+  --brand-300: #5eead4;
+  --brand-400: #2dd4bf;
+  --brand-500: #00a3a8;
+  --brand-600: #007e83;
+  --brand-700: #005246;
+  --brand-fg: #ffffff;
+}
+
+:root[data-accent="grafite"] {
+  --brand-50: #f8fafc;
+  --brand-100: #f1f5f9;
+  --brand-200: #e2e8f0;
+  --brand-300: #cbd5e1;
+  --brand-400: #64748b;
+  --brand-500: #475569;
+  --brand-600: #1e293b;
+  --brand-700: #0f172a;
+  --brand-fg: #ffffff;
+}
+
+:root.dark[data-accent="grafite"],
+.dark[data-accent="grafite"] {
+  --brand-300: #f1f5f9;
+  --brand-400: #cbd5e1;
+  --brand-500: #cbd5e1;
+  --brand-600: #e2e8f0;
+  --brand-700: #f8fafc;
+  --brand-fg: #0f172a;
+}
+
+:root[data-accent="ambar"] {
+  --brand-50: #fffbeb;
+  --brand-100: #fef3c7;
+  --brand-200: #fde68a;
+  --brand-300: #fcd34d;
+  --brand-400: #fbbf24;
+  --brand-500: #f59e0b;
+  --brand-600: #d97706;
+  --brand-700: #b45309;
+  --brand-fg: #ffffff;
 }
 
 :root.dark {
@@ -11,12 +79,12 @@
 
 @layer base {
   :focus-visible {
-    outline: 2px solid #d97706;
+    outline: 2px solid var(--brand-500);
     outline-offset: 2px;
   }
 
   .dark :focus-visible {
-    outline-color: #fbbf24;
+    outline-color: var(--brand-400);
   }
 
   input[type="search"]::-webkit-search-cancel-button,
@@ -143,11 +211,11 @@ dialog.AppModal::backdrop {
   content: "";
   position: absolute;
   inset: auto 0 0;
-  border-block-end: 3px solid #d97706;
+  border-block-end: 3px solid var(--brand-600);
 }
 
 .dark .AppTabs-tab[aria-selected="true"]::after {
-  border-block-end-color: #f59e0b;
+  border-block-end-color: var(--brand-400);
 }
 
 @media (prefers-reduced-motion: reduce) {

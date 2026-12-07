@@ -51,7 +51,7 @@ export function ProdutosCards({
                 )}
               </div>
 
-              <span className="shrink-0 rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-bold text-amber-900 tabular-nums dark:bg-amber-950/70 dark:text-amber-300">
+              <span className="shrink-0 rounded-full bg-brand-50 px-2.5 py-0.5 text-xs font-bold text-brand-700 tabular-nums dark:bg-brand-500/15 dark:text-brand-300">
                 {fornecedoresCount} forn.
               </span>
             </div>

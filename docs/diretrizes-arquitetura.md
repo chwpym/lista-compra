@@ -16,9 +16,9 @@ Este documento define as regras de organização de código, limites de complexi
    - Nunca criar arquivos monolíticos de 500–1000+ linhas. Se um arquivo começar a crescer, extraia subcomponentes, hooks, schemas Zod e serviços antes de continuar adicionando funcionalidades.
 3. **Sistema 100% Genérico:**
    - Nunca hardcodar nomes de empresa específica, ERP comercial ou nomes de arquivos proprietários em código, textos de UI, comentários, testes ou documentação.
-4. **Tema Claro & Escuro (Light / Dark / System):**
-   - Suportar modos **Claro**, **Escuro** e **Sistema** via Tailwind CSS v4 (`@custom-variant dark (&:where(.dark, .dark *));` e `color-scheme: light dark`).
-   - Todas as telas, tabelas, cards, modais nativos (`<dialog>`) e formulários devem usar tokens semânticos Slate / Amber / Emerald / Red calibrados para alto contraste WCAG AA nos dois temas.
+4. **Tema Claro & Escuro (Light / Dark / System) e Paletas de Marca (`brand-*`):**
+   - Suportar modos **Claro**, **Escuro** e **Sistema** via Tailwind CSS v4 (`@custom-variant dark (&:where(.dark, .dark *));` e `color-scheme: light dark`), combinados com **4 paletas calibradas de marca** (`azul` padrão *Azul SaaS*, `petroleo`, `grafite` e `ambar`) controladas via `data-accent` no `<html>` e mapeadas em `@theme inline` (`--color-brand-50`..`--color-brand-700` e `--color-brand-fg`) com script anti-flash em `client/index.html`.
+   - Todas as telas, tabelas, cards, modais nativos (`<dialog>`) e formulários devem usar superfícies neutras Slate, tokens `brand-*` para marca/navegação ativa/CTAs/foco e reservar **Âmbar (`amber-*`) exclusivamente para alertas semânticos reais** (`A Comprar`, `Pendente`, `Parcial`, `Sem código ERP`, `Abaixo do Estoque Mínimo`, `Sugestão EAN/Código`, `Offline`), além de `emerald` (sucesso) e `red`/`rose` (erro/urgente), calibrados para WCAG AA nos dois modos.
    - Regras de impressão (`@media print`) devem forçar fundo claro e texto escuro para legibilidade em papel.
 
 ---

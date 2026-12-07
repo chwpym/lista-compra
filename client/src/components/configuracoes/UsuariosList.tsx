@@ -52,7 +52,7 @@ export function UsuariosList({
                     <span
                       className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-semibold ${
                         usuario.perfil === 'ADMIN'
-                          ? 'bg-amber-500/15 text-amber-800 dark:text-amber-300'
+                          ? 'bg-brand-50 text-brand-700 dark:bg-brand-500/15 dark:text-brand-300'
                           : 'bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-300'
                       }`}
                     >
@@ -136,7 +136,7 @@ export function UsuariosList({
                   <span
                     className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${
                       usuario.perfil === 'ADMIN'
-                        ? 'bg-amber-500/15 text-amber-800 dark:text-amber-300'
+                        ? 'bg-brand-50 text-brand-700 dark:bg-brand-500/15 dark:text-brand-300'
                         : 'bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-300'
                     }`}
                   >

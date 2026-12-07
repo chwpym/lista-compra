@@ -158,7 +158,7 @@ export function SugestoesReposicaoModal({
               type="button"
               disabled={!empresaId || selectedEntries.length === 0 || sendMutation.isPending}
               onClick={handleSendSelected}
-              className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-amber-500 px-4 text-sm font-bold text-slate-950 shadow-xs transition hover:bg-amber-400 disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-brand-600 px-4 text-sm font-semibold text-brand-fg shadow-xs transition hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-50 dark:hover:bg-brand-500"
             >
               <Send className="h-4 w-4" aria-hidden="true" />
               <span>

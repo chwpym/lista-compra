@@ -4,7 +4,7 @@ export const PAPEL_BADGE: Record<PapelPessoa, { label: string; className: string
   FORNECEDOR: {
     label: 'Fornecedor',
     className:
-      'border-amber-200 bg-amber-100 text-amber-900 dark:border-amber-800 dark:bg-amber-950/70 dark:text-amber-300',
+      'border-brand-200 bg-brand-50 text-brand-700 dark:border-brand-500/30 dark:bg-brand-500/15 dark:text-brand-300',
   },
   CLIENTE: {
     label: 'Cliente',

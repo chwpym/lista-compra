@@ -116,9 +116,9 @@ export function XmlUploadCard({
   return (
     <section className="space-y-3 rounded-xl border border-slate-200 bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-slate-900 sm:p-5">
       {pedidoId && (
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-xs text-amber-950 dark:border-amber-800/70 dark:bg-amber-950/40 dark:text-amber-200">
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-brand-200 bg-brand-50 px-3.5 py-2.5 text-xs text-brand-700 dark:border-brand-500/30 dark:bg-brand-500/10 dark:text-brand-300">
           <div className="flex items-center gap-2">
-            <Link2 className="h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" aria-hidden="true" />
+            <Link2 className="h-4 w-4 shrink-0 text-brand-600 dark:text-brand-400" aria-hidden="true" />
             <span>
               Importando NF-e vinculada ao{' '}
               <strong className="tabular-nums">
@@ -130,7 +130,7 @@ export function XmlUploadCard({
           <button
             type="button"
             onClick={onClearPedido}
-            className="inline-flex min-h-8 items-center gap-1 rounded-md border border-amber-300 bg-white px-2.5 text-xs font-semibold text-amber-900 transition hover:bg-amber-100 dark:border-amber-700 dark:bg-slate-900 dark:text-amber-200 dark:hover:bg-amber-950"
+            className="inline-flex min-h-8 items-center gap-1 rounded-md border border-brand-200 bg-white px-2.5 text-xs font-semibold text-brand-700 transition hover:bg-brand-50 dark:border-brand-500/30 dark:bg-slate-900 dark:text-brand-300 dark:hover:bg-brand-500/15"
           >
             <X className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Importar avulso</span>
@@ -147,11 +147,11 @@ export function XmlUploadCard({
         onDrop={handleDrop}
         className={`flex flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed px-4 py-6 text-center transition ${
           isDragging
-            ? 'border-amber-500 bg-amber-50/60 dark:border-amber-400 dark:bg-amber-950/30'
+            ? 'border-brand-500 bg-brand-50/60 dark:border-brand-400 dark:bg-brand-500/15'
             : 'border-slate-300 bg-slate-50/70 hover:border-slate-400 dark:border-slate-700 dark:bg-slate-800/40 dark:hover:border-slate-600'
         }`}
       >
-        <div className="flex h-11 w-11 items-center justify-center rounded-full bg-amber-100 text-amber-700 dark:bg-amber-950/70 dark:text-amber-400">
+        <div className="flex h-11 w-11 items-center justify-center rounded-full bg-brand-50 text-brand-600 dark:bg-brand-500/15 dark:text-brand-400">
           {uploadMutation.isPending ? (
             <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" />
           ) : (
@@ -186,7 +186,7 @@ export function XmlUploadCard({
           type="button"
           disabled={!empresaId || uploadMutation.isPending}
           onClick={() => fileInputRef.current?.click()}
-          className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-amber-500 px-5 text-sm font-bold text-slate-950 shadow-xs transition hover:bg-amber-400 disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-brand-600 px-5 text-sm font-semibold text-brand-fg shadow-xs transition hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-60 dark:hover:bg-brand-500"
         >
           <Upload className="h-4 w-4" aria-hidden="true" />
           <span>{uploadMutation.isPending ? 'Importando...' : 'Selecionar XML (.xml)'}</span>
@@ -204,7 +204,7 @@ export function XmlUploadCard({
           </div>
           <Link
             to={`/xml/${duplicado.xmlImportacaoId}`}
-            className="inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-lg bg-amber-500 px-3.5 text-xs font-bold text-slate-950 transition hover:bg-amber-400"
+            className="inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-lg bg-brand-600 px-3.5 text-xs font-semibold text-brand-fg transition hover:bg-brand-700 dark:hover:bg-brand-500"
           >
             <span>Abrir NF já importada</span>
             <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
