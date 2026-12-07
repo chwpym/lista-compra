@@ -33,13 +33,13 @@ export function AppLayout() {
   };
 
   return (
-    <div className="flex min-h-screen bg-slate-100 text-slate-900 dark:bg-slate-950 dark:text-slate-100 print:bg-white print:text-slate-900">
+    <div className="flex min-h-dvh bg-slate-100 text-slate-900 dark:bg-slate-950 dark:text-slate-100 lg:h-dvh lg:overflow-hidden print:block print:h-auto print:min-h-0 print:overflow-visible print:bg-white print:text-slate-900">
       {/* Sidebar fixa no desktop integrada ao shell unificado */}
       <aside
-        className="hidden lg:flex lg:w-64 lg:shrink-0 lg:flex-col print:hidden"
+        className="hidden lg:flex lg:h-full lg:w-64 lg:shrink-0 lg:flex-col lg:overflow-hidden print:hidden"
         aria-label="Menu lateral"
       >
-        <div className="flex h-14 items-center gap-3 px-4">
+        <div className="flex h-14 shrink-0 items-center gap-3 px-4">
           <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-amber-500 text-slate-950 shadow-xs">
             <Wrench className="h-5 w-5" aria-hidden="true" />
           </div>
@@ -51,7 +51,7 @@ export function AppLayout() {
           </div>
         </div>
 
-        <nav className="flex-1 space-y-1 px-3 py-2" aria-label="Navegação principal">
+        <nav className="min-h-0 flex-1 space-y-0.5 overflow-y-auto px-3 py-2" aria-label="Navegação principal">
           {NAV_ITEMS.map((item) => {
             const Icon = item.icon;
             return (
@@ -60,7 +60,7 @@ export function AppLayout() {
                 to={item.path}
                 end={item.path === '/'}
                 className={({ isActive }) =>
-                  `flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition ${
+                  `flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition ${
                     isActive
                       ? 'bg-amber-500 text-slate-950 shadow-xs'
                       : 'text-slate-600 hover:bg-slate-200/75 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-900 dark:hover:text-slate-100'
@@ -74,7 +74,7 @@ export function AppLayout() {
           })}
         </nav>
 
-        <div className="mt-auto px-3 pb-3 pt-2">
+        <div className="mt-auto shrink-0 px-3 pb-3 pt-2">
           <div className="border-t border-slate-200/70 pt-3 dark:border-slate-800/70">
             <div className="mb-2 flex items-center justify-between gap-2 px-1">
               <div className="min-w-0">
@@ -115,7 +115,7 @@ export function AppLayout() {
       />
 
       {/* Área principal */}
-      <div className="flex min-w-0 flex-1 flex-col">
+      <div className="flex min-h-0 min-w-0 flex-1 flex-col lg:h-full lg:overflow-hidden print:h-auto print:overflow-visible">
         <header className="sticky top-0 z-20 flex h-14 shrink-0 items-center justify-between gap-3 bg-slate-100/95 px-4 backdrop-blur-xs dark:bg-slate-950/95 lg:px-6 print:hidden">
           <div className="flex min-w-0 items-center gap-3">
             <button
@@ -173,7 +173,7 @@ export function AppLayout() {
           </div>
         </header>
 
-        <main className="flex-1 bg-slate-50 p-4 sm:p-6 lg:rounded-tl-2xl lg:border-t lg:border-l lg:border-slate-200/80 dark:bg-slate-900/70 dark:lg:border-slate-800/80 print:rounded-none print:border-0 print:bg-white print:p-0">
+        <main className="flex-1 bg-slate-50 p-4 sm:p-6 lg:min-h-0 lg:overflow-y-auto lg:rounded-tl-2xl lg:border-t lg:border-l lg:border-slate-200/80 dark:bg-slate-900/70 dark:lg:border-slate-800/80 print:overflow-visible print:rounded-none print:border-0 print:bg-white print:p-0">
           <div className="mx-auto w-full max-w-6xl">
             <Outlet />
           </div>
