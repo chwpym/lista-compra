@@ -7,6 +7,7 @@ import { NAV_ITEMS } from '@/config/navigation';
 import { AuthProvider } from '@/contexts/AuthContext';
 import { EmpresaProvider } from '@/contexts/EmpresaContext';
 import { ThemeProvider } from '@/contexts/ThemeContext';
+import { ConfiguracoesPage } from '@/pages/ConfiguracoesPage';
 import { DashboardPage } from '@/pages/DashboardPage';
 import { ListaCompraPage } from '@/pages/ListaCompraPage';
 import { LoginPage } from '@/pages/LoginPage';
@@ -53,6 +54,8 @@ export function App() {
                         element = <ProdutosPage />;
                       } else if (item.path === '/xml') {
                         element = <XmlListPage />;
+                      } else if (item.path === '/configuracoes') {
+                        element = <ConfiguracoesPage />;
                       }
                       return (
                         <Route

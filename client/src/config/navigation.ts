@@ -4,6 +4,7 @@ import {
   FileCode2,
   LayoutDashboard,
   Package,
+  Settings,
   ShoppingCart,
   type LucideIcon,
 } from 'lucide-react';
@@ -64,5 +65,13 @@ export const NAV_ITEMS: NavItemConfig[] = [
     phase: 'Fase 2',
     summary:
       'Cadastro unificado de fornecedores PJ/PF e clientes, com validação de CNPJ/CPF e contatos comerciais.',
+  },
+  {
+    path: '/configuracoes',
+    label: 'Configurações',
+    icon: Settings,
+    phase: 'Fase 6',
+    summary:
+      'Alteração de senha própria, gestão de usuários e administração de empresas e filiais.',
   },
 ];

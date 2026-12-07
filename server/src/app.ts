@@ -16,6 +16,7 @@ import { pessoasRoutes } from './routes/pessoas.routes';
 import { produtoFornecedoresRoutes } from './routes/produto-fornecedores.routes';
 import { produtosRoutes } from './routes/produtos.routes';
 import { consultasRoutes } from './routes/consultas.routes';
+import { usuariosRoutes } from './routes/usuarios.routes';
 import { xmlRoutes } from './routes/xml.routes';
 
 export async function buildApp(): Promise<FastifyInstance> {
@@ -35,6 +36,7 @@ export async function buildApp(): Promise<FastifyInstance> {
 
   await app.register(healthRoutes);
   await app.register(authRoutes);
+  await app.register(usuariosRoutes);
   await app.register(empresasRoutes);
   await app.register(pessoasRoutes);
   await app.register(produtosRoutes);

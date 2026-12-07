@@ -11,6 +11,20 @@ const loginBodySchema = z.object({
   senha: z.string().min(1, 'Senha obrigatória'),
 });
 
+const alterarSenhaBodySchema = z
+  .object({
+    senhaAtual: z.string().min(1, 'Informe a senha atual'),
+    novaSenha: z
+      .string()
+      .min(6, 'A nova senha deve ter ao menos 6 caracteres')
+      .max(128, 'A nova senha é muito longa'),
+    confirmacaoNovaSenha: z.string().min(1, 'Confirme a nova senha'),
+  })
+  .refine((data) => data.novaSenha === data.confirmacaoNovaSenha, {
+    message: 'A confirmação da nova senha não confere',
+    path: ['confirmacaoNovaSenha'],
+  });
+
 function getAuthCookieOptions() {
   return {
     path: '/',
@@ -78,5 +92,38 @@ export async function authRoutes(app: FastifyInstance): Promise<void> {
 
   app.get('/api/auth/me', { preHandler: [authenticate] }, async (request) => {
     return { user: request.authUser };
+  });
+
+  app.patch('/api/auth/alterar-senha', { preHandler: [authenticate] }, async (request) => {
+    if (!request.authUser) {
+      throw new AppError(401, 'Não autenticado', 'UNAUTHORIZED');
+    }
+
+    const { senhaAtual, novaSenha } = alterarSenhaBodySchema.parse(request.body);
+
+    const usuario = await prisma.usuario.findUnique({
+      where: { id: request.authUser.id },
+      select: {
+        id: true,
+        senhaHash: true,
+      },
+    });
+
+    if (!usuario) {
+      throw new AppError(404, 'Usuário não encontrado', 'NOT_FOUND');
+    }
+
+    const senhaAtualValida = await bcrypt.compare(senhaAtual, usuario.senhaHash);
+    if (!senhaAtualValida) {
+      throw new AppError(400, 'A senha atual informada está incorreta.', 'INVALID_CURRENT_PASSWORD');
+    }
+
+    const novaSenhaHash = await bcrypt.hash(novaSenha, 10);
+    await prisma.usuario.update({
+      where: { id: usuario.id },
+      data: { senhaHash: novaSenhaHash },
+    });
+
+    return { ok: true };
   });
 }
