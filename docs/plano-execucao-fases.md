@@ -25,6 +25,7 @@ Documentos relacionados:
 | **Fase 6** | Configurações (Admin): gestão de usuários, troca de senha própria e cadastro/edição de empresas | ✅ Concluída | `8a88fbf` | — |
 | **Fase 7** | Histórico/comparativo de preços por fornecedor no produto + Relatório de compras por período/fornecedor | ✅ Concluída | `da10a4d` | — |
 | **Fase 8** | Importador inteligente de produtos: detecção automática de TXT dinâmico por cabeçalho, TXT simplificado e CSV genérico | ✅ Concluída | `c9ac5a6` | — |
+| **Fase 9** | Sistema de temas de cor via tokens `brand-*` (Azul SaaS, Petróleo/Ciano, Grafite e Âmbar Suave) e suavização visual | ✅ Concluída | `85fc002` | — |
 
 ---
 
@@ -93,3 +94,9 @@ Documentos relacionados:
 - Detecção automática no `ImportarErpModal.tsx` / `POST /api/produtos/importar-erp-txt` entre: **TXT Dinâmico por Cabeçalho** (`importador-erp-txt-dinamico.ts`, lendo posições das colunas pelo cabeçalho com rótulos mais longos primeiro e colunas delimitadoras), **TXT Simplificado** (retrocompatível) e **CSV Genérico** (`importador-produtos-csv.ts` + `GET /api/produtos/modelo-csv`).
 - Bulk upsert inteligente em lotes de 500 registros (`importador-erp-txt.service.ts`) usando `COALESCE` para preservar `codigoFabricante`, `ean`, `aplicacao`, `unidade` e `estoqueMinimo` já gravados quando ausentes no relatório, sem poluir `ProdutosTable.tsx`/`ProdutosCards.tsx` (apenas exibição discreta do `codigoFabricante` quando diferente).
 - **Validação:** 86/86 testes em 34 suítes passando (`importador-erp-txt.service.test.ts` + `importador-produtos-csv.test.ts`), dry-run em arquivo real de ~5,4 MB / 51.979 linhas (`25.363` produtos válidos em `1,2s`, `0` linhas inválidas) e build completo sem erros.
+
+### Fase 9 — Sistema de Temas de Cor & Suavização Visual (`85fc002`)
+- Design Tokens dinâmicos em `client/src/index.css` (`@theme inline` com `--color-brand-50..700` e `--color-brand-fg`) e anti-flash em `client/index.html`, permitindo alternar ao vivo entre **Azul SaaS** (padrão), **Petróleo / Ciano**, **Grafite Minimalista** e **Âmbar Suave**.
+- `ThemeContext.tsx` e `AccentPicker.tsx` (variante compacta no cabeçalho/drawer/login e variante em cards em **Configurações → Minha Conta**), com sincronização entre abas.
+- Hierarquia visual suavizada separando cor de marca (`brand-*` contido no menu/abas e sólido apenas no CTA primário) de alertas semânticos (`amber-*` translúcido apenas para pendências/avisos), ícones PWA atualizados para azul padrão e documentação atualizada em `diretrizes-arquitetura.md` e `taste-skill.md`.
+- **Validação:** 86/86 testes passando, build completo (client + PWA + server) sem erros e backend intocado.
