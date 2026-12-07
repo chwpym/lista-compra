@@ -16,6 +16,7 @@ import { PedidosPage } from '@/pages/PedidosPage';
 import { PessoasPage } from '@/pages/PessoasPage';
 import { PlaceholderPage } from '@/pages/PlaceholderPage';
 import { ProdutosPage } from '@/pages/ProdutosPage';
+import { RelatoriosPage } from '@/pages/RelatoriosPage';
 import { XmlConferenciaPage } from '@/pages/XmlConferenciaPage';
 import { XmlListPage } from '@/pages/XmlListPage';
 
@@ -54,6 +55,8 @@ export function App() {
                         element = <ProdutosPage />;
                       } else if (item.path === '/xml') {
                         element = <XmlListPage />;
+                      } else if (item.path === '/relatorios') {
+                        element = <RelatoriosPage />;
                       } else if (item.path === '/configuracoes') {
                         element = <ConfiguracoesPage />;
                       }

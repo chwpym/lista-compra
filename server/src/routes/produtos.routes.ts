@@ -1,16 +1,19 @@
 import type { FastifyInstance } from 'fastify';
-import { resolveEmpresaIdFromRequest } from '../lib/empresa';
+import { resolveEmpresaIdFromRequest, resolveOptionalEmpresaIdFromRequest } from '../lib/empresa';
 import { AppError } from '../lib/errors';
 import { authenticate, requireRole } from '../plugins/auth';
 import {
   listProdutosQuerySchema,
   produtoBodySchema,
+  produtoFornecedorParamsSchema,
   produtoIdParamsSchema,
   produtoStatusBodySchema,
   sugestoesReposicaoQuerySchema,
 } from '../schemas/produtos.schemas';
+import { historicoPrecosQuerySchema } from '../schemas/relatorios.schemas';
 import { importarProdutosErpTxt } from '../services/importador-erp-txt.service';
 import { listarSugestoesReposicao } from '../services/produtos-reposicao.service';
+import { obterHistoricoPrecosProduto } from '../services/relatorios-compras.service';
 import {
   alterarStatusProduto,
   atualizarProduto,
@@ -58,6 +61,17 @@ export async function produtosRoutes(app: FastifyInstance): Promise<void> {
     const produto = await obterProdutoDetalhe(id);
     return { produto };
   });
+
+  app.get(
+    '/api/produtos/:produtoId/historico-precos',
+    { preHandler: [authenticate] },
+    async (request) => {
+      const { produtoId } = produtoFornecedorParamsSchema.parse(request.params);
+      const query = historicoPrecosQuerySchema.parse(request.query);
+      const empresaId = resolveOptionalEmpresaIdFromRequest(request, query.empresaId);
+      return obterHistoricoPrecosProduto(produtoId, empresaId);
+    },
+  );
 
   app.post('/api/produtos', { preHandler: [authenticate] }, async (request, reply) => {
     const body = produtoBodySchema.parse(request.body);

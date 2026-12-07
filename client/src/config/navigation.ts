@@ -1,4 +1,5 @@
 import {
+  BarChart3,
   Building2,
   ClipboardList,
   FileCode2,
@@ -65,6 +66,14 @@ export const NAV_ITEMS: NavItemConfig[] = [
     phase: 'Fase 2',
     summary:
       'Cadastro unificado de fornecedores PJ/PF e clientes, com validação de CNPJ/CPF e contatos comerciais.',
+  },
+  {
+    path: '/relatorios',
+    label: 'Relatórios',
+    icon: BarChart3,
+    phase: 'Fase 7',
+    summary:
+      'Relatório consolidado de compras por período e fornecedor, ranking de peças compradas e exportação CSV.',
   },
   {
     path: '/configuracoes',

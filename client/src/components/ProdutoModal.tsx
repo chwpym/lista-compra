@@ -3,6 +3,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { ModalDialog } from '@/components/ModalDialog';
 import { ProdutoFornecedoresTab } from '@/components/ProdutoFornecedoresTab';
 import { ProdutoDadosForm } from '@/components/produtos/ProdutoDadosForm';
+import { ProdutoHistoricoPrecosTab } from '@/components/produtos/ProdutoHistoricoPrecosTab';
 import {
   ProdutoModalTabs,
   type ProdutoTabKey,
@@ -36,6 +37,7 @@ export function ProdutoModal({
   const formId = useId();
   const tabDadosId = useId();
   const tabFornecedoresId = useId();
+  const tabHistoricoId = useId();
 
   const [activeTab, setActiveTab] = useState<ProdutoTabKey>('dados');
   const [codigoErp, setCodigoErp] = useState('');
@@ -207,6 +209,7 @@ export function ProdutoModal({
         isEditing={isEditing}
         tabDadosId={tabDadosId}
         tabFornecedoresId={tabFornecedoresId}
+        tabHistoricoId={tabHistoricoId}
         fornecedoresCount={produtoDetalhe?.fornecedores.length ?? 0}
         onSelectTab={setActiveTab}
       />
@@ -279,6 +282,17 @@ export function ProdutoModal({
               fornecedores={produtoDetalhe?.fornecedores ?? []}
             />
           )}
+        </div>
+      )}
+
+      {isEditing && produtoId && (
+        <div role="tabpanel" aria-labelledby={tabHistoricoId} hidden={activeTab !== 'historico'}>
+          <ProdutoHistoricoPrecosTab
+            produtoId={produtoId}
+            unidade={produtoDetalhe?.unidade || unidade || 'UN'}
+            isActive={isOpen && activeTab === 'historico'}
+            onNavigate={onClose}
+          />
         </div>
       )}
     </ModalDialog>

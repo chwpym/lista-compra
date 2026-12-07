@@ -1,13 +1,16 @@
 import { useRef, type KeyboardEvent } from 'react';
 import { Lock } from 'lucide-react';
 
-export type ProdutoTabKey = 'dados' | 'fornecedores';
+export type ProdutoTabKey = 'dados' | 'fornecedores' | 'historico';
+
+const TAB_ORDER: ProdutoTabKey[] = ['dados', 'fornecedores', 'historico'];
 
 interface ProdutoModalTabsProps {
   activeTab: ProdutoTabKey;
   isEditing: boolean;
   tabDadosId: string;
   tabFornecedoresId: string;
+  tabHistoricoId: string;
   fornecedoresCount: number;
   onSelectTab: (tab: ProdutoTabKey) => void;
 }
@@ -17,22 +20,40 @@ export function ProdutoModalTabs({
   isEditing,
   tabDadosId,
   tabFornecedoresId,
+  tabHistoricoId,
   fornecedoresCount,
   onSelectTab,
 }: ProdutoModalTabsProps) {
   const tabDadosRef = useRef<HTMLButtonElement>(null);
   const tabFornecedoresRef = useRef<HTMLButtonElement>(null);
+  const tabHistoricoRef = useRef<HTMLButtonElement>(null);
+
+  const focusTab = (tab: ProdutoTabKey) => {
+    if (tab === 'dados') tabDadosRef.current?.focus();
+    else if (tab === 'fornecedores') tabFornecedoresRef.current?.focus();
+    else tabHistoricoRef.current?.focus();
+  };
 
   const handleTabKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     if (!isEditing) return;
     if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
       event.preventDefault();
-      const next: ProdutoTabKey = activeTab === 'dados' ? 'fornecedores' : 'dados';
+      const idx = TAB_ORDER.indexOf(activeTab);
+      const delta = event.key === 'ArrowRight' ? 1 : -1;
+      const next = TAB_ORDER[(idx + delta + TAB_ORDER.length) % TAB_ORDER.length];
       onSelectTab(next);
-      if (next === 'dados') tabDadosRef.current?.focus();
-      else tabFornecedoresRef.current?.focus();
+      focusTab(next);
     }
   };
+
+  const tabClass = (tab: ProdutoTabKey, locked = false) =>
+    `AppTabs-tab inline-flex shrink-0 items-center gap-2 px-4 py-2.5 text-sm font-semibold transition ${
+      locked
+        ? 'cursor-not-allowed text-slate-400 dark:text-slate-600'
+        : activeTab === tab
+          ? 'text-amber-700 dark:text-amber-400'
+          : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
+    }`;
 
   return (
     <div
@@ -49,11 +70,7 @@ export function ProdutoModalTabs({
         aria-selected={activeTab === 'dados'}
         tabIndex={activeTab === 'dados' ? 0 : -1}
         onClick={() => onSelectTab('dados')}
-        className={`AppTabs-tab shrink-0 px-4 py-2.5 text-sm font-semibold transition ${
-          activeTab === 'dados'
-            ? 'text-amber-700 dark:text-amber-400'
-            : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
-        }`}
+        className={tabClass('dados')}
       >
         Dados Gerais
       </button>
@@ -69,13 +86,7 @@ export function ProdutoModalTabs({
         onClick={() => {
           if (isEditing) onSelectTab('fornecedores');
         }}
-        className={`AppTabs-tab inline-flex shrink-0 items-center gap-2 px-4 py-2.5 text-sm font-semibold transition ${
-          !isEditing
-            ? 'cursor-not-allowed text-slate-400 dark:text-slate-600'
-            : activeTab === 'fornecedores'
-              ? 'text-amber-700 dark:text-amber-400'
-              : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
-        }`}
+        className={tabClass('fornecedores', !isEditing)}
       >
         <span>Códigos por Fornecedor</span>
         {isEditing ? (
@@ -85,6 +96,23 @@ export function ProdutoModalTabs({
         ) : (
           <Lock className="h-3.5 w-3.5" aria-hidden="true" />
         )}
+      </button>
+
+      <button
+        ref={tabHistoricoRef}
+        id={tabHistoricoId}
+        type="button"
+        role="tab"
+        disabled={!isEditing}
+        aria-selected={activeTab === 'historico'}
+        tabIndex={activeTab === 'historico' ? 0 : -1}
+        onClick={() => {
+          if (isEditing) onSelectTab('historico');
+        }}
+        className={tabClass('historico', !isEditing)}
+      >
+        <span>Histórico de Preços</span>
+        {!isEditing && <Lock className="h-3.5 w-3.5" aria-hidden="true" />}
       </button>
     </div>
   );
