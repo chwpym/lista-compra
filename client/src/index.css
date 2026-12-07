@@ -27,6 +27,28 @@
   --brand-fg: #ffffff;
 }
 
+:root[data-accent="indigo"] {
+  --brand-50: #eef1f7;
+  --brand-100: #dce2f0;
+  --brand-200: #b8bec9;
+  --brand-300: #99a9dc;
+  --brand-400: #7a8fcb;
+  --brand-500: #5a6fb0;
+  --brand-600: #2e3a87;
+  --brand-700: #1a2140;
+  --brand-fg: #ffffff;
+}
+
+:root.dark[data-accent="indigo"],
+.dark[data-accent="indigo"] {
+  --brand-300: #b4c2ea;
+  --brand-400: #8fa2d8;
+  --brand-500: #5a6fb0;
+  --brand-600: #4c5fa3;
+  --brand-700: #3d4e8f;
+  --brand-fg: #ffffff;
+}
+
 :root[data-accent="petroleo"] {
   --brand-50: #ecfeff;
   --brand-100: #c2ebf7;

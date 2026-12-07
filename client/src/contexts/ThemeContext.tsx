@@ -10,7 +10,7 @@ import {
 
 export type ThemeMode = 'light' | 'dark' | 'system';
 export type ResolvedTheme = 'light' | 'dark';
-export type AccentTheme = 'azul' | 'petroleo' | 'grafite' | 'ambar';
+export type AccentTheme = 'azul' | 'indigo' | 'petroleo' | 'grafite' | 'ambar';
 
 export interface AccentOption {
   id: AccentTheme;
@@ -27,6 +27,13 @@ export const ACCENT_OPTIONS: readonly AccentOption[] = [
     description: 'Azul limpo e equilibrado',
     swatchLight: '#2563eb',
     swatchDark: '#60a5fa',
+  },
+  {
+    id: 'indigo',
+    label: 'Índigo',
+    description: 'Índigo meia-noite e ardósia',
+    swatchLight: '#2e3a87',
+    swatchDark: '#8fa2d8',
   },
   {
     id: 'petroleo',
@@ -66,7 +73,13 @@ interface ThemeContextValue {
 const ThemeContext = createContext<ThemeContextValue | null>(null);
 
 function isValidAccent(raw: string | null): raw is AccentTheme {
-  return raw === 'azul' || raw === 'petroleo' || raw === 'grafite' || raw === 'ambar';
+  return (
+    raw === 'azul' ||
+    raw === 'indigo' ||
+    raw === 'petroleo' ||
+    raw === 'grafite' ||
+    raw === 'ambar'
+  );
 }
 
 function readStoredTheme(): ThemeMode {
