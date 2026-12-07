@@ -24,7 +24,7 @@ Documentos relacionados:
 | **Fase 5** | PWA instalável (manifest, ícones, Service Worker) e polimento visual do shell (usuário único integrado ao menu) | ✅ Concluída | `a62f9b0` | — |
 | **Fase 6** | Configurações (Admin): gestão de usuários, troca de senha própria e cadastro/edição de empresas | ✅ Concluída | `8a88fbf` | — |
 | **Fase 7** | Histórico/comparativo de preços por fornecedor no produto + Relatório de compras por período/fornecedor | ✅ Concluída | `da10a4d` | — |
-| **Fase 8** | Importador inteligente de produtos: detecção automática de TXT dinâmico por cabeçalho, TXT simplificado e CSV genérico | 🚧 Próxima fase (Prompt pronto) | — | — |
+| **Fase 8** | Importador inteligente de produtos: detecção automática de TXT dinâmico por cabeçalho, TXT simplificado e CSV genérico | ✅ Concluída | `c9ac5a6` | — |
 
 ---
 
@@ -89,6 +89,7 @@ Documentos relacionados:
 - 3ª aba **Histórico de Preços** no `ProdutoModal.tsx` (`ProdutoHistoricoPrecosTab.tsx`) e nova tela **Relatórios** (`/relatorios` — `RelatoriosPage.tsx` com filtros rápidos, `FornecedorAutocomplete`, KPIs, ranking por fornecedor, top 20 peças, relação de NFs conferidas, exportação CSV e impressão em papel claro).
 - **Validação:** 80/80 testes em 33 suítes passando (`relatorios-compras-regras.test.ts` incluído) e build completo sem erros.
 
-### Fase 8 — Importador Inteligente de Produtos *(Próxima fase — Prompt pronto)*
-- Detecção automática no `ImportarErpModal.tsx` / `POST /api/produtos/importar-erp-txt` entre: **TXT Dinâmico por Cabeçalho** (lê posições das colunas pelo cabeçalho, trazendo `codigoErp`, `codigoFabricante`, `ean`, `marca`, `descricao`, `aplicacao`, `estoqueErp`, `precoVendaErp`, `custoMedioErp` e opcionais `unidade`/`estoqueMinimo`), **TXT Simplificado** (retrocompatível) e **CSV Genérico** (`GET /api/produtos/modelo-csv`).
-- Bulk upsert inteligente usando `COALESCE` para preservar campos quando o relatório não trouxer determinada coluna, sem poluir a tela de produtos.
+### Fase 8 — Importador Inteligente de Produtos (`c9ac5a6`)
+- Detecção automática no `ImportarErpModal.tsx` / `POST /api/produtos/importar-erp-txt` entre: **TXT Dinâmico por Cabeçalho** (`importador-erp-txt-dinamico.ts`, lendo posições das colunas pelo cabeçalho com rótulos mais longos primeiro e colunas delimitadoras), **TXT Simplificado** (retrocompatível) e **CSV Genérico** (`importador-produtos-csv.ts` + `GET /api/produtos/modelo-csv`).
+- Bulk upsert inteligente em lotes de 500 registros (`importador-erp-txt.service.ts`) usando `COALESCE` para preservar `codigoFabricante`, `ean`, `aplicacao`, `unidade` e `estoqueMinimo` já gravados quando ausentes no relatório, sem poluir `ProdutosTable.tsx`/`ProdutosCards.tsx` (apenas exibição discreta do `codigoFabricante` quando diferente).
+- **Validação:** 86/86 testes em 34 suítes passando (`importador-erp-txt.service.test.ts` + `importador-produtos-csv.test.ts`), dry-run em arquivo real de ~5,4 MB / 51.979 linhas (`25.363` produtos válidos em `1,2s`, `0` linhas inválidas) e build completo sem erros.
