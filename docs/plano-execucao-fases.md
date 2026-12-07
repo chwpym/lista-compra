@@ -22,6 +22,8 @@ Documentos relacionados:
 | **Fase 3.7** | Dashboard operacional como tela inicial (`/`) + Shell visual unificado sem linhas divisórias | ✅ Concluída | `1cb76f8` | — |
 | **Fase 4** | Importação XML NF-e, Tela lado a lado De-Para, atualização de `ProdutoFornecedor` e recebimento parcial | ✅ Concluída | `3cba828` | — |
 | **Fase 5** | PWA instalável (manifest, ícones, Service Worker) e polimento visual do shell (usuário único integrado ao menu) | ✅ Concluída | `a62f9b0` | — |
+| **Fase 6** | Configurações (Admin): gestão de usuários, troca de senha própria e cadastro/edição de empresas | 🚧 Próxima fase (Prompt pronto) | — | — |
+| **Fase 7** | Histórico/comparativo de preços por fornecedor no produto + Relatório de compras por período/fornecedor | 📋 Planejada | — | — |
 
 ---
 
@@ -73,3 +75,12 @@ Documentos relacionados:
 - Suporte completo a **PWA** com `vite-plugin-pwa`, ícones em `client/public/` (`favicon.svg`, `pwa-192x192.png`, `pwa-512x512.png`, `pwa-maskable-512x512.png`, `apple-touch-icon.png`), meta tags no `index.html`, `sw.js` com `navigateFallbackDenylist: [/^\/api\//]` e `/api/*` em `NetworkOnly`, e `Cache-Control: no-cache` no `server/src/app.ts`.
 - Experiência de instalação e ciclo de vida via `usePwaInstall.ts` (botão condicional `Instalar App`) e `PwaStatusBar.tsx` (aviso de nova versão disponível + indicador offline).
 - **Validação:** 58/58 testes em 21 suítes passando e build completo gerando `manifest.webmanifest`, `sw.js` e ícones sem erros.
+
+### Fase 6 — Configurações: Usuários, Troca de Senha e Empresas *(Próxima fase — Prompt pronto)*
+- Troca da própria senha para qualquer usuário autenticado (`PATCH /api/auth/alterar-senha`) e aba **Minha Conta**.
+- Gestão de usuários (`ADMIN`): cadastro, edição de perfil (`ADMIN`/`BALCAO`), ativação/inativação lógica (com trava impedindo auto-inativação ou remoção do último `ADMIN` ativo) e redefinição de senha.
+- Gestão de empresas (`ADMIN`): personalização da matriz (`0001`), cadastro de novas filiais (com consulta CNPJ integrada) e ativação/inativação (com trava impedindo desativar a última empresa ativa).
+
+### Fase 7 — Histórico de Preços & Relatórios de Compras *(Planejada)*
+- Comparativo e histórico de custos pagos por fornecedor dentro do cadastro de produto (a partir das entradas de XML em `xml_importacao_itens`).
+- Relatório resumido de compras por período e por fornecedor com filtros e exportação.
